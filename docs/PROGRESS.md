@@ -43,7 +43,11 @@ _Last updated: 2026-11-20_
 
 ## Homepage redesign (2026-12-01)
 - New home in the product's Lamp design system; logo, favicon, OG images and footer updated; Smart Editing + SEO Engine pages; Launchpad free basics; ad credits wording. 65 pages, all checks pass, Lighthouse mobile 100 on 6 key pages (local).
-- On session branch for founder approval before going to `main`.
+- Founder approved; pushed to `main` on 2026-12-01 together with the compare upgrade (jiniax.com, still noindex until launch).
+
+## Compare upgrade (2026-12-01)
+- 27 criteria / 5 groups, Bubble added, facts re-checked 2026-12-01, trust + FAQ sections. Live on `main`.
+- Pending: allow `bubble.io` (and Dora's site) to verify those two competitors.
 
 ## Pending
 - **Founder info for About page (parked by founder):** Maidul Mallick, Kolkata, India — add when the founder says so.
