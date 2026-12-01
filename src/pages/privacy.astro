@@ -5,6 +5,11 @@ import { staticPages } from '../lib/pages';
 import { site } from '../config/site';
 
 const meta = staticPages.privacy;
+/**
+ * [CHOOSE] Black Forest Labs training sentence. 'opt-out' only once Obsess has actually
+ * emailed BFL to stop using its content for training. Until then: 'own-photo'.
+ */
+const bflTraining: 'opt-out' | 'own-photo' = 'own-photo';
 ---
 <Base title={meta.title} description={meta.description} path={meta.path} crumbs={[{ label: meta.label, path: meta.path }]}>
   <LegalDraft
@@ -17,6 +22,38 @@ const meta = staticPages.privacy;
     <p>To be completed: account data, the content you give the AI (text, images, voice, PDFs), the apps you build, and usage needed for credits and security.</p>
     <h2>Who do we share data with?</h2>
     <p>To be completed: service providers needed to run the builder (for example hosting and AI model providers).</p>
+    <h2 id="ai-images">AI-generated images</h2>
+    <h3>When does Obsess create images with AI?</h3>
+    <p>When you build a website or app, Obsess may create images with AI — for example a top-of-page image, or food and product photos. You can replace any of these images with your own photo at any time.</p>
+    <h3>What is sent to the image provider?</h3>
+    <p>To create an image, Obsess sends a short text description (the “image prompt”) to an AI image provider through OpenRouter, the AI gateway Obsess uses.</p>
+    <ul>
+      <li>The prompt can contain your website’s name, tagline, colours and a description of the picture.</li>
+      <li>It does not contain your account details (name, email address or payment details).</li>
+    </ul>
+    <h3>Which image providers are used?</h3>
+    <ul>
+      <li><strong>Black Forest Labs</strong> (FLUX models) is used by default.</li>
+      <li><strong>Google</strong> (Gemini image models) is used as a backup when the first provider fails.</li>
+    </ul>
+    <h3>Do the providers use my prompts and images?</h3>
+    <ul>
+      <li><strong>Black Forest Labs:</strong> its API terms allow it to use prompts and generated images to operate and improve its services, including training its models. {bflTraining === 'opt-out'
+        ? 'Obsess has asked Black Forest Labs to stop using content from Obsess for training; this applies to new content from the date of the request.'
+        : 'If you do not want this, you can use your own photos instead of AI images.'}</li>
+      <li><strong>Google:</strong> for paid use of its Gemini API, Google says it does not use prompts or responses to improve its products. It keeps them for a limited time only to detect misuse and for legal reasons.</li>
+    </ul>
+    <p>Images made with Google models carry an invisible digital watermark (SynthID) that marks them as AI-generated.</p>
+    <h3>What happens to photos I upload?</h3>
+    <p>When you choose “Use my photo”:</p>
+    <ul>
+      <li>Your photo is stored so it can be shown on your website.</li>
+      <li>Obsess removes camera and location information (photo metadata) before storing it.</li>
+      <li>It is stored with Cloudflare, where Obsess hosts published websites.</li>
+    </ul>
+    <h3>Who can I ask about images and privacy?</h3>
+    <p>Email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
+
     <h2>How can I contact you about privacy?</h2>
     <p>Email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
   </LegalDraft>

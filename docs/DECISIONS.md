@@ -48,3 +48,7 @@
 - Domain **jiniax.com** (bought on Cloudflare). `site.domain` set; canonical, sitemap, OG, JSON-LD and llms.txt now use it. `prelaunch` set to false.
 - The temporary `obses-website.aashiqbahi786.workers.dev` address always gets `X-Robots-Tag: noindex` (host-specific rule in `_headers`), so only jiniax.com is indexed.
 - Contact email is `hello@jiniax.com` (derived from the domain) — needs Cloudflare Email Routing set up by the founder.
+
+## AI-generated images in Privacy and Terms (founder, 2026-12-01)
+- Approved. Black Forest Labs line = option B ("use your own photos instead of AI images"). Switch to option A (`bflTraining = 'opt-out'` in `src/pages/privacy.astro`) only after the opt-out email to BFL has actually been sent.
+- No statement about deleting stored images yet (policy not decided). Both pages stay "draft, to be reviewed by a lawyer".
