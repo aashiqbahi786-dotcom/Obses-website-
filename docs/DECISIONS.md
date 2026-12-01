@@ -94,4 +94,4 @@
 - New SEO page `/credits` ("How Jiniax credits work") with Article + FAQPage schema.
 - Policy paths changed to the app's exact links: `/refund`, `/delivery`.
 - Old plans (Starter/Launch/Scale, $9–$59, "complimentary ad credits") removed everywhere; promotion = "promotion wallet" on Pro from $25; custom domain, APK/AAB and Search Console from $25.
-- Open question for founder: the home/compare copy says basic Launchpad showcasing is free, while the locked plan table lists Launchpad from the $5 Pro plan (7 days) — confirm whether Free includes basic Launchpad.
+- Founder (2026-12-01): **Free plan does not include Launchpad.** Launchpad is on Pro: 7 days on the $5 plan, 30 days from $25. All "free Launchpad" and "free ad credit" wording removed.

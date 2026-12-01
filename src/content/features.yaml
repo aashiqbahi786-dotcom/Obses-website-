@@ -203,17 +203,17 @@ credit-estimate-before-every-task:
 launchpad:
   order: 12
   status: available
-  title: Jiniax Launchpad — launch, showcase and get early feedback for free
+  title: Jiniax Launchpad — launch, showcase and get early feedback
   shortTitle: Launchpad
-  metaTitle: Jiniax Launchpad — Free Product Launch and Showcase
-  description: Launch and showcase your product, review ideas, collect early feedback and meet other creators on Jiniax Launchpad. The basics are free.
+  metaTitle: Jiniax Launchpad — Product Launch and Showcase
+  description: Launch and showcase your product, review ideas, collect early feedback and meet other creators on Jiniax Launchpad, included with Pro from $5 a month.
   icon: rocket
-  summary: Free launch platform — showcase, idea review, early feedback and community.
+  summary: Launch platform on Pro — showcase, idea review, early feedback and community.
   answer: >-
-    Jiniax Launchpad is a free launch platform for products built with Jiniax. Publish a product page
-    with screenshots, video and a live demo, launch it to people around the world, share early ideas
-    for review, collect feedback to test your MVP, and connect with other creators. Basic
-    showcasing, launching, idea review and early feedback are free.
+    Jiniax Launchpad is the launch platform for products built with Jiniax. Publish a product page
+    with screenshots, video and a live demo, launch it worldwide, share early ideas
+    for review, collect feedback to test your MVP, and connect with other creators. Launchpad is
+    included with Pro: 7 days on the $5 plan and 30 days from $25.
   sections:
     - q: How do I showcase my product?
       a: Publish your app, open Launchpad and add a name, description, screenshots, video, a live demo link and a category. Your product gets a public profile that websites, apps and AI agents can all use.
@@ -223,8 +223,8 @@ launchpad:
       a: Visitors open your live demo, try it and leave feedback and suggestions. You see what people like and dislike in your creator dashboard.
     - q: Can I meet other creators?
       a: Yes. Discover other creators and startups, connect with founders and builders, collaborate on projects and share knowledge and opportunities.
-    - q: What is free?
-      a: Basic product showcasing, launching, idea review and early feedback are free. Listings stay up 7 days on the $5 Pro plan and 30 days on Pro plans from $25.
+    - q: Which plans include Launchpad?
+      a: Pro plans. Listings stay up 7 days on the $5 Pro plan and 30 days on Pro plans from $25. The Free plan does not include Launchpad.
     - q: Are reviews real?
       a: Only signed-in users with real activity can review, one review per person per listing, and unusual bursts are checked.
   limits:

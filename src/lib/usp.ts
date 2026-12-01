@@ -45,7 +45,7 @@ export const usps = [
   {
     icon: 'megaphone',
     title: 'Launch, not just build',
-    text: 'Showcase on Launchpad, collect reviews and feedback, find early users for your MVP, and promote it with free ad credit.',
+    text: 'Showcase on Launchpad, collect reviews and feedback, find early users for your MVP, and promote it with the promotion wallet.',
     meaning: 'Building is half the job. Jiniax helps with the other half — getting seen and getting users.',
     roadmap: false,
   },
@@ -62,5 +62,5 @@ export const steps = [
   { icon: 'message-square-text', title: 'Describe', text: 'Type, speak, or attach a photo or PDF. Hinglish, Hindi, Banglish or English.' },
   { icon: 'shield-check', title: 'AI builds and checks', text: 'The AI plans and writes the app, then runs a typecheck and a build before saving.' },
   { icon: 'cloud-upload', title: 'Publish', text: 'Preview it, then publish in one tap — free address or your own domain.' },
-  { icon: 'trending-up', title: 'Launch and grow', text: 'Showcase on Launchpad, get reviews and early users, promote it with free ad credit.' },
+  { icon: 'trending-up', title: 'Launch and grow', text: 'Showcase on Launchpad, get reviews and early users, promote it with the promotion wallet.' },
 ] as const;

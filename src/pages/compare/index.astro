@@ -23,7 +23,7 @@ const advantages = [
     note: 'Internal targets: up to 25% fewer tokens in early development and up to 50% in new-repository and large-project workflows. Targets, not measured results; not guaranteed for every project.' },
   { id: 'C', icon: 'git-branch', title: 'Smart Editing Engine', tag: 'All plans', items: ['Understands structure before editing', 'Identifies affected files', 'Reduces unrelated changes', 'Typecheck and build before saving'], href: '/features/smart-editing' },
   { id: 'D', icon: 'search-check', title: 'SEO Optimization Engine', tag: 'All plans', items: ['SEO-friendly generation', 'Google Search Console connection', 'Detects SEO problems', 'One-click fixes where supported', 'Publishing and indexing help'], href: '/features/seo-engine' },
-  { id: 'E', icon: 'rocket', title: 'Free Jiniax Launchpad', tag: 'Free', items: ['Product showcase', 'Product launch', 'Idea review', 'Early feedback and MVP testing', 'Community collaboration'], href: '/features/launchpad',
+  { id: 'E', icon: 'rocket', title: 'Jiniax Launchpad', tag: 'Pro plans', items: ['Product showcase', 'Product launch', 'Idea review', 'Early feedback and MVP testing', 'Community collaboration'], href: '/features/launchpad',
     note: 'Pro listings stay up 7 days on the $5 plan and 30 days from $25.' },
   { id: 'F', icon: 'megaphone', title: 'Build-to-Promote', tag: 'Paid plans', items: ['Build', 'Launch', 'Collect feedback', 'Improve', 'Promote with the promotion wallet'], href: '/features/ads-promotion',
     note: 'Pro plans from $25 include a promotion wallet ($5, or $10 from $100); extra promotion is bought separately.' },
@@ -66,7 +66,7 @@ const btnSecondary = 'inline-flex min-h-11 items-center justify-center gap-2 rou
         <li class="flex flex-col rounded-md border border-line bg-card p-5">
           <div class="flex items-center justify-between gap-2">
             <span class="icon-tile inline-flex h-11 w-11 items-center justify-center rounded-sm"><Icon name={a.icon} size={20} /></span>
-            <span class:list={['rounded-full px-2.5 py-0.5 text-xs font-semibold', a.tag === 'Free' ? 'bg-ok-soft text-ok-text' : a.tag === 'Paid plans' ? 'bg-warn-soft text-warn-text' : 'bg-surface text-fg-2']}>{a.tag}</span>
+            <span class:list={['rounded-full px-2.5 py-0.5 text-xs font-semibold', a.tag === 'Free' ? 'bg-ok-soft text-ok-text' : (a.tag === 'Paid plans' || a.tag === 'Pro plans') ? 'bg-warn-soft text-warn-text' : 'bg-surface text-fg-2']}>{a.tag}</span>
           </div>
           <h3 class="mt-4 font-display text-lg font-bold">{a.id}. {a.title}</h3>
           <ul class="mt-2 space-y-1 text-sm text-muted">{a.items.map((i) => <li class="flex gap-2"><span class="text-ok"><Icon name="check" size={14} /></span>{i}</li>)}</ul>
@@ -77,7 +77,7 @@ const btnSecondary = 'inline-flex min-h-11 items-center justify-center gap-2 rou
     </ul>
     <div class="mt-6 flex flex-col gap-3 sm:flex-row">
       <a href="/features" class={btnSecondary}>Explore Jiniax features</a>
-      <a href="/features/launchpad" class={btnSecondary}>Explore the free Launchpad</a>
+      <a href="/features/launchpad" class={btnSecondary}>Explore Launchpad</a>
     </div>
   </section>
 
@@ -142,7 +142,7 @@ const btnSecondary = 'inline-flex min-h-11 items-center justify-center gap-2 rou
       <p class="mx-auto mt-3 max-w-xl text-night-muted">One connected journey from idea to promoted product.</p>
       <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
         <a href="/invite" class={btnPrimary}>Start building with Jiniax</a>
-        <a href="/features/launchpad" class="inline-flex min-h-11 items-center justify-center rounded-sm border border-night-line px-5 py-2.5 font-semibold hover:border-accent">Explore the free Launchpad</a>
+        <a href="/features/launchpad" class="inline-flex min-h-11 items-center justify-center rounded-sm border border-night-line px-5 py-2.5 font-semibold hover:border-accent">Explore Launchpad</a>
       </div>
     </div>
   </section>

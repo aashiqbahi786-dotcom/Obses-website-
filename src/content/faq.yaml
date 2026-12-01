@@ -12,8 +12,8 @@ home:
       a: Yes. The AI agent builder starts from templates — customer support, business automation, data analysis or personal assistant — that you customize by form, chat or an advanced editor.
     - q: What is a 3D scroll website?
       a: A website where scrolling drives a 3D story — camera moves, turning products and scene changes. Jiniax builds them with ready kits and a timeline editor.
-    - q: Is Jiniax Launchpad free?
-      a: Basic product showcasing, launching, idea review and early feedback are free. On Pro, listings stay up 7 days on the $5 plan and 30 days from $25, and plans from $25 include a promotion wallet.
+    - q: Which plans include Jiniax Launchpad?
+      a: Launchpad is included with Pro — listings stay up 7 days on the $5 plan and 30 days from $25. Pro plans from $25 also include a promotion wallet. The Free plan does not include Launchpad.
     - q: How do I get my first users?
       a: Launch and showcase your product on Launchpad, collect early feedback, connect with other creators, and promote it with the promotion wallet included in Pro plans from $25.
     - q: What is the Jiniax Graph Engine?
@@ -60,21 +60,21 @@ benchmarks:
 compare:
   items:
     - q: What is Jiniax?
-      a: Jiniax is an AI-powered build-to-launch-to-growth platform. It builds websites, web apps, animated websites, Android apps and AI agents from a description, then helps you launch them on a free Launchpad, collect early feedback, collaborate with creators and promote them.
+      a: Jiniax is an AI-powered build-to-launch-to-growth platform. It builds websites, web apps, animated websites, Android apps and AI agents from a description, then helps you launch them on Jiniax Launchpad, collect early feedback, collaborate with creators and promote them.
     - q: How is Jiniax different from Lovable?
-      a: Lovable is strong at full-stack web apps and documents SEO tools and a Google Search Console integration. Jiniax also builds Android apps, AI agents and animated websites, adds a free Launchpad for showcase, idea review and feedback, and includes a promotion wallet on Pro plans from $25.
+      a: Lovable is strong at full-stack web apps and documents SEO tools and a Google Search Console integration. Jiniax also builds Android apps, AI agents and animated websites, adds Launchpad (on Pro) for showcase, idea review and feedback, and includes a promotion wallet on Pro plans from $25.
     - q: "Jiniax vs Bolt.new: which platform should I choose?"
       a: Choose Bolt.new if you mainly want web apps with its Bolt Cloud backend and templates marketplace. Choose Jiniax if you also want Android apps, AI agents, animated websites, and a built-in path to launch, get feedback and promote your product.
     - q: Which AI builder supports websites and Android apps?
       a: Jiniax builds both websites and Android apps from the same chat, with APK and Google Play publishing. Bolt.new and Emergent also mention mobile apps on their official pages; see each comparison for sources.
     - q: Which platform helps launch and promote products?
-      a: Jiniax includes a free Launchpad for showcasing, launching, idea review and early feedback, and Pro plans from $25 include a promotion wallet. Lovable documents ad campaigns through Google, YouTube and Facebook integrations.
+      a: Jiniax includes Launchpad on Pro plans (from $5 a month) for showcasing, launching, idea review and early feedback, and Pro plans from $25 include a promotion wallet. Lovable documents ad campaigns through Google, YouTube and Facebook integrations.
     - q: What is a graph-based AI coding engine?
       a: It keeps a map of a project's files, functions and dependencies, so the AI can retrieve only the code related to a request and understand what a change will affect, instead of reading the whole project every time.
     - q: How does Jiniax reduce AI token consumption?
       a: The Jiniax Graph Engine retrieves only relevant context and caching avoids paying twice for the same work. Internal targets are up to 25% in early development and up to 50% in large-project workflows — targets, not measured results.
-    - q: Can I showcase and test my product for free?
-      a: Yes. Basic product showcasing, launching, idea review and early feedback on Jiniax Launchpad are free.
+    - q: Can I showcase and test my product on Jiniax?
+      a: Yes, with Launchpad on Pro plans. The $5 plan lists your product for 7 days and plans from $25 for 30 days, with idea review and early feedback. The Free plan does not include Launchpad.
     - q: Is Jiniax suitable for startups and non-technical founders?
       a: Yes. You describe what you want in plain words — including Hindi, Hinglish or Banglish — see the cost before each task, and get help launching and testing your MVP with early users.
 
@@ -93,6 +93,6 @@ compare-confidence:
     - q: Are there hidden costs?
       a: Plan prices are public, in US dollars and rupees. You see a credit estimate before every task, credits are used in a fixed order (daily, monthly, extra), extra credits never expire, and the promotion wallet is limited to your plan. Usage is not unlimited.
     - q: Can I launch without spending money on advertising?
-      a: Yes. Showcasing and launching on Jiniax Launchpad is free.
+      a: Yes. Launchpad is included with Pro from $5 a month, so you can showcase and launch without buying ads.
     - q: Can I get feedback before investing more?
-      a: Yes. Idea review and early feedback on Launchpad are free, so you can validate an idea before you build more.
+      a: Yes. Idea review and early feedback on Launchpad (Pro, from $5 a month) let you validate an idea before you build more.

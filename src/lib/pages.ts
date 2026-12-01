@@ -13,7 +13,7 @@ export const staticPages = {
     label: 'Home',
     title: 'Jiniax — Build, Launch and Grow Digital Products with AI',
     description:
-      'Build websites, apps and AI agents with AI, launch them free on Jiniax Launchpad, get early feedback, collaborate and promote them — all in one place.',
+      'Build websites, apps and AI agents with AI, launch them on Jiniax Launchpad, get early feedback, collaborate and promote them — all in one place.',
   },
   products: {
     path: '/products',
@@ -34,7 +34,7 @@ export const staticPages = {
     label: 'Features',
     title: 'Features — Everything Jiniax Can Do, and What Is Next',
     description:
-      'All Jiniax features: build, preview, Fix with AI, publish, custom domains, backends, export, Launchpad showcase, free ads promotion and the code graph.',
+      'All Jiniax features: build, preview, Fix with AI, publish, custom domains, backends, export, Launchpad showcase, ads promotion and the code graph.',
   },
   useCases: {
     path: '/use-cases',
