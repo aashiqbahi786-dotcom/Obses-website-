@@ -11,97 +11,97 @@ export const staticPages = {
   home: {
     path: '/',
     label: 'Home',
-    title: 'Obsess — Build Websites, Apps, AI Agents and 3D Sites',
+    title: 'Jiniax — Build Websites, Apps, AI Agents and 3D Sites',
     description:
-      'Describe your idea in English, Hinglish, Hindi or Banglish. Obsess builds websites, web apps, Android apps, AI agents and 3D scroll websites.',
+      'Describe your idea in English, Hinglish, Hindi or Banglish. Jiniax builds websites, web apps, Android apps, AI agents and 3D scroll websites.',
   },
   products: {
     path: '/products',
     label: 'Products',
-    title: 'Obsess Products — 5 AI Builders in One Place',
+    title: 'Jiniax Products — 5 AI Builders in One Place',
     description:
-      'Website builder, web app builder, Android app builder, AI agent builder and 3D scroll website builder. Describe it in your language; Obsess builds it.',
+      'Website builder, web app builder, Android app builder, AI agent builder and 3D scroll website builder. Describe it in your language; Jiniax builds it.',
   },
   product: {
     path: '/product',
     label: 'How it works',
-    title: 'Product — How the Obsess AI App Builder Works',
+    title: 'Product — How the Jiniax AI App Builder Works',
     description:
-      'The Obsess builder in detail: Brainstorm and Build modes, text, photo, voice and PDF input, live preview, checks, publishing and credits.',
+      'The Jiniax builder in detail: Brainstorm and Build modes, text, photo, voice and PDF input, live preview, checks, publishing and credits.',
   },
   features: {
     path: '/features',
     label: 'Features',
-    title: 'Features — Everything Obsess Can Do, and What Is Next',
+    title: 'Features — Everything Jiniax Can Do, and What Is Next',
     description:
-      'All Obsess features: build, preview, Fix with AI, publish, custom domains, backends, export, Launchpad showcase, free ads promotion and the code graph.',
+      'All Jiniax features: build, preview, Fix with AI, publish, custom domains, backends, export, Launchpad showcase, free ads promotion and the code graph.',
   },
   useCases: {
     path: '/use-cases',
     label: 'Use cases',
-    title: 'Use Cases — What People Build with Obsess',
+    title: 'Use Cases — What People Build with Jiniax',
     description:
-      'Restaurants, cafés, farm and food businesses, shops, creators, students, startups and agencies: what Obsess builds for each, with example prompts.',
+      'Restaurants, cafés, farm and food businesses, shops, creators, students, startups and agencies: what Jiniax builds for each, with example prompts.',
   },
   why: {
-    path: '/why-obsess',
-    label: 'Why Obsess',
-    title: 'Why Obsess — 8 Ways It Is Different',
+    path: '/why-jiniax',
+    label: 'Why Jiniax',
+    title: 'Why Jiniax — 8 Ways It Is Different',
     description:
       'Built for non-coders in their own language, phone-first, five products in one place, honest checks, clear cost, ownership and launch support.',
   },
   compare: {
     path: '/compare',
     label: 'Compare',
-    title: 'Compare Obsess with Other AI App Builders',
+    title: 'Compare Jiniax with Other AI App Builders',
     description:
-      'Factual comparisons of Obsess with Lovable, Bolt.new, Replit, v0, Emergent and Dora AI. Sources and dates for every competitor fact.',
+      'Factual comparisons of Jiniax with Lovable, Bolt.new, Replit, v0, Emergent and Dora AI. Sources and dates for every competitor fact.',
   },
   benchmarks: {
     path: '/benchmarks',
     label: 'Benchmarks',
-    title: 'Benchmarks — Internal Evals of the Obsess Agent',
+    title: 'Benchmarks — Internal Evals of the Jiniax Agent',
     description:
-      'How we test Obsess and the results: Android apps meeting requirements, preview speed, typecheck and publishing, with sample sizes and limits.',
+      'How we test Jiniax and the results: Android apps meeting requirements, preview speed, typecheck and publishing, with sample sizes and limits.',
   },
   pricing: {
     path: '/pricing',
     label: 'Pricing',
-    title: 'Pricing — Obsess Plans and Credits',
+    title: 'Pricing — Jiniax Plans and Credits',
     description:
-      'Obsess pricing: Free, Starter, Pro, Launch and Scale plans, how credits work, and what each plan includes — from ad-free building to Launchpad.',
+      'Jiniax pricing: Free, Starter, Pro, Launch and Scale plans, how credits work, and what each plan includes — from ad-free building to Launchpad.',
   },
   about: {
     path: '/about',
     label: 'About',
-    title: 'About Obsess — Building Apps in Your Own Language',
+    title: 'About Jiniax — Building Apps in Your Own Language',
     description:
-      'Why Obsess exists: to let anyone, in any language and from any phone, turn an idea into a working website or app they own.',
+      'Why Jiniax exists: to let anyone, in any language and from any phone, turn an idea into a working website or app they own.',
   },
   contact: {
     path: '/contact',
     label: 'Contact',
-    title: 'Contact Obsess',
-    description: 'Questions, partnerships or press? Email the Obsess team.',
+    title: 'Contact Jiniax',
+    description: 'Questions, partnerships or press? Email the Jiniax team.',
   },
   invite: {
     path: '/invite',
     label: 'Request an invite',
-    title: 'Request an Invite to the Obsess Alpha',
+    title: 'Request an Invite to the Jiniax Alpha',
     description:
-      'Obsess is in invite-only Alpha. Tell us what you want to build and request an invite to try the AI app builder.',
+      'Jiniax is in invite-only Alpha. Tell us what you want to build and request an invite to try the AI app builder.',
   },
   privacy: {
     path: '/privacy',
     label: 'Privacy',
-    title: 'Privacy Policy (Draft) — Obsess',
-    description: 'Draft privacy policy for the Obsess website and builder. To be reviewed by a lawyer before launch.',
+    title: 'Privacy Policy (Draft) — Jiniax',
+    description: 'Draft privacy policy for the Jiniax website and builder. To be reviewed by a lawyer before launch.',
   },
   terms: {
     path: '/terms',
     label: 'Terms',
-    title: 'Terms of Service (Draft) — Obsess',
-    description: 'Draft terms of service for Obsess. To be reviewed by a lawyer before launch.',
+    title: 'Terms of Service (Draft) — Jiniax',
+    description: 'Draft terms of service for Jiniax. To be reviewed by a lawyer before launch.',
   },
 } satisfies Record<string, PageMeta>;
 

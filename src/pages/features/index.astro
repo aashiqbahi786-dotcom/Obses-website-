@@ -9,23 +9,23 @@ import { staticPages } from '../../lib/pages';
 
 const meta = staticPages.features;
 const all = (await getCollection('features')).sort((a, b) => a.data.order - b.data.order);
-const growIds = new Set(['launchpad', 'ads-promotion', 'app-backends', 'obsess-ai-for-apps', 'custom-domains', 'export', 'android-apk-play-store-publishing']);
+const growIds = new Set(['launchpad', 'ads-promotion', 'app-backends', 'jiniax-ai-for-apps', 'custom-domains', 'export', 'android-apk-play-store-publishing']);
 const build = all.filter((f) => !growIds.has(f.id));
 const grow = all.filter((f) => growIds.has(f.id));
 ---
 <Base title={meta.title} description={meta.description} path={meta.path} crumbs={[{ label: meta.label, path: meta.path }]}>
   <PageHeader
-    title="Obsess features"
-    answer="Obsess builds websites, web apps, Android apps, AI agents and 3D sites from a description in your own language. Every change is checked, previewed and can be undone. Then publish in one tap, add your domain and backend, export your code, showcase on Launchpad and promote your product."
+    title="Jiniax features"
+    answer="Jiniax builds websites, web apps, Android apps, AI agents and 3D sites from a description in your own language. Every change is checked, previewed and can be undone. Then publish in one tap, add your domain and backend, export your code, showcase on Launchpad and promote your product."
   />
   <section class="container-x py-8" aria-labelledby="avail">
-    <SectionHeader id="avail" title="How does Obsess help me build?" intro="Plan, build, check, preview and publish." />
+    <SectionHeader id="avail" title="How does Jiniax help me build?" intro="Plan, build, check, preview and publish." />
     <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {build.map((f) => <li><Card href={`/features/${f.id}`} icon={f.data.icon} title={f.data.shortTitle} text={f.data.summary} comingSoon={f.data.status === 'coming-soon'} /></li>)}
     </ul>
   </section>
   <section class="container-x py-8" aria-labelledby="soon">
-    <SectionHeader id="soon" title="How does Obsess help me launch, grow and own it?" intro="Showcase, feedback, early users, promotion, domains, backends and export." />
+    <SectionHeader id="soon" title="How does Jiniax help me launch, grow and own it?" intro="Showcase, feedback, early users, promotion, domains, backends and export." />
     <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {grow.map((f) => <li><Card href={`/features/${f.id}`} icon={f.data.icon} title={f.data.shortTitle} text={f.data.summary} comingSoon={f.data.status === 'coming-soon'} /></li>)}
     </ul>

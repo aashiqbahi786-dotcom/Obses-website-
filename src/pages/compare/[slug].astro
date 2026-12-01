@@ -30,13 +30,13 @@ const faq = [
   title={c.metaTitle}
   description={c.description}
   path={path}
-  crumbs={[{ label: staticPages.compare.label, path: '/compare' }, { label: `Obsess vs ${c.name}`, path }]}
+  crumbs={[{ label: staticPages.compare.label, path: '/compare' }, { label: `Jiniax vs ${c.name}`, path }]}
   schema={[faqPage(faq)]}
 >
-  <PageHeader title={`Obsess vs ${c.name}`} answer={c.answer} />
+  <PageHeader title={`Jiniax vs ${c.name}`} answer={c.answer} />
 
   <section class="container-x py-6" aria-labelledby="table">
-    <h2 id="table" class="text-2xl font-bold">How do Obsess and {c.name} compare, feature by feature?</h2>
+    <h2 id="table" class="text-2xl font-bold">How do Jiniax and {c.name} compare, feature by feature?</h2>
     <p class="mt-2 text-sm text-muted">
       {lastChecked ? `Competitor facts last checked ${lastChecked}.` : `${c.name} facts not verified yet — every cell shows a dash until it is checked against the official site.`}
     </p>
@@ -48,7 +48,7 @@ const faq = [
     {c.stronger.length
       ? <ul>{c.stronger.map((s) => <li>{s.text} (<a href={s.source} rel="nofollow noopener">source</a>, checked {s.checked})</li>)}</ul>
       : <p>We have not verified this from {c.name}'s official site yet, so we do not list anything here. We list strengths only with a source and a date.</p>}
-    <h2>Who should choose Obsess?</h2>
+    <h2>Who should choose Jiniax?</h2>
     <p>People who do not code, who want to describe their idea in Hinglish, Hindi, Banglish or English, who build from a phone, or who want an Android app as well as a website, with the cost shown before every task.</p>
   </section>
 

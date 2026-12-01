@@ -8,7 +8,7 @@ restaurant:
   description: Build a restaurant website with your menu, timings and location by describing it in Hinglish or English. Upload your menu PDF and publish.
   icon: utensils
   answer: >-
-    Obsess helps restaurant owners build a website or menu app without coding. Describe your
+    Jiniax helps restaurant owners build a website or menu app without coding. Describe your
     restaurant in Hinglish or English, upload your menu as a PDF or photo, and the AI builds pages
     for the menu, timings, location and contact. Preview it on your phone and publish to a free address in one tap.
   problem: Customers search online before they visit, but many restaurants only have a social media page and an old printed menu. Hiring a developer for a small site is slow and costly.
@@ -31,7 +31,7 @@ cafe-tea:
   description: Make a simple, good-looking website for your café or tea stall — menu, photos, location — by describing it in your own words.
   icon: coffee
   answer: >-
-    Obsess lets café and tea stall owners make a simple website by chatting. Tell the AI your
+    Jiniax lets café and tea stall owners make a simple website by chatting. Tell the AI your
     name, menu, prices and location in your own language, add a photo of a design you like, and it
     builds a clean page you can preview and publish. It works from a phone, so you can build between customers.
   problem: Small cafés and tea stalls rarely have time to learn website tools, and most of their day happens on a phone.
@@ -51,7 +51,7 @@ eggs-farm-food:
   description: Build a website for your eggs, dairy or produce business. Show products, prices and how to order, written in your own language.
   icon: egg
   answer: >-
-    Obsess helps farm and food businesses, such as an eggs, dairy or vegetable business, get online
+    Jiniax helps farm and food businesses, such as an eggs, dairy or vegetable business, get online
     without coding. Describe what you sell, your prices and the areas you deliver to, in Hinglish or
     English, and the AI builds a website showing your products and how to contact you for orders.
   problem: Farm and food sellers often take orders on calls and chat, and have no page to share that shows products, prices and delivery areas.
@@ -70,11 +70,11 @@ car-rental:
   order: 4
   title: Website for car rental businesses
   shortTitle: Car rental
-  metaTitle: Car Rental Website Without Coding — Obsess
+  metaTitle: Car Rental Website Without Coding — Jiniax
   description: Show your cars, rates and booking contact on a website you build by chatting. Add photos, preview on your phone, publish in one tap.
   icon: car
   answer: >-
-    Obsess lets car rental owners build a website that shows their cars, rates and how to book,
+    Jiniax lets car rental owners build a website that shows their cars, rates and how to book,
     without coding. Describe your fleet and prices, attach car photos or a rate list as a PDF, and
     the AI builds the pages. Preview them on your phone and publish to a free address in one tap.
   problem: Customers want to see cars and rates before they call, but a listing page with photos is hard to build and keep updated.
@@ -97,7 +97,7 @@ mobile-shop:
   description: Build a website for your mobile shop with phones, accessories, repair services and offers, by describing it in your own language.
   icon: smartphone
   answer: >-
-    Obsess helps mobile shop owners build a website for phones, accessories, repairs and offers,
+    Jiniax helps mobile shop owners build a website for phones, accessories, repairs and offers,
     just by describing it. Write or speak what you sell in Hinglish or English, add your price list,
     and the AI builds the pages. You can change offers later in the same chat and publish again.
   problem: Prices and offers change often, and updating a website usually needs a developer.
@@ -113,11 +113,11 @@ retail:
   order: 6
   title: Website for retail shops
   shortTitle: Retail shops
-  metaTitle: Retail Shop Website Without Coding — Obsess
+  metaTitle: Retail Shop Website Without Coding — Jiniax
   description: Put your retail shop online with products, prices and contact details. Describe it in your own words and publish in one tap.
   icon: store
   answer: >-
-    Obsess helps retail shop owners, from clothing to grocery to hardware, put their shop online
+    Jiniax helps retail shop owners, from clothing to grocery to hardware, put their shop online
     without coding. Describe your products and prices, attach a photo or a price list, and the AI
     builds a website you can preview and publish. Change it later by chatting, with every version saved.
   problem: Local shops lose customers who search online first, and building a catalogue site feels too technical.
@@ -140,7 +140,7 @@ creators:
   description: Build a personal site or link page for your channel, portfolio or brand deals. Describe your style, add a screenshot you like, publish.
   icon: video
   answer: >-
-    Obsess helps creators build a personal website, portfolio or link page by chatting. Describe
+    Jiniax helps creators build a personal website, portfolio or link page by chatting. Describe
     your channel, style and links, or upload a screenshot of a design you like, and the AI builds a
     page that feels like you. Preview it on your phone, change anything in the chat and publish in one tap.
   problem: Creators want a page that looks like their brand, not a generic link list, without paying a designer.
@@ -160,7 +160,7 @@ students:
   description: Build a portfolio, a project app or an Android app for college by describing it. Learn by seeing the AI plan and build in your language.
   icon: graduation-cap
   answer: >-
-    Obsess helps students build portfolios, project apps and Android apps by describing them. Use
+    Jiniax helps students build portfolios, project apps and Android apps by describing them. Use
     Brainstorm mode to plan the idea with the AI in your own language, then switch to Build mode and
     watch it come together in a live preview. It is a fast way to turn a project idea into something you can show.
   problem: Students have ideas and deadlines but not always the coding skills or time to build them.
@@ -179,11 +179,11 @@ startup-mvp:
   order: 9
   title: Build a startup MVP without coding
   shortTitle: Startup MVPs
-  metaTitle: Build a Startup MVP Without Coding — Obsess
+  metaTitle: Build a Startup MVP Without Coding — Jiniax
   description: Turn a startup idea into a clickable web app or Android app you can show to users and investors, by describing it in plain words.
   icon: rocket
   answer: >-
-    Obsess helps founders turn an idea into a working first version, a web app or Android app you
+    Jiniax helps founders turn an idea into a working first version, a web app or Android app you
     can show to users. Plan it in Brainstorm mode, build it in Build mode, see the cost before each
     task, and publish to share a link. It is for testing whether people want the idea before you invest more.
   problem: Validating an idea usually needs a developer and weeks of work before anyone can try it.
@@ -200,13 +200,13 @@ startup-mvp:
 
 agencies:
   order: 10
-  title: Obsess for agencies and freelancers
+  title: Jiniax for agencies and freelancers
   shortTitle: Agencies
   metaTitle: AI Website Builder for Agencies and Freelancers
   description: Build first drafts of client websites and apps faster by describing them. Show clients a live preview, adjust by chat, publish.
   icon: briefcase
   answer: >-
-    Obsess helps agencies and freelancers create first versions of client websites and apps by
+    Jiniax helps agencies and freelancers create first versions of client websites and apps by
     describing them. Paste the client brief or attach it as a PDF, and the AI builds a working draft
     you can show in a live preview, change by chat and publish. Every version is saved, so you can roll back.
   problem: Agencies spend many hours on first drafts before a client gives feedback.

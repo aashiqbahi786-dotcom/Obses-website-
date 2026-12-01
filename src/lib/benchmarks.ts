@@ -44,7 +44,7 @@ export const benchmarkRuns = [
       'Small samples (10 requests, 30 apps, 16 publishes).',
       'One model (Claude Sonnet 5.5).',
       'Short first requests, not long multi-step projects.',
-      'Internal tests run by the Obsess team, not independent.',
+      'Internal tests run by the Jiniax team, not independent.',
     ],
   },
   {

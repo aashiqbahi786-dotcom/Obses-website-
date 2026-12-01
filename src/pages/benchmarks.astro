@@ -13,8 +13,8 @@ const faq = (await getEntry('faq', 'benchmarks'))!.data.items;
 ---
 <Base title={meta.title} description={meta.description} path={meta.path} crumbs={[{ label: meta.label, path: meta.path }]} schema={[faqPage(faq)]}>
   <PageHeader
-    title="Obsess benchmarks"
-    answer="These are internal evals of the Obsess agent, run by our team. We give real user-style requests, check the results in a real browser by what each app shows and does, and publish the method, sample size, date and limits. They are small samples with one model, not independent tests."
+    title="Jiniax benchmarks"
+    answer="These are internal evals of the Jiniax agent, run by our team. We give real user-style requests, check the results in a real browser by what each app shows and does, and publish the method, sample size, date and limits. They are small samples with one model, not independent tests."
   />
 
   <section class="container-x prose-o max-w-3xl py-4">

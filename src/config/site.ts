@@ -9,12 +9,12 @@
 const domain = 'jiniax.com';
 
 export const site = {
-  name: 'Obsess',
+  name: 'Jiniax',
   domain,
   url: `https://${domain}`,
   appUrl: `https://app.${domain}`,
   contactEmail: `hello@${domain}`,
-  tagline: 'Describe it. Obsess builds it.',
+  tagline: 'Describe it. Jiniax builds it.',
   /** Shown in the footer and in JSON-LD; leave empty until accounts exist. */
   social: [] as { name: string; url: string }[],
   /** Text logo until the real logo exists. Set a path in /public to switch. */

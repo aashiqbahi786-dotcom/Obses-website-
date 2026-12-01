@@ -52,3 +52,8 @@
 ## AI-generated images in Privacy and Terms (founder, 2026-12-01)
 - Approved. Black Forest Labs line = option B ("use your own photos instead of AI images"). Switch to option A (`bflTraining = 'opt-out'` in `src/pages/privacy.astro`) only after the opt-out email to BFL has actually been sent.
 - No statement about deleting stored images yet (policy not decided). Both pages stay "draft, to be reviewed by a lawyer".
+
+## Brand name: Jiniax (founder, 2026-12-01)
+- Brand renamed from the working name "Obsess" to **Jiniax** across the site (text, titles, OG images, favicon "J").
+- URL changes with 301 redirects: `/why-obsess` → `/why-jiniax`, `/features/obsess-ai-for-apps` → `/features/jiniax-ai-for-apps`.
+- `wrangler.jsonc` now declares `jiniax.com` and `www.jiniax.com` as Worker custom domains, so Workers Builds attaches them on deploy.

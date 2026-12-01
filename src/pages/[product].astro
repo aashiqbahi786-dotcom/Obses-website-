@@ -75,7 +75,7 @@ const others = (await sortedProducts()).filter((x) => x.id !== entry.id);
   )}
 
   <section class="container-x py-8" aria-labelledby="others">
-    <h2 id="others" class="text-2xl font-bold">What else can you build with Obsess?</h2>
+    <h2 id="others" class="text-2xl font-bold">What else can you build with Jiniax?</h2>
     <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {others.map((o) => <li><Card href={`/${o.id}`} icon={o.data.icon} title={o.data.shortName} text={o.data.tagline} comingSoon={o.data.status === 'coming-soon'} /></li>)}
     </ul>

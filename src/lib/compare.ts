@@ -1,4 +1,4 @@
-/** Comparison criteria and Obsess's own column (from the founder brief). */
+/** Comparison criteria and Jiniax's own column (from the founder brief). */
 export type CellValue = 'yes' | 'no' | 'coming-soon' | 'unknown';
 
 export const criteria = [

@@ -11,12 +11,12 @@ import { faqPage } from '../lib/schema';
 import { usps } from '../lib/usp';
 
 const meta = staticPages.why;
-const faq = (await getEntry('faq', 'why-obsess'))!.data.items;
+const faq = (await getEntry('faq', 'why-jiniax'))!.data.items;
 ---
 <Base title={meta.title} description={meta.description} path={meta.path} crumbs={[{ label: meta.label, path: meta.path }]} schema={[faqPage(faq)]}>
   <PageHeader
-    title="Why Obsess is different"
-    answer="Obsess is built for people who do not code and think in Hinglish, Hindi or Banglish. It works from a phone, offers five builders in one place — websites, web apps, Android apps, AI agents and 3D websites — checks changes with a build, and shows the cost first. Ownership and Launchpad are on the roadmap."
+    title="Why Jiniax is different"
+    answer="Jiniax is built for people who do not code and think in Hinglish, Hindi or Banglish. It works from a phone, offers five builders in one place — websites, web apps, Android apps, AI agents and 3D websites — checks changes with a build, and shows the cost first. Ownership and Launchpad are on the roadmap."
   />
   <section class="container-x py-6">
     <ol class="grid gap-4 md:grid-cols-2">

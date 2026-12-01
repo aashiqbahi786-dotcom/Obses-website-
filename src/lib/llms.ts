@@ -39,7 +39,7 @@ export async function buildLlmsTxt(full: boolean): Promise<string> {
     out.push(`- [${f.data.shortTitle}](${abs(`/features/${f.id}`)}): Coming soon. ${f.data.summary}`);
   out.push('');
 
-  out.push('## Why Obsess is different', '');
+  out.push('## Why Jiniax is different', '');
   usps.forEach((u, i) => out.push(`${i + 1}. ${u.title}${u.roadmap ? ' (roadmap, coming soon)' : ''}: ${u.text}`));
   out.push('');
 
@@ -53,13 +53,13 @@ export async function buildLlmsTxt(full: boolean): Promise<string> {
   out.push('');
 
   out.push('## Comparisons', '');
-  for (const c of compare) out.push(`- [Obsess vs ${c.data.name}](${abs(`/compare/${c.id}`)})`);
+  for (const c of compare) out.push(`- [Jiniax vs ${c.data.name}](${abs(`/compare/${c.id}`)})`);
   out.push('');
 
   if (full) {
     out.push('## Pricing', '');
     out.push(
-      'Free $0 (5 credits a day, up to 30 a month, "Built with Obsess" badge); Starter $9 (36 credits a month + 10 bonus); Pro $19 (76 + 10 bonus, custom domain); Launch $39 (156 + 10 bonus, Launchpad 7 days, Android builds); Scale $59 (236 + 10 bonus, Launchpad 14 days, Android builds). All paid plans are ad-free and include a promotion coupon. One credit ≈ $0.25 of value; a task costs at least 0.5 credit, rounded up in 0.5 steps, at most 60.',
+      'Free $0 (5 credits a day, up to 30 a month, "Built with Jiniax" badge); Starter $9 (36 credits a month + 10 bonus); Pro $19 (76 + 10 bonus, custom domain); Launch $39 (156 + 10 bonus, Launchpad 7 days, Android builds); Scale $59 (236 + 10 bonus, Launchpad 14 days, Android builds). All paid plans are ad-free and include a promotion coupon. One credit ≈ $0.25 of value; a task costs at least 0.5 credit, rounded up in 0.5 steps, at most 60.',
       '',
     );
     out.push('## FAQ', '');

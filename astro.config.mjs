@@ -7,6 +7,7 @@ import { appendFileSync } from 'node:fs';
 import { site } from './src/config/site.ts';
 
 /** Pre-launch: add `X-Robots-Tag: noindex` to every response via dist/_headers. */
+/** @type {import('astro').AstroIntegration} */
 const prelaunchHeaders = {
   name: 'prelaunch-noindex-header',
   hooks: {
@@ -31,11 +32,13 @@ export default defineConfig({
     '/features/android-app-builder': '/mobile-app-builder',
     '/features/ai-agents': '/ai-agent-builder',
     '/features/premium-3d-storytelling-websites': '/3d-website-builder',
+    '/why-obsess': '/why-jiniax',
+    '/features/obsess-ai-for-apps': '/features/jiniax-ai-for-apps',
   },
   integrations: [
     mdx(),
     prelaunchHeaders,
-    sitemap({ filter: (page) => !page.includes('/404') && !/\/features\/(ai-website-builder|ai-web-app-builder|android-app-builder|ai-agents|premium-3d-storytelling-websites)$/.test(page) }),
+    sitemap({ filter: (page) => !page.includes('/404') && !/\/features\/(ai-website-builder|ai-web-app-builder|android-app-builder|ai-agents|premium-3d-storytelling-websites|obsess-ai-for-apps)$/.test(page) && !/\/why-obsess$/.test(page) }),
   ],
   // Cast: @tailwindcss/vite is typed against a newer Vite than Astro 5 bundles; works at runtime.
   vite: { plugins: [/** @type {any} */ (tailwindcss())] },

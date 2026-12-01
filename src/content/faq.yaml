@@ -2,44 +2,44 @@
 
 home:
   items:
-    - q: What is Obsess?
-      a: Obsess is an AI builder with five products — a website builder, web app builder, Android app builder, AI agent builder and 3D scroll website builder. You describe an idea in plain words, in English, Hinglish, Hindi or Banglish, and Obsess builds, checks, previews and publishes it.
+    - q: What is Jiniax?
+      a: Jiniax is an AI builder with five products — a website builder, web app builder, Android app builder, AI agent builder and 3D scroll website builder. You describe an idea in plain words, in English, Hinglish, Hindi or Banglish, and Jiniax builds, checks, previews and publishes it.
     - q: Do I need to know coding?
-      a: No. Obsess is made for non-coders. You chat with the AI; it writes and checks the code.
+      a: No. Jiniax is made for non-coders. You chat with the AI; it writes and checks the code.
     - q: Can I build in Hindi or Hinglish?
       a: Yes. The AI replies in the language and script you write in, including Hinglish, Hindi in Devanagari, Banglish and English.
     - q: Can I build an AI agent for my business?
       a: Yes. The AI agent builder starts from templates — customer support, business automation, data analysis or personal assistant — that you customize by form, chat or an advanced editor.
     - q: What is a 3D scroll website?
-      a: A website where scrolling drives a 3D story — camera moves, turning products and scene changes. Obsess builds them with ready kits and a timeline editor.
+      a: A website where scrolling drives a 3D story — camera moves, turning products and scene changes. Jiniax builds them with ready kits and a timeline editor.
     - q: How do I get my first users?
-      a: Showcase your product on Launchpad to get reviews, feedback and early users for your MVP, and use the promotion coupon in paid plans to promote it inside Obsess.
-    - q: Why is Obsess cheaper to run?
+      a: Showcase your product on Launchpad to get reviews, feedback and early users for your MVP, and use the promotion coupon in paid plans to promote it inside Jiniax.
+    - q: Why is Jiniax cheaper to run?
       a: Its smart code graph sends the AI only the code a task needs, instead of the whole project, and caching avoids paying twice for the same work.
     - q: Can I build an Android app without coding?
-      a: Yes. Obsess builds Android apps with React Native and Expo and shows them in a phone-frame preview. Download an APK or publish to Google Play.
+      a: Yes. Jiniax builds Android apps with React Native and Expo and shows them in a phone-frame preview. Download an APK or publish to Google Play.
     - q: Do I own what I build?
       a: Yes. Export your code as a zip or to GitHub, connect your own domain, and transfer your backend to your own account.
-    - q: Is Obsess free?
+    - q: Is Jiniax free?
       a: Yes, there is a Free plan with 5 credits a day. Paid plans start at $9 a month. See the Pricing page.
-    - q: Why is Obsess invite-only?
+    - q: Why is Jiniax invite-only?
       a: We are testing with a small group first so we can fix problems before opening more widely.
 
 product:
   items:
-    - q: What does Obsess build?
+    - q: What does Jiniax build?
       a: Websites, web apps (React), Android apps (React Native with Expo), AI agents and 3D scroll animation websites, from a description in your own language.
     - q: How does the AI check its work?
       a: Every change is checked with a typecheck and a build before it is saved. Runtime errors in the preview get a Fix with AI button.
     - q: How are credits used?
       a: You see a credit estimate before every task and pay by task size.
 
-why-obsess:
+why-jiniax:
   items:
-    - q: How is Obsess different from other AI app builders?
+    - q: How is Jiniax different from other AI app builders?
       a: It is built for non-coders in their own language, works fully from a phone, offers five builders in one place — websites, web apps, Android apps, AI agents and 3D websites — verifies changes with a build before saving, and shows the cost before every task.
     - q: Is everything on this page available today?
-      a: Yes. Every point on this page describes Obsess as it works today.
+      a: Yes. Every point on this page describes Jiniax as it works today.
 
 pricing:
   items:
@@ -55,7 +55,7 @@ pricing:
 benchmarks:
   items:
     - q: Are these independent benchmarks?
-      a: No. They are internal evals run by the Obsess team. We publish the method and limits so you can judge them.
+      a: No. They are internal evals run by the Jiniax team. We publish the method and limits so you can judge them.
     - q: Will you update the numbers?
       a: Yes. New results are added with their date; old results stay for comparison.
 
@@ -63,5 +63,5 @@ compare:
   items:
     - q: Where do the competitor facts come from?
       a: Only from each product's official website, with a link and the date we checked. If we could not verify a fact, the table shows a dash.
-    - q: Is Obsess better than every other builder?
+    - q: Is Jiniax better than every other builder?
       a: Not at everything. Each comparison page lists where the other tool is stronger, with sources.

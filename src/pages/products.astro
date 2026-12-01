@@ -12,7 +12,7 @@ const products = await sortedProducts();
 <Base title={meta.title} description={meta.description} path={meta.path} crumbs={[{ label: meta.label, path: meta.path }]}>
   <PageHeader
     title="Five products, one chat"
-    answer="Obsess has five products: an AI website builder, a web app builder, a mobile app builder for Android, an AI agent builder and a 3D scroll animation website builder. All of them work the same way — you describe what you want in your own language, and Obsess builds it."
+    answer="Jiniax has five products: an AI website builder, a web app builder, a mobile app builder for Android, an AI agent builder and a 3D scroll animation website builder. All of them work the same way — you describe what you want in your own language, and Jiniax builds it."
   />
   <section class="container-x py-6">
     <h2 class="sr-only">All products</h2>
@@ -21,7 +21,7 @@ const products = await sortedProducts();
         <li><Card href={`/${p.id}`} icon={p.data.icon} title={p.data.name} text={p.data.tagline} comingSoon={p.data.status === 'coming-soon'} headingLevel="h3" /></li>
       ))}
     </ul>
-    <p class="mt-8 text-muted">Want the details of how the builder works? See <a href="/product" class="text-accent underline">how Obsess works</a> or <a href="/features" class="text-accent underline">all features</a>.</p>
+    <p class="mt-8 text-muted">Want the details of how the builder works? See <a href="/product" class="text-accent underline">how Jiniax works</a> or <a href="/features" class="text-accent underline">all features</a>.</p>
   </section>
   <Cta />
 </Base>

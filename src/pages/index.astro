@@ -18,13 +18,13 @@ const faq = (await getEntry('faq', 'home'))!.data.items;
 const useCases = (await getCollection('useCases')).sort((a, b) => a.data.order - b.data.order);
 const competitors = (await getCollection('compare')).sort((a, b) => a.data.order - b.data.order);
 const answer =
-  'Obsess is an AI builder for people who do not code. Describe your idea in plain words — English, Hinglish, Hindi or Banglish — and Obsess builds a website, web app, Android app, AI agent or 3D scroll website, checks it and publishes it. It works from your phone, and you see the cost before every task.';
+  'Jiniax is an AI builder for people who do not code. Describe your idea in plain words — English, Hinglish, Hindi or Banglish — and Jiniax builds a website, web app, Android app, AI agent or 3D scroll website, checks it and publishes it. It works from your phone, and you see the cost before every task.';
 const products = await sortedProducts();
 const grow = [
   { icon: 'rocket', title: 'Showcase your product', text: 'List what you built on Launchpad with screenshots and a live demo, in front of people looking for new products.', href: '/features/launchpad' },
   { icon: 'message-square-heart', title: 'Get reviews and feedback', text: 'Visitors try your app and leave ratings and feedback. Read it all in your creator dashboard.', href: '/features/launchpad' },
   { icon: 'users', title: 'Test your MVP with early users', text: 'Real people try your first version, so you learn what works before a bigger launch.', href: '/features/launchpad' },
-  { icon: 'megaphone', title: 'Free ads promotion', text: 'Paid plans include a promotion coupon to promote your app inside Obsess — free ad credit.', href: '/features/ads-promotion' },
+  { icon: 'megaphone', title: 'Free ads promotion', text: 'Paid plans include a promotion coupon to promote your app inside Jiniax — free ad credit.', href: '/features/ads-promotion' },
 ];
 const graph = [
   { icon: 'scan-search', title: 'Context Retrieval', text: 'Sends the AI only the code a task needs — fewer tokens.' },
@@ -65,7 +65,7 @@ const strip = latestRun.results.filter((r) => ['android-requirements', 'android-
   </section>
 
   <section class="container-x py-12" aria-labelledby="how">
-    <SectionHeader id="how" title="How does Obsess work?" intro="Four steps, all from one chat." />
+    <SectionHeader id="how" title="How does Jiniax work?" intro="Four steps, all from one chat." />
     <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {steps.map((s, i) => (
         <li class="rounded-md border border-line p-5">
@@ -78,7 +78,7 @@ const strip = latestRun.results.filter((r) => ['android-requirements', 'android-
   </section>
 
   <section class="container-x py-12" aria-labelledby="what">
-    <SectionHeader id="what" title="What can I build with Obsess?" intro="Five products, one chat." />
+    <SectionHeader id="what" title="What can I build with Jiniax?" intro="Five products, one chat." />
     <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {products.map((p) => (
         <li><Card href={`/${p.id}`} icon={p.data.icon} title={p.data.name} text={p.data.tagline} comingSoon={p.data.status === 'coming-soon'} /></li>
@@ -89,7 +89,7 @@ const strip = latestRun.results.filter((r) => ['android-requirements', 'android-
 
   <section class="container-x py-12" aria-labelledby="grow">
     <div class="rounded-lg border border-line bg-surface p-6 md:p-10">
-      <SectionHeader id="grow" title="How do I get my first users?" intro="Obsess does not stop at “your app is live”. Launch it, get feedback and grow." />
+      <SectionHeader id="grow" title="How do I get my first users?" intro="Jiniax does not stop at “your app is live”. Launch it, get feedback and grow." />
       <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {grow.map((g) => <li><Card {...g} /></li>)}
       </ul>
@@ -100,8 +100,8 @@ const strip = latestRun.results.filter((r) => ['android-requirements', 'android-
     <div class="bg-[#0b0f17] py-14 text-[#f3f6fb]">
       <div class="container-x">
         <p class="inline-flex items-center gap-2 text-sm font-semibold text-[#7aa3f2]"><Icon name="waypoints" size={18} /> Smart code graph</p>
-        <h2 id="graph" class="mt-3 max-w-3xl text-2xl font-bold md:text-4xl">Why does Obsess use fewer tokens?</h2>
-        <p class="mt-4 max-w-3xl text-[#a3aec2]">Obsess keeps a live graph of your project. Instead of sending the whole codebase to the AI, it sends only what a task needs — so every task uses fewer tokens and costs less, and the AI checks its work against your real code.</p>
+        <h2 id="graph" class="mt-3 max-w-3xl text-2xl font-bold md:text-4xl">Why does Jiniax use fewer tokens?</h2>
+        <p class="mt-4 max-w-3xl text-[#a3aec2]">Jiniax keeps a live graph of your project. Instead of sending the whole codebase to the AI, it sends only what a task needs — so every task uses fewer tokens and costs less, and the AI checks its work against your real code.</p>
         <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {graph.map((g) => (
             <li class="flex gap-3 rounded-md border border-[#232c3f] bg-[#121826] p-4">
@@ -116,11 +116,11 @@ const strip = latestRun.results.filter((r) => ['android-requirements', 'android-
   </section>
 
   <section class="container-x py-12" aria-labelledby="why">
-    <SectionHeader id="why" title="Why is Obsess different?" intro="Eight reasons people choose Obsess." />
+    <SectionHeader id="why" title="Why is Jiniax different?" intro="Eight reasons people choose Jiniax." />
     <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {usps.map((u) => <li><Card icon={u.icon} title={u.title} text={u.text} comingSoon={u.roadmap} /></li>)}
     </ul>
-    <p class="mt-6"><a href="/why-obsess" class="font-semibold text-accent underline underline-offset-2">Why Obsess, in detail</a></p>
+    <p class="mt-6"><a href="/why-jiniax" class="font-semibold text-accent underline underline-offset-2">Why Jiniax, in detail</a></p>
   </section>
 
   <section class="container-x py-12" aria-labelledby="bench">
@@ -139,16 +139,16 @@ const strip = latestRun.results.filter((r) => ['android-requirements', 'android-
   </section>
 
   <section class="container-x py-12" aria-labelledby="cmp">
-    <SectionHeader id="cmp" title="How does Obsess compare with other AI app builders?" intro="Factual tables with sources and dates. Where we could not verify a fact, we show a dash." />
+    <SectionHeader id="cmp" title="How does Jiniax compare with other AI app builders?" intro="Factual tables with sources and dates. Where we could not verify a fact, we show a dash." />
     <ul class="mt-6 flex flex-wrap gap-2">
       {competitors.map((c) => (
-        <li><a href={`/compare/${c.id}`} class="inline-flex rounded-full border border-line px-4 py-2 text-sm font-medium hover:border-accent">Obsess vs {c.data.name}</a></li>
+        <li><a href={`/compare/${c.id}`} class="inline-flex rounded-full border border-line px-4 py-2 text-sm font-medium hover:border-accent">Jiniax vs {c.data.name}</a></li>
       ))}
     </ul>
   </section>
 
   <section class="container-x py-12" aria-labelledby="uc">
-    <SectionHeader id="uc" title="Who uses Obsess?" intro="Small businesses, creators, students, founders and agencies." />
+    <SectionHeader id="uc" title="Who uses Jiniax?" intro="Small businesses, creators, students, founders and agencies." />
     <ul class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-5">
       {useCases.map((u) => (
         <li>

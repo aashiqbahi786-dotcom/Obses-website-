@@ -46,7 +46,7 @@ export const usps = [
     icon: 'megaphone',
     title: 'Launch, not just build',
     text: 'Showcase on Launchpad, collect reviews and feedback, find early users for your MVP, and promote it with free ad credit.',
-    meaning: 'Building is half the job. Obsess helps with the other half — getting seen and getting users.',
+    meaning: 'Building is half the job. Jiniax helps with the other half — getting seen and getting users.',
     roadmap: false,
   },
   {

@@ -1,6 +1,6 @@
-# Obsess official website — instructions for Claude
+# Jiniax official website — instructions for Claude
 
-Marketing website of **Obsess** (AI app builder). Static site: Astro + TypeScript + Tailwind + MDX. Hosting target: Cloudflare Pages (deploy only after founder approval).
+Marketing website of **Jiniax** (AI app builder; formerly the working name "Obsess"). Domain: jiniax.com. Static site: Astro + TypeScript + Tailwind + MDX. Hosting target: Cloudflare Pages (deploy only after founder approval).
 
 ## How to work with the founder
 - Founder does not code. Reply in **short Hinglish**, one topic at a time, recommend one option.

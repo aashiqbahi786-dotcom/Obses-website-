@@ -3,6 +3,11 @@
 {
   "name": "obses-website",
   "compatibility_date": "2025-09-01",
+  // Real domain (bought on Cloudflare). Wrangler attaches these as Worker custom domains on deploy.
+  "routes": [
+    { "pattern": "jiniax.com", "custom_domain": true },
+    { "pattern": "www.jiniax.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
