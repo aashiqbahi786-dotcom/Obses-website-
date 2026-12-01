@@ -145,7 +145,7 @@ const data = { tiers: proTiers, features: levelFeatures, topUps, daily: proPlan.
   </section>
 
   <script type="application/json" id="pricing-data" set:html={JSON.stringify(data)} />
-  <script is:inline>
+  <script is:inline type="module">
     (function () {
       var d = JSON.parse(document.getElementById('pricing-data').textContent);
       var state = { billing: 'monthly', currency: 'usd', tier: 1 };
