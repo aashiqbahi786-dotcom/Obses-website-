@@ -32,6 +32,7 @@ for (const file of htmlFiles()) {
         for (const q of node.mainEntity)
           if (q['@type'] !== 'Question' || !q.name || q.acceptedAnswer?.['@type'] !== 'Answer' || !q.acceptedAnswer.text) e(`bad FAQ item: ${q.name}`);
       }
+      if (t === 'Article' && (!node.headline || !node.dateModified || !node.author)) e('Article missing headline/dateModified/author');
       if (t === 'BreadcrumbList')
         node.itemListElement.forEach((it, i) => {
           if (it.position !== i + 1 || !it.name || !/^https:\/\//.test(it.item)) e(`bad breadcrumb item ${i + 1}`);

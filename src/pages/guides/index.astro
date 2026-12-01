@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Card from '../../components/Card.astro';
+import Cta from '../../components/Cta.astro';
+import { staticPages } from '../../lib/pages';
+
+const meta = staticPages.guides;
+const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title={meta.title} description={meta.description} path={meta.path} crumbs={[{ label: meta.label, path: meta.path }]}>
+  <PageHeader
+    title="Guides: build, launch and grow without coding"
+    answer="These guides answer the questions people ask before they build: how to make a website or Android app without coding, how to create an AI support agent, how to test an MVP with early users, how to get first users and how to publish on your own domain. Each guide gives clear steps."
+  />
+  <section class="container-x py-6">
+    <h2 class="sr-only">All guides</h2>
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {guides.map((g) => <li><Card href={`/guides/${g.id}`} icon={g.data.icon} title={g.data.title} text={g.data.description} /></li>)}
+    </ul>
+  </section>
+  <Cta />
+</Base>

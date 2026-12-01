@@ -86,9 +86,26 @@ const compare = defineCollection({
   }),
 });
 
+const guides = defineCollection({
+  loader: file('src/content/guides.yaml'),
+  schema: z.object({
+    order: z.number(),
+    title: z.string(),
+    shortTitle: z.string(),
+    metaTitle: z.string().max(60),
+    description: z.string().max(155),
+    icon: z.string(),
+    answer: z.string(),
+    steps: z.array(z.string()),
+    sections: z.array(qa),
+    related: z.array(z.string()),
+    faq: z.array(qa).default([]),
+  }),
+});
+
 const faq = defineCollection({
   loader: file('src/content/faq.yaml'),
   schema: z.object({ items: z.array(qa) }),
 });
 
-export const collections = { products, features, useCases, compare, faq };
+export const collections = { products, features, useCases, compare, guides, faq };

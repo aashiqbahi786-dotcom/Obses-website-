@@ -10,6 +10,7 @@ export async function buildLlmsTxt(full: boolean): Promise<string> {
   const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
   const features = (await getCollection('features')).sort((a, b) => a.data.order - b.data.order);
   const useCases = (await getCollection('useCases')).sort((a, b) => a.data.order - b.data.order);
+  const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
   const compare = (await getCollection('compare')).sort((a, b) => a.data.order - b.data.order);
   const homeFaq = (await getEntry('faq', 'home'))!.data.items;
   const pricingFaq = (await getEntry('faq', 'pricing'))!.data.items;
@@ -46,6 +47,10 @@ export async function buildLlmsTxt(full: boolean): Promise<string> {
   out.push(`## Benchmarks (${latestRun.label}, ${latestRun.date}, model ${latestRun.model})`, '');
   for (const r of latestRun.results) out.push(`- ${r.title}: ${r.headline}. ${r.detail}`);
   out.push(`- Limits: ${latestRun.limits.join(' ')}`, `- Details: ${abs('/benchmarks')}`, '');
+
+  out.push('## Guides', '');
+  for (const g of guides) out.push(`- [${g.data.title}](${abs(`/guides/${g.id}`)}): ${full ? g.data.answer : g.data.description}`);
+  out.push('');
 
   out.push('## Use cases', '');
   for (const u of useCases)

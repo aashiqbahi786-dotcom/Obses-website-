@@ -1,0 +1,259 @@
+# Guides (English). Question-led articles for search and AI answer engines.
+# Only facts that are on the product/feature pages. No numbers except dated benchmarks.
+
+build-a-website-without-coding:
+  order: 1
+  title: How to build a website without coding
+  shortTitle: Build a website without coding
+  metaTitle: How to Build a Website Without Coding (Step by Step)
+  description: A step-by-step guide to building a real website without writing code — describe it, preview it, fix it and publish it, all from one chat.
+  icon: globe
+  answer: >-
+    You can build a website without coding by describing it to an AI website builder. Write what
+    your business does and which pages you need, check the live preview, ask for changes in plain
+    words, and publish. Jiniax does all of this in one chat, checks every change with a build, and
+    shows the cost before each task.
+  steps:
+    - Write a short description of your business, your audience and the pages you need (for example Home, Menu, Contact).
+    - Add your real details — a PDF menu or price list, or a photo of a design you like.
+    - Check the live preview on your phone and ask for changes in the same chat.
+    - Use Undo or version history if a change is not right.
+    - Publish in one tap to a free address, or connect your own domain.
+  sections:
+    - q: What should I write in my first request?
+      a: Say what you sell, who your customers are, which pages you need and the style you like. One or two clear sentences are enough to start; you can refine everything afterwards.
+    - q: Do I need hosting or a domain first?
+      a: No. Publishing gives you a free address in one tap. You can connect your own domain later on the Pro plan and above.
+    - q: How do I know the website works?
+      a: Jiniax runs a typecheck and a build before saving every change, and if the preview shows an error, Fix with AI repairs it.
+  related: [website-builder, publish-and-hosting, custom-domains]
+  faq:
+    - q: Can I edit the website later?
+      a: Yes. Keep chatting to change it, or click on the preview with the visual editor for small edits. Every version is saved.
+
+make-an-android-app-without-coding:
+  order: 2
+  title: How to make an Android app without coding
+  shortTitle: Make an Android app without coding
+  metaTitle: How to Make an Android App Without Coding
+  description: Describe your Android app, try it in a phone-frame preview, then download an APK or publish to Google Play — no coding needed.
+  icon: smartphone
+  answer: >-
+    To make an Android app without coding, describe the screens and what the app should do to an AI
+    app builder. Jiniax builds it with React Native and Expo, shows it running in a phone-frame
+    preview, and lets you download an installable APK or publish to Google Play through your own
+    developer account.
+  steps:
+    - Describe the app's main screens and what each one does.
+    - Try the app in the phone-frame preview and ask for changes.
+    - When it is ready, build an APK to install and share.
+    - Connect your Google Play developer account to publish the app.
+    - Ship small changes as over-the-air updates without a new build.
+  sections:
+    - q: How long does it take to see the app?
+      a: In an internal eval on 2026-11-19 (10 requests), the Android preview was running within 3 minutes in 10 of 10 cases, with a median of 25.6 seconds. See Benchmarks for the method and limits.
+    - q: Do I need an Android phone to build it?
+      a: No. The preview runs in a phone frame inside the builder. Use a real phone to test the APK before publishing.
+    - q: Can my app save data and have user logins?
+      a: Yes. App backends add a real database, login and storage.
+  related: [mobile-app-builder, android-apk-play-store-publishing, app-backends]
+  faq:
+    - q: Which technology is used?
+      a: React Native with Expo.
+
+build-in-your-own-language:
+  order: 3
+  title: How to build a website or app in your own language
+  shortTitle: Build in your own language
+  metaTitle: Build a Website or App in Hindi, Hinglish or Banglish
+  description: You do not need English or tech words to build an app. Describe your idea in Hindi, Hinglish, Banglish or English and the AI replies the same way.
+  icon: languages
+  answer: >-
+    You can build a website or app by describing it in the language you think in. Jiniax understands
+    requests written in Hindi (Devanagari), Hinglish, Banglish and English, replies in the same
+    language and script, and turns the description into a working website, web app or Android app,
+    so non-English speakers do not need tech vocabulary.
+  steps:
+    - Write or speak your idea the way you normally talk.
+    - Read the AI's plan in your language and correct anything it misunderstood.
+    - Switch to Build mode and watch the preview.
+    - Ask for changes in the same language.
+  sections:
+    - q: Will the website itself be in my language?
+      a: The website's text follows what you ask for. You can ask for English pages, Hindi pages, or both.
+    - q: Can I use voice instead of typing?
+      a: Yes. Voice input is useful when typing on a phone is slow.
+  related: [brainstorm-and-build-modes, voice-and-pdf-input, website-builder]
+
+create-an-ai-customer-support-agent:
+  order: 4
+  title: How to create an AI customer support agent without code
+  shortTitle: Create an AI support agent
+  metaTitle: How to Create an AI Customer Support Agent Without Code
+  description: Start from a customer support template, teach it your business, test it in a chat panel and connect it to your app — with permissions you control.
+  icon: bot
+  answer: >-
+    To create an AI customer support agent without code, start from a support template, give it
+    your business details and documents, set its tone and language, and test it in a chat panel.
+    In Jiniax you can then connect it to apps you built, with permission-controlled access and
+    approval before sensitive actions.
+  steps:
+    - Pick the customer support template.
+    - Fill in the basic form — name, tone, language, welcome message — and add documents it should know.
+    - Test it in the chat panel with real customer questions.
+    - Adjust behaviour by chat ("when someone asks about refunds, do X") or in the advanced editor.
+    - Connect it to your app and choose what it may read or change.
+  sections:
+    - q: Can the agent see my customers' data?
+      a: Only through permission-controlled access you set up — never through direct database passwords. Sensitive actions can require your approval.
+    - q: Can I reuse an agent for another business?
+      a: Yes. Save a customized agent as your own template.
+  related: [ai-agent-builder, jiniax-ai-for-apps, app-backends]
+
+what-is-a-3d-scroll-website:
+  order: 5
+  title: What is a 3D scroll website and how do you build one?
+  shortTitle: What is a 3D scroll website?
+  metaTitle: What Is a 3D Scroll Website? How to Build One
+  description: A 3D scroll website tells a story with 3D scenes that move as visitors scroll. Learn when to use one and how to build it without coding.
+  icon: box
+  answer: >-
+    A 3D scroll website is a site where scrolling drives a 3D scene — the camera moves, products
+    turn and scenes change as the visitor scrolls, telling a story instead of showing a flat page.
+    Jiniax builds them from a description, with ready industry kits and a timeline editor, and they
+    run in the visitor's browser, including on phones.
+  steps:
+    - Describe the story you want to tell — your product, brand or journey.
+    - Pick a ready kit (farm and food, restaurant, car rental, mobile shop, café).
+    - Edit scenes as blocks in the Story Timeline Editor.
+    - Preview on desktop and phone, then publish like any other website.
+  sections:
+    - q: When is a 3D website worth it?
+      a: For launches, premium products and brands where the experience matters — for example showing a product from every angle or a car turning as you scroll.
+    - q: Is it bad for SEO?
+      a: Not when important text stays in the page's HTML and not only inside the 3D canvas, which is how Jiniax builds them.
+    - q: Does it work on phones?
+      a: Yes. It supports touch and swipe and adjusts quality automatically for the device.
+  related: [3d-website-builder, publish-and-hosting]
+
+test-your-mvp-with-early-users:
+  order: 6
+  title: How to test your MVP with early users
+  shortTitle: Test your MVP with early users
+  metaTitle: How to Test Your MVP With Early Users — A Simple Guide
+  description: Build a first version fast, put it in front of real people, collect ratings and feedback, and improve it before a bigger launch.
+  icon: flask-conical
+  answer: >-
+    To test an MVP with early users, build the smallest version that shows your core idea, publish
+    it, and put it where people who want new products can try it. On Jiniax, you showcase it on
+    Launchpad, where visitors test it and leave ratings and feedback that you read in your creator dashboard.
+  steps:
+    - Write down the one problem your product solves and the one action users should take.
+    - Build only that in Brainstorm and Build modes; check the cost estimate before each task.
+    - Publish and list it on Launchpad with screenshots and a live demo link.
+    - Read ratings and feedback in your creator dashboard.
+    - Fix the top issues and repeat.
+  sections:
+    - q: What makes feedback useful?
+      a: Specific feedback from people who actually tried the product. Launchpad reviews come from signed-in users with real activity, one review per person per listing.
+    - q: Does Launchpad guarantee users?
+      a: No. It gives your product visibility and a place to collect feedback; results depend on the product.
+  related: [launchpad, web-app-builder, brainstorm-and-build-modes]
+
+get-your-first-users:
+  order: 7
+  title: How to get the first users for your app
+  shortTitle: Get your first users
+  metaTitle: How to Get the First Users for Your App or Website
+  description: Publishing is only half the job. Showcase your product, collect reviews and use promotion to reach your first users.
+  icon: users
+  answer: >-
+    Getting first users means putting your product where people discover new things and making it
+    easy to try. With Jiniax, publish your app, list it on Launchpad with a live demo, collect
+    ratings and feedback, and use the promotion coupon included in paid plans to show it as a
+    labelled promoted card inside Jiniax.
+  steps:
+    - Publish your app with a clear name and one-line promise.
+    - Showcase it on Launchpad with screenshots and a live demo link.
+    - Ask early visitors for ratings and feedback.
+    - Use your promotion coupon to run a promoted campaign.
+    - Share your link with your own customers and community.
+  sections:
+    - q: Is the promotion really free?
+      a: The promotion coupon is included with Starter, Pro, Launch and Scale plans, so there is no extra charge for it.
+    - q: Will promotion bring sales?
+      a: Promotion increases visibility; it does not guarantee clicks, leads or sales.
+  related: [launchpad, ads-promotion, publish-and-hosting]
+
+make-a-restaurant-website:
+  order: 8
+  title: How to make a restaurant website with your menu
+  shortTitle: Make a restaurant website
+  metaTitle: How to Make a Restaurant Website With Your Menu
+  description: Put your menu, timings, location and contact online by describing your restaurant and uploading your menu PDF — no coding needed.
+  icon: utensils
+  answer: >-
+    To make a restaurant website, describe your restaurant, upload your menu as a PDF or photo, and
+    ask for pages for the menu, timings, location and contact. Jiniax builds the site from your real
+    details, shows it in a live preview, and publishes it in one tap. Add online orders with a
+    database when you are ready.
+  steps:
+    - Describe your restaurant — cuisine, city, opening hours.
+    - Upload the menu PDF or a clear photo of it.
+    - Ask for a call or WhatsApp button and a map link.
+    - Check the preview on your phone, then publish.
+    - Add online orders later with App backends.
+  sections:
+    - q: Can I update prices later?
+      a: Yes. Tell the AI the new prices or upload a new menu, and publish again.
+    - q: Can customers order online?
+      a: Yes. App backends let the site save orders in a real database.
+  related: [website-builder, voice-and-pdf-input, app-backends]
+
+why-ai-app-builders-cost-different-amounts:
+  order: 9
+  title: Why AI app builders cost different amounts — and how to spend less
+  shortTitle: How to spend less on AI building
+  metaTitle: Why AI App Builders Cost Different Amounts
+  description: AI building costs depend on how much text the AI reads and writes. Learn what drives the cost and how a code graph and caching keep it down.
+  icon: coins
+  answer: >-
+    AI app builders charge for the work the AI does, which grows with how much of your project it
+    has to read on every step. Jiniax keeps this down with a code graph that sends only the code a
+    task needs and with caching, and it shows a credit estimate before every task so you decide first.
+  steps:
+    - Plan in Brainstorm mode before building, so fewer changes are needed later.
+    - Check the credit estimate before each task.
+    - Ask for one clear change at a time.
+    - Use the visual editor for small text and colour fixes.
+  sections:
+    - q: What is a code graph?
+      a: A live map of your project's files, components and functions. It lets the AI read only what a task needs instead of the whole project.
+    - q: Has caching been measured?
+      a: In an internal A/B test on 2026-11-18 (3 tasks per mode), prompt caching cut the average cost per task by 37%. It is a very small sample; see Benchmarks.
+  related: [smart-code-graph, credit-estimate-before-every-task, visual-editor]
+
+connect-a-custom-domain:
+  order: 10
+  title: How to publish a website on your own domain
+  shortTitle: Publish on your own domain
+  metaTitle: How to Publish a Website on Your Own Domain
+  description: Publish your website to a free address in one tap, then connect your own domain with a single DNS record and automatic SSL.
+  icon: link
+  answer: >-
+    To publish a website on your own domain, first publish it to a free address, then connect a
+    domain you own. In Jiniax you enter your domain, add the DNS record shown at your registrar, and
+    the domain is verified and secured with SSL automatically. Custom domains are included on the
+    Pro plan and above.
+  steps:
+    - Buy a domain from any registrar.
+    - Publish your site in one tap.
+    - Open Custom domain and enter your domain.
+    - Add the DNS record shown at your registrar.
+    - Wait for verification; SSL turns on automatically.
+  sections:
+    - q: What happens before my site goes live?
+      a: A security scan checks for leaked secret keys and phishing-like pages.
+    - q: Can I take the site down?
+      a: Yes. Unpublish at any time or roll back to an earlier version.
+  related: [custom-domains, publish-and-hosting, pre-publish-security-scan]

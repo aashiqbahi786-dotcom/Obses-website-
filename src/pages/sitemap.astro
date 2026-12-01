@@ -1,0 +1,40 @@
+---
+/** Human-readable sitemap. The XML sitemap for search engines is /sitemap-index.xml. */
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { staticPages } from '../lib/pages';
+
+const meta = staticPages.sitemap;
+const by = <T extends { data: { order: number } }>(a: T, b: T) => a.data.order - b.data.order;
+const [products, features, guides, useCases, compare] = await Promise.all([
+  getCollection('products'), getCollection('features'), getCollection('guides'), getCollection('useCases'), getCollection('compare'),
+]);
+const groups = [
+  { title: 'Products', links: products.sort(by).map((p) => ({ href: `/${p.id}`, label: p.data.name })) },
+  { title: 'Features', links: features.sort(by).map((f) => ({ href: `/features/${f.id}`, label: f.data.shortTitle })) },
+  { title: 'Guides', links: guides.sort(by).map((g) => ({ href: `/guides/${g.id}`, label: g.data.title })) },
+  { title: 'Use cases', links: useCases.sort(by).map((u) => ({ href: `/use-cases/${u.id}`, label: u.data.title })) },
+  { title: 'Comparisons', links: compare.sort(by).map((c) => ({ href: `/compare/${c.id}`, label: `Jiniax vs ${c.data.name}` })) },
+  {
+    title: 'Company',
+    links: Object.values(staticPages).filter((p) => p.path !== '/sitemap').map((p) => ({ href: p.path, label: p.label })),
+  },
+];
+---
+<Base title={meta.title} description={meta.description} path={meta.path} crumbs={[{ label: meta.label, path: meta.path }]}>
+  <PageHeader
+    title="Sitemap"
+    answer="This page lists every page on the Jiniax website, grouped by type: the five products, every feature, step-by-step guides, use cases by business type, comparisons with other AI app builders, and company pages such as pricing, benchmarks, about and contact. Search engines use the XML sitemap at /sitemap-index.xml."
+  />
+  <section class="container-x grid gap-10 py-6 sm:grid-cols-2 lg:grid-cols-3">
+    {groups.map((g) => (
+      <nav aria-label={`Sitemap: ${g.title}`}>
+        <h2 class="text-lg font-bold">{g.title}</h2>
+        <ul class="mt-3 space-y-2 text-sm">
+          {g.links.map((l) => <li><a class="text-accent underline-offset-2 hover:underline" href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+    ))}
+  </section>
+</Base>

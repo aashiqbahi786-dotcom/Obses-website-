@@ -43,6 +43,19 @@ export const staticPages = {
     description:
       'Restaurants, cafés, farm and food businesses, shops, creators, students, startups and agencies: what Jiniax builds for each, with example prompts.',
   },
+  guides: {
+    path: '/guides',
+    label: 'Guides',
+    title: 'Guides — Build, Launch and Grow Without Coding',
+    description:
+      'Step-by-step guides: build a website or Android app without coding, create an AI agent, test your MVP, get first users and publish on your own domain.',
+  },
+  sitemap: {
+    path: '/sitemap',
+    label: 'Sitemap',
+    title: 'Sitemap — All Jiniax Pages',
+    description: 'Every page on the Jiniax website in one place: products, features, guides, use cases, comparisons, pricing and company pages.',
+  },
   why: {
     path: '/why-jiniax',
     label: 'Why Jiniax',

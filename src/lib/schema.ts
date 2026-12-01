@@ -77,4 +77,19 @@ export const breadcrumbList = (crumbs: { label: string; path: string }[]) => ({
   })),
 });
 
+/** Guide article (HowTo-style steps live in the HTML as an ordered list). */
+export const article = (p: { path: string; title: string; description: string; image: string }) => ({
+  '@type': 'Article',
+  '@id': abs(p.path) + '#article',
+  headline: p.title,
+  description: p.description,
+  image: p.image,
+  inLanguage: 'en',
+  datePublished: site.contentUpdated,
+  dateModified: site.contentUpdated,
+  author: { '@id': abs('/#organization') },
+  publisher: { '@id': abs('/#organization') },
+  mainEntityOfPage: { '@id': abs(p.path) + '#webpage' },
+});
+
 export const graph = (nodes: object[]) => ({ '@context': 'https://schema.org', '@graph': nodes });

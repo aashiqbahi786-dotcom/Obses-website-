@@ -61,3 +61,8 @@
 ## Pre-launch again + SEO/AEO/GEO layer (founder, 2026-12-01)
 - `prelaunch: true` restored (noindex) until the product launch — founder approved after the audit.
 - Added for search and AI engines: WebPage node per page with `dateModified` (from `site.contentUpdated`), visible "Updated" date, Organization logo (`/logo.png`, generated), SoftwareApplication `offers` (USD 0–59, from /pricing), `og:locale`, hreflang en/x-default, sitemap `lastmod`, llms.txt "Last updated". Validator now requires WebPage, Organization logo and offers.
+
+## Guides + HTML sitemap (founder, 2026-12-01)
+- 10 English guides at `/guides/<slug>` (founder: English only, no Hinglish) with steps, question H2s, FAQ, Article JSON-LD and related products. Content uses only facts already on product/feature pages.
+- HTML sitemap at `/sitemap`; XML sitemap stays at `/sitemap-index.xml` (64 URLs, built automatically).
+- Nav adds "Guides"; desktop nav now shows from 1024px (menu button below that) so labels never wrap.

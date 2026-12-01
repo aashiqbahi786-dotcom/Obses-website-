@@ -12,14 +12,14 @@ const isActive = (href: string) => current === href || current.startsWith(href +
     <a href="/" class="flex items-center gap-2 font-bold text-lg" aria-label={`${site.name} home`}>
       <Logo />
     </a>
-    <nav aria-label="Main" class="ml-6 hidden md:block">
+    <nav aria-label="Main" class="ml-6 hidden lg:block">
       <ul class="flex items-center gap-1">
         {nav.map((item) => (
           <li>
             <a
               href={item.href}
               class:list={[
-                'rounded-sm px-3 py-2 text-sm font-medium hover:bg-surface',
+                'whitespace-nowrap rounded-sm px-3 py-2 text-sm font-medium hover:bg-surface',
                 isActive(item.href) ? 'text-fg' : 'text-muted',
               ]}
               aria-current={isActive(item.href) ? 'page' : undefined}
@@ -32,9 +32,9 @@ const isActive = (href: string) => current === href || current.startsWith(href +
       <ThemeToggle />
       <a
         href="/invite"
-        class="hidden sm:inline-flex items-center rounded-sm bg-accent px-4 py-2 text-sm font-semibold text-accent-contrast hover:bg-accent-hover"
+        class="hidden sm:inline-flex items-center whitespace-nowrap rounded-sm bg-accent px-4 py-2 text-sm font-semibold text-accent-contrast hover:bg-accent-hover"
       >Request an invite</a>
-      <details class="md:hidden relative" data-mobile-menu>
+      <details class="lg:hidden relative" data-mobile-menu>
         <summary class="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-line" aria-label="Open menu">
           <Icon name="menu" />
         </summary>

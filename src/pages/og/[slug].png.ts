@@ -20,6 +20,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
   for (const p of await getCollection('products')) pages.push({ path: `/${p.id}`, title: p.data.name, kicker: 'Product' });
   for (const f of await getCollection('features'))
     pages.push({ path: `/features/${f.id}`, title: f.data.title, kicker: f.data.status === 'coming-soon' ? 'Coming soon' : 'Feature' });
+  for (const g of await getCollection('guides')) pages.push({ path: `/guides/${g.id}`, title: g.data.shortTitle, kicker: 'Guide' });
   for (const u of await getCollection('useCases')) pages.push({ path: `/use-cases/${u.id}`, title: u.data.title, kicker: 'Use case' });
   for (const c of await getCollection('compare')) pages.push({ path: `/compare/${c.id}`, title: `Jiniax vs ${c.data.name}`, kicker: 'Compare' });
   return pages.map((p) => ({ params: { slug: ogSlug(p.path) }, props: p }));
