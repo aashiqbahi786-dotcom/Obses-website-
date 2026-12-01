@@ -38,7 +38,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     prelaunchHeaders,
-    sitemap({ filter: (page) => !page.includes('/404') && !/\/features\/(ai-website-builder|ai-web-app-builder|android-app-builder|ai-agents|premium-3d-storytelling-websites|obsess-ai-for-apps)$/.test(page) && !/\/why-obsess$/.test(page) }),
+    sitemap({ lastmod: new Date(site.contentUpdated), filter: (page) => !page.includes('/404') && !/\/features\/(ai-website-builder|ai-web-app-builder|android-app-builder|ai-agents|premium-3d-storytelling-websites|obsess-ai-for-apps)$/.test(page) && !/\/why-obsess$/.test(page) }),
   ],
   // Cast: @tailwindcss/vite is typed against a newer Vite than Astro 5 bundles; works at runtime.
   vite: { plugins: [/** @type {any} */ (tailwindcss())] },

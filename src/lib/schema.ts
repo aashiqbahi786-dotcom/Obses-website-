@@ -8,7 +8,8 @@ export const organization = () => ({
   name: site.name,
   url: site.url,
   email: site.contactEmail,
-  ...(site.logo ? { logo: abs(site.logo) } : {}),
+  ...(site.logo ? { logo: { '@type': 'ImageObject', url: abs(site.logo), width: 512, height: 512 } } : {}),
+  description: site.tagline,
   ...(site.social.length ? { sameAs: site.social.map((s) => s.url) } : {}),
 });
 
@@ -21,15 +22,40 @@ export const website = () => ({
   inLanguage: 'en',
 });
 
-/** No `offers` until pricing is live (truth rule). */
+/** Prices from /pricing (USD per month). */
+const offers = {
+  '@type': 'AggregateOffer',
+  priceCurrency: 'USD',
+  lowPrice: '0',
+  highPrice: '59',
+  offerCount: 5,
+  url: abs('/pricing'),
+};
+
 export const softwareApplication = (description: string, name: string = site.name, path = '/') => ({
   '@type': 'SoftwareApplication',
   name: name === site.name ? name : `${site.name} ${name}`,
   url: abs(path),
   applicationCategory: 'DeveloperApplication',
-  operatingSystem: 'Web',
+  operatingSystem: 'Web, Android',
   description,
+  inLanguage: 'en',
+  offers,
   publisher: { '@id': abs('/#organization') },
+});
+
+/** Per-page node: freshness (dateModified) and links to site/org for AI and search engines. */
+export const webPage = (p: { path: string; title: string; description: string; image: string }) => ({
+  '@type': 'WebPage',
+  '@id': abs(p.path) + '#webpage',
+  url: abs(p.path),
+  name: p.title,
+  description: p.description,
+  inLanguage: 'en',
+  isPartOf: { '@id': abs('/#website') },
+  about: { '@id': abs('/#organization') },
+  primaryImageOfPage: { '@type': 'ImageObject', url: p.image },
+  dateModified: site.contentUpdated,
 });
 
 export const faqPage = (items: { q: string; a: string }[]) => ({

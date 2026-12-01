@@ -67,6 +67,6 @@ export async function buildLlmsTxt(full: boolean): Promise<string> {
   } else {
     out.push('## Optional', '', `- [Full text for AI assistants](${abs('/llms-full.txt')})`, '');
   }
-  out.push(`Contact: ${site.contactEmail}`, '');
+  out.push(`Last updated: ${site.contentUpdated}`, `Contact: ${site.contactEmail}`, '');
   return out.join('\n');
 }

@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import { site } from '../config/site';
 import { ogSlug } from '../lib/pages';
-import { graph, organization, website, breadcrumbList } from '../lib/schema';
+import { graph, organization, website, breadcrumbList, webPage } from '../lib/schema';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -23,6 +23,7 @@ const fullCrumbs = crumbs ? [{ label: 'Home', path: '/' }, ...crumbs] : null;
 const ld = graph([
   organization(),
   website(),
+  webPage({ path, title, description, image: ogImage }),
   ...(fullCrumbs ? [breadcrumbList(fullCrumbs)] : []),
   ...schema,
 ]);
@@ -39,10 +40,14 @@ const ld = graph([
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/logo.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary" />
 
+    <link rel="alternate" hreflang="en" href={canonical} />
+    <link rel="alternate" hreflang="x-default" href={canonical} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

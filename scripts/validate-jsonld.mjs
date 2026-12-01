@@ -8,6 +8,7 @@ const need = {
   SoftwareApplication: ['name', 'applicationCategory', 'operatingSystem', 'description'],
   FAQPage: ['mainEntity'],
   BreadcrumbList: ['itemListElement'],
+  WebPage: ['url', 'name', 'description', 'dateModified', 'isPartOf'],
 };
 
 for (const file of htmlFiles()) {
@@ -24,7 +25,8 @@ for (const file of htmlFiles()) {
       const t = node['@type'];
       types.add(t);
       for (const k of need[t] ?? []) if (node[k] == null || node[k] === '') e(`${t} missing ${k}`);
-      if (t === 'SoftwareApplication' && 'offers' in node) e('SoftwareApplication must not have offers until pricing is live');
+      if (t === 'SoftwareApplication' && !node.offers?.priceCurrency) e('SoftwareApplication needs offers with priceCurrency');
+      if (t === 'Organization' && !node.logo?.url) e('Organization needs a logo');
       if (t === 'FAQPage') {
         if (!node.mainEntity.length) e('FAQPage empty');
         for (const q of node.mainEntity)
@@ -36,7 +38,7 @@ for (const file of htmlFiles()) {
         });
     }
   }
-  for (const t of ['Organization', 'WebSite']) if (!types.has(t)) e(`missing ${t}`);
+  for (const t of ['Organization', 'WebSite', 'WebPage']) if (!types.has(t)) e(`missing ${t}`);
   if (route !== '/' && route !== '/404' && !types.has('BreadcrumbList')) e('missing BreadcrumbList');
   if ((route === '/' || route === '/product') && !types.has('SoftwareApplication')) e('missing SoftwareApplication');
   if (read(file).includes('id="faq-heading"') && !types.has('FAQPage')) e('has FAQ markup but no FAQPage');

@@ -57,3 +57,7 @@
 - Brand renamed from the working name "Obsess" to **Jiniax** across the site (text, titles, OG images, favicon "J").
 - URL changes with 301 redirects: `/why-obsess` → `/why-jiniax`, `/features/obsess-ai-for-apps` → `/features/jiniax-ai-for-apps`.
 - `wrangler.jsonc` now declares `jiniax.com` and `www.jiniax.com` as Worker custom domains, so Workers Builds attaches them on deploy.
+
+## Pre-launch again + SEO/AEO/GEO layer (founder, 2026-12-01)
+- `prelaunch: true` restored (noindex) until the product launch — founder approved after the audit.
+- Added for search and AI engines: WebPage node per page with `dateModified` (from `site.contentUpdated`), visible "Updated" date, Organization logo (`/logo.png`, generated), SoftwareApplication `offers` (USD 0–59, from /pricing), `og:locale`, hreflang en/x-default, sitemap `lastmod`, llms.txt "Last updated". Validator now requires WebPage, Organization logo and offers.

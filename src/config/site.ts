@@ -18,7 +18,7 @@ export const site = {
   /** Shown in the footer and in JSON-LD; leave empty until accounts exist. */
   social: [] as { name: string; url: string }[],
   /** Text logo until the real logo exists. Set a path in /public to switch. */
-  logo: null as string | null,
+  logo: '/logo.png' as string | null,
   status: 'Invite-only Alpha',
   /** Temporary Cloudflare address: always noindex (duplicate of the real domain). */
   tempHost: 'obses-website.aashiqbahi786.workers.dev',
@@ -31,7 +31,9 @@ export const site = {
    * Launch day: set `domain` above to the real domain (canonical, sitemap, OG and
    * JSON-LD all read it) and set this to false.
    */
-  prelaunch: false,
+  prelaunch: true,
+  /** Date the site content was last reviewed (WebPage dateModified, "Updated" label, sitemap lastmod). Update when content changes. */
+  contentUpdated: '2026-12-01',
 } as const;
 
 export const nav = [
