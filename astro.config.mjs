@@ -11,8 +11,10 @@ const prelaunchHeaders = {
   name: 'prelaunch-noindex-header',
   hooks: {
     'astro:build:done': ({ dir }) => {
+      // The temporary workers.dev address is always noindex (it duplicates the real domain).
+      appendFileSync(new URL('_headers', dir), `\n# Temporary address: never index.\nhttps://${site.tempHost}/*\n  X-Robots-Tag: noindex\n`);
       if (!site.prelaunch) return;
-      appendFileSync(new URL('_headers', dir), '\n# Pre-launch (site.prelaunch = true): keep the temporary address out of search results.\n/*\n  X-Robots-Tag: noindex\n');
+      appendFileSync(new URL('_headers', dir), '\n# Pre-launch (site.prelaunch = true): keep every address out of search results.\n/*\n  X-Robots-Tag: noindex\n');
     },
   },
 };

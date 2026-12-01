@@ -6,7 +6,7 @@
  *   domain        ← {{BRAND_DOMAIN}}   (".example" is a reserved, non-real TLD)
  *   contactEmail  ← {{CONTACT_EMAIL}}
  */
-const domain = 'obsess.example';
+const domain = 'jiniax.com';
 
 export const site = {
   name: 'Obsess',
@@ -20,7 +20,9 @@ export const site = {
   /** Text logo until the real logo exists. Set a path in /public to switch. */
   logo: null as string | null,
   status: 'Invite-only Alpha',
-  /** True while domain/email above are placeholders. */
+  /** Temporary Cloudflare address: always noindex (duplicate of the real domain). */
+  tempHost: 'obses-website.aashiqbahi786.workers.dev',
+  /** True while the contact email above is not set up yet. */
   placeholders: true,
   /**
    * Pre-launch: the site is built ahead of the product launch (founder 2026-11-20).
@@ -29,7 +31,7 @@ export const site = {
    * Launch day: set `domain` above to the real domain (canonical, sitemap, OG and
    * JSON-LD all read it) and set this to false.
    */
-  prelaunch: true,
+  prelaunch: false,
 } as const;
 
 export const nav = [

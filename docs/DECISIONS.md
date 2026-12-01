@@ -43,3 +43,8 @@
 ## Temporary address protection (2026-11-20)
 - Until the real domain is live: `X-Robots-Tag: noindex` on every response (appended to `dist/_headers` at build when `site.prelaunch`), plus the noindex meta. robots.txt **allows** crawling in pre-launch (a `Disallow` would hide the noindex from search engines).
 - Canonical, sitemap, OG and JSON-LD URLs come only from `site.domain`; they switch to the real domain with that one change.
+
+## Real domain (founder, 2026-12-01)
+- Domain **jiniax.com** (bought on Cloudflare). `site.domain` set; canonical, sitemap, OG, JSON-LD and llms.txt now use it. `prelaunch` set to false.
+- The temporary `obses-website.aashiqbahi786.workers.dev` address always gets `X-Robots-Tag: noindex` (host-specific rule in `_headers`), so only jiniax.com is indexed.
+- Contact email is `hello@jiniax.com` (derived from the domain) — needs Cloudflare Email Routing set up by the founder.
