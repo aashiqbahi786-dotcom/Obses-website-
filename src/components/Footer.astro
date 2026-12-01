@@ -40,12 +40,14 @@ const year = new Date().getFullYear();
         <li><a class="text-night-muted hover:text-night-text" href="/contact">Contact</a></li>
         <li><a class="text-night-muted hover:text-night-text" href="/privacy">Privacy</a></li>
         <li><a class="text-night-muted hover:text-night-text" href="/terms">Terms</a></li>
+        <li><a class="text-night-muted hover:text-night-text" href="/refund-policy">Refunds and cancellation</a></li>
+        <li><a class="text-night-muted hover:text-night-text" href="/delivery-policy">Service delivery</a></li>
         <li><a class="text-night-muted hover:text-night-text" href="/guides">Guides</a></li>
         <li><a class="text-night-muted hover:text-night-text" href="/sitemap">Sitemap</a></li>
       </ul>
     </nav>
   </div>
   <div class="border-t border-night-line">
-    <p class="container-x py-6 text-sm text-night-muted">© {year} {site.name}</p>
+    <p class="container-x py-6 text-sm text-night-muted">© {year} {site.legal.businessName || site.name}{site.legal.address && ` · ${site.legal.address}`} · <a href={`mailto:${site.legal.supportEmail}`} class="hover:text-night-text">{site.legal.supportEmail}</a></p>
   </div>
 </footer>

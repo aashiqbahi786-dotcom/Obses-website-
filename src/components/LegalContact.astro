@@ -1,0 +1,12 @@
+---
+/** Contact block used at the end of every policy page. Empty fields are hidden. */
+import { site } from '../config/site';
+const l = site.legal;
+---
+<ul>
+  {l.businessName && <li><strong>Business:</strong> {l.businessName}{l.businessType && ` (${l.businessType})`}</li>}
+  {l.address && <li><strong>Address:</strong> {l.address}</li>}
+  <li><strong>Email:</strong> <a href={`mailto:${l.supportEmail}`}>{l.supportEmail}</a></li>
+  {l.phone && <li><strong>Phone:</strong> <a href={`tel:${l.phone.replace(/\s/g, '')}`}>{l.phone}</a></li>}
+  {l.gstin && <li><strong>GSTIN:</strong> {l.gstin}</li>}
+</ul>

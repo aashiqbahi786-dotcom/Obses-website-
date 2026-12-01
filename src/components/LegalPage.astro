@@ -1,0 +1,13 @@
+---
+/** Policy page shell: H1, answer block, "last updated", business identity, body. */
+import PageHeader from './PageHeader.astro';
+import { site } from '../config/site';
+interface Props { title: string; answer: string }
+const { title, answer } = Astro.props;
+const l = site.legal;
+const updated = new Date(l.policiesUpdated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<PageHeader title={title} answer={answer}>
+  <p class="mt-2 text-sm text-muted">Effective {updated}{l.businessName && <> · Operated by {l.businessName}{l.businessType && ` (${l.businessType})`}</>}</p>
+</PageHeader>
+<section class="container-x prose-o max-w-3xl py-6"><slot /></section>

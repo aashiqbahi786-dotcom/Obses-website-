@@ -435,6 +435,7 @@ const lede = 'mt-4 max-w-2xl text-lg text-muted';
           <li class:list={['flex flex-col rounded-md border bg-card p-5', p.highlight ? 'border-fg' : 'border-line']}>
             <h3 class="font-semibold">{p.name}</h3>
             <p class="mt-2"><span class="font-display text-3xl font-extrabold">{p.price}</span><span class="text-sm text-muted"> /month</span></p>
+            {p.inr && <p class="text-sm text-muted">In India: <span class="font-semibold text-fg">{p.inr}</span> /month</p>}
             <p class="mt-1 text-sm text-muted">{p.credits}</p>
             <ul class="mt-4 space-y-1.5 text-sm">{p.items.map((i) => <li class="flex items-start gap-2"><span class="mt-0.5 text-ok"><Icon name="check" size={14} /></span>{i}</li>)}</ul>
           </li>

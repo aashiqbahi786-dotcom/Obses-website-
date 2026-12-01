@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import LegalPage from '../components/LegalPage.astro';
+import LegalContact from '../components/LegalContact.astro';
+import { staticPages } from '../lib/pages';
+import { site } from '../config/site';
+
+const meta = staticPages.delivery;
+---
+<Base title={meta.title} description={meta.description} path={meta.path} crumbs={[{ label: meta.label, path: meta.path }]}>
+  <LegalPage
+    title="Service delivery policy"
+    answer={`${site.name} is an online software service. Nothing is shipped. When you pay for a plan or credits, the plan and its credits are added to your ${site.name} account online straight away, and you receive a payment receipt by email. You use the service in your web browser or phone at ${site.appUrl}.`}
+  >
+    <h2>How is the service delivered?</h2>
+    <p>Online, through your {site.name} account. Paid plans and credits are activated automatically after a successful payment. There is no physical product and no shipping.</p>
+    <h2>Where can I use it?</h2>
+    <p>Anywhere with an internet connection, in a modern web browser on a computer or phone.</p>
+    <h2>What if my plan does not start after payment?</h2>
+    <p>Email <a href={`mailto:${site.legal.supportEmail}`}>{site.legal.supportEmail}</a> with your payment receipt. We will activate your plan or refund the payment in full.</p>
+    <h2>How can I contact you?</h2>
+    <LegalContact />
+  </LegalPage>
+</Base>

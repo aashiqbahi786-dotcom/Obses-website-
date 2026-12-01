@@ -107,14 +107,26 @@ export const staticPages = {
   privacy: {
     path: '/privacy',
     label: 'Privacy',
-    title: 'Privacy Policy (Draft) — Jiniax',
-    description: 'Draft privacy policy for the Jiniax website and builder. To be reviewed by a lawyer before launch.',
+    title: 'Privacy Policy — Jiniax',
+    description: 'How Jiniax collects, uses, shares and protects personal data on the website, in the builder and in payments, and how to reach us.',
+  },
+  refund: {
+    path: '/refund-policy',
+    label: 'Refund and cancellation',
+    title: 'Refund and Cancellation Policy — Jiniax',
+    description: 'Cancel any time. Ask for a full refund within 14 days of any payment. How to request a refund and how long it takes to reach you.',
+  },
+  delivery: {
+    path: '/delivery-policy',
+    label: 'Service delivery',
+    title: 'Service Delivery Policy — Jiniax',
+    description: 'Jiniax is a digital service. Access is delivered online right after payment; nothing is shipped. What happens if access does not start.',
   },
   terms: {
     path: '/terms',
     label: 'Terms',
-    title: 'Terms of Service (Draft) — Jiniax',
-    description: 'Draft terms of service for Jiniax. To be reviewed by a lawyer before launch.',
+    title: 'Terms of Service — Jiniax',
+    description: 'The terms for using Jiniax: accounts, plans and billing, payments through Razorpay and Paddle, acceptable use, ownership and liability.',
   },
 } satisfies Record<string, PageMeta>;
 

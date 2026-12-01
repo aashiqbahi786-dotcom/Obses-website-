@@ -2,6 +2,8 @@
 export interface Plan {
   name: string;
   price: string;
+  /** Price in India (₹ per month), set by the founder. Shown only when filled. */
+  inr?: string;
   credits: string;
   items: string[];
   highlight?: boolean;

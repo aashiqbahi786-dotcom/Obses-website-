@@ -49,6 +49,9 @@ _Last updated: 2026-11-20_
 - 27 criteria / 5 groups, Bubble added, facts re-checked 2026-12-01, trust + FAQ sections. Live on `main`.
 - Pending: allow `bubble.io` (and Dora's site) to verify those two competitors.
 
+## Payment gateway readiness (2026-12-01)
+- Policy pages done; waiting for founder details (see `npm run check:payments`).
+
 ## Pending
 - **Founder info for About page (parked by founder):** Maidul Mallick, Kolkata, India — add when the founder says so.
 - Confirm "Launchpad spotlight, 7/14 days" wording for Launch/Scale plans.

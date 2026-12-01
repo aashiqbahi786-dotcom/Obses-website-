@@ -8,6 +8,7 @@ import Cta from '../components/Cta.astro';
 import { staticPages } from '../lib/pages';
 import { faqPage } from '../lib/schema';
 import { plans } from '../lib/pricing';
+import { site } from '../config/site';
 
 const meta = staticPages.pricing;
 const faq = (await getEntry('faq', 'pricing'))!.data.items;
@@ -25,6 +26,7 @@ const faq = (await getEntry('faq', 'pricing'))!.data.items;
         <li class:list={['flex flex-col rounded-md border p-5', p.highlight ? 'border-accent' : 'border-line']}>
           <h3 class="font-semibold">{p.name}</h3>
           <p class="mt-2"><span class="text-3xl font-extrabold">{p.price}</span><span class="text-sm text-muted"> /month</span></p>
+          {p.inr && <p class="text-sm text-muted">In India: <span class="font-semibold text-fg">{p.inr}</span> /month</p>}
           <p class="mt-2 text-sm">{p.credits}</p>
           {p.items.length > 0 && (
             <ul class="mt-4 space-y-2 text-sm">
@@ -39,6 +41,13 @@ const faq = (await getEntry('faq', 'pricing'))!.data.items;
   </section>
 
   <section class="container-x prose-o max-w-3xl py-4">
+    <h2>How does billing work?</h2>
+    <ul>
+      <li>Paid plans are monthly subscriptions that renew automatically. Cancel any time.</li>
+      <li>Customers in India pay in Indian rupees through Razorpay; customers elsewhere pay in US dollars through Paddle. Taxes are added where the law requires.</li>
+      <li>Full refund within {site.legal.refundDays} days of any payment — see the <a href="/refund-policy">refund and cancellation policy</a>.</li>
+    </ul>
+
     <h2>How do credits work?</h2>
     <ul>
       <li>One credit is about <strong>$0.25</strong> of value.</li>

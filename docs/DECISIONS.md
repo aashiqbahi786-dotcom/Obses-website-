@@ -81,3 +81,9 @@
 - Newly verified competitor strengths are shown honestly (e.g. Lovable: Google Search Console integration, SEO/AEO tools, ad campaigns via Google/YouTube/Facebook; Replit: feedback widget; v0: community gallery; Emergent: AI Agent Builder).
 - `/compare`: founder headline + supporting message, research byline and checked date, competitor selector, category filters, full matrix, "More than an AI builder" (A–F with Free / All plans / Paid plans tags), "Build with confidence" (8 answers from real policies), 9 natural-language FAQs, CTAs to existing pages. Article (author = Jiniax, dateModified = checked date) + FAQPage schema.
 - Not done on purpose: "Neo4j Graph Engine" wording (the engine currently runs in memory; Neo4j is optional in the platform plan) — called "Jiniax Graph Engine". Product schema not added (no reviews/ratings to support it; SoftwareApplication with offers is used instead).
+
+## Payment gateways (founder, 2026-12-01)
+- **Razorpay first** (India, INR, UPI), then **Paddle** (USD worldwide, Merchant of Record). Indian customers pay in INR; others in USD.
+- **Refund policy: full refund within 14 days of any payment, cancel any time** (Paddle rejects under 14 days or "all sales final").
+- Added for gateway review: `/refund-policy`, `/delivery-policy`; Terms and Privacy rewritten as final (no "draft" label), Terms name Paddle.com as Merchant of Record for USD orders; footer and contact show business details from `site.legal`. Lawyer review still recommended.
+- Readiness check: `npm run check:payments` lists missing founder details (business name/type, address, phone, Grievance Officer, INR prices).

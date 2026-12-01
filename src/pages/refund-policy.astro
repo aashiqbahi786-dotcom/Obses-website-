@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import LegalPage from '../components/LegalPage.astro';
+import LegalContact from '../components/LegalContact.astro';
+import { staticPages } from '../lib/pages';
+import { site } from '../config/site';
+
+const meta = staticPages.refund;
+const d = site.legal.refundDays;
+---
+<Base title={meta.title} description={meta.description} path={meta.path} crumbs={[{ label: meta.label, path: meta.path }]}>
+  <LegalPage
+    title="Refund and cancellation policy"
+    answer={`You can cancel your ${site.name} subscription at any time, and you can ask for a full refund within ${d} days of any payment — no questions asked. After cancelling, your plan stays active until the end of the period you paid for. This page explains how to cancel, how to request a refund and how the money is returned.`}
+  >
+    <h2>Can I cancel at any time?</h2>
+    <p>Yes. Cancel from your account's Billing page or by emailing us. There is no cancellation fee. Your paid plan stays active until the end of the current billing period, and you will not be charged again.</p>
+
+    <h2>Can I get my money back?</h2>
+    <p>Yes. You can request a <strong>full refund within {d} days of any payment</strong>, including the first payment and renewals. You do not need to give a reason.</p>
+
+    <h2>How do I request a refund?</h2>
+    <ul>
+      <li>Email <a href={`mailto:${site.legal.supportEmail}`}>{site.legal.supportEmail}</a> from the email address on your account, with the date of the payment.</li>
+      {site.legal.paddleEnabled && <li>If you paid in US dollars through Paddle, you can also request the refund directly from Paddle using the link in your Paddle receipt.</li>}
+    </ul>
+
+    <h2>How is the refund paid?</h2>
+    <p>Refunds go back to the original payment method. We start the refund as soon as we receive your request; your bank or card provider may take a few working days to show it.</p>
+    <ul>
+      {site.legal.razorpayEnabled && <li><strong>Payments in Indian rupees (India):</strong> processed by Razorpay and refunded through Razorpay.</li>}
+      {site.legal.paddleEnabled && <li><strong>Payments in US dollars (outside India):</strong> processed by Paddle.com, our Merchant of Record, and refunded by Paddle.</li>}
+    </ul>
+
+    <h2>What happens to my account after a refund?</h2>
+    <p>The refunded plan ends and your account moves to the Free plan. Your projects stay in your account, and you can still export your code.</p>
+
+    <h2>How can I contact you about refunds?</h2>
+    <LegalContact />
+  </LegalPage>
+</Base>

@@ -32,6 +32,33 @@ export const site = {
    * JSON-LD all read it) and set this to false.
    */
   prelaunch: true,
+  /**
+   * Legal and business details for policy pages and payment-gateway review (Razorpay, Paddle).
+   * Founder fills these; empty fields are hidden on the site and listed by `npm run check:payments`.
+   * They must match the KYC documents and bank account exactly.
+   */
+  legal: {
+    /** Registered business name, exactly as on KYC/GST (e.g. a proprietorship trading as Jiniax). */
+    businessName: '' as string,
+    /** e.g. 'Sole proprietorship', 'Private Limited Company', 'LLP'. */
+    businessType: '' as string,
+    /** Full registered address on one line. */
+    address: '' as string,
+    /** Support phone with country code. */
+    phone: '' as string,
+    /** GSTIN, if registered. Optional. */
+    gstin: '' as string,
+    /** Grievance Officer name (India DPDP Act / IT Rules). */
+    grievanceOfficer: '' as string,
+    supportEmail: `hello@${domain}`,
+    /** Full refund window, in days, from any payment (founder 2026-12-01: 14). */
+    refundDays: 14,
+    jurisdiction: 'Kolkata, West Bengal, India',
+    /** Payment processors (founder 2026-12-01: Razorpay first for India/INR, then Paddle for USD worldwide). */
+    paddleEnabled: true,
+    razorpayEnabled: true,
+    policiesUpdated: '2026-12-01',
+  },
   /** Date the site content was last reviewed (WebPage dateModified, "Updated" label, sitemap lastmod). Update when content changes. */
   contentUpdated: '2026-12-01',
 } as const;

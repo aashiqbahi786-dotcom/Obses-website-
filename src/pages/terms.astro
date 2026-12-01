@@ -1,30 +1,69 @@
 ---
 import Base from '../layouts/Base.astro';
-import LegalDraft from '../components/LegalDraft.astro';
+import LegalPage from '../components/LegalPage.astro';
+import LegalContact from '../components/LegalContact.astro';
 import { staticPages } from '../lib/pages';
 import { site } from '../config/site';
 
 const meta = staticPages.terms;
+const l = site.legal;
+const seller = l.businessName || site.name;
 ---
 <Base title={meta.title} description={meta.description} path={meta.path} crumbs={[{ label: meta.label, path: meta.path }]}>
-  <LegalDraft
-    title="Terms of service (draft)"
-    answer={`These draft terms describe the basic rules for using ${site.name} during the invite-only Alpha: what you can build, what is not allowed, and how credits and publishing are meant to work. They are placeholders written before launch and will be replaced by terms reviewed by a lawyer.`}
+  <LegalPage
+    title="Terms of service"
+    answer={`These terms are the agreement between you and ${seller} for using ${site.name}: creating an account, building and publishing products, buying plans and credits, using Launchpad and promotion, and what is not allowed. By creating an account or paying, you agree to these terms, our privacy policy and our refund policy.`}
   >
-    <h2>What is not allowed?</h2>
-    <p>Phishing pages, scams, malware, content you do not have the right to use, and anything illegal. Our pre-publish security scan may hold or block such pages.</p>
+    <h2>What is Jiniax?</h2>
+    <p>{site.name} is an online AI service for building websites, web apps, animated websites, Android apps and AI agents, and for launching, getting feedback on and promoting them. It is provided by {seller}{l.address && <>, {l.address}</>}.</p>
+
+    <h2>Who can use it?</h2>
+    <p>You must be 18 or older and give accurate account details. You are responsible for activity on your account and for keeping your login safe.</p>
+
+    <h2>How do plans, credits and billing work?</h2>
+    <ul>
+      <li>Plans and prices are shown on the <a href="/pricing">pricing page</a>. Paid plans are monthly subscriptions that renew automatically until you cancel.</li>
+      <li>Credits pay for AI work. You see an estimate before each task.</li>
+      <li>Customers in India pay in Indian rupees; customers elsewhere pay in US dollars. Taxes are added where the law requires.</li>
+      <li>Complimentary ad credits included in paid plans are limited to what the plan states; extra promotion is bought separately.</li>
+    </ul>
+
+    <h2>Who processes my payment?</h2>
+    <ul>
+      {l.razorpayEnabled && <li><strong>Payments in Indian rupees</strong> are processed by Razorpay; {seller} is the seller.</li>}
+      {l.paddleEnabled && <li><strong>Payments in US dollars</strong>: our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for these orders. Paddle provides customer service for these orders and handles returns.</li>}
+    </ul>
+
+    <h2>Can I cancel or get a refund?</h2>
+    <p>Yes. Cancel any time; you can ask for a full refund within {l.refundDays} days of any payment. See the <a href="/refund-policy">refund and cancellation policy</a>.</p>
+
     <h2>Who owns what I build?</h2>
-    <p>To be completed with legal review.</p>
-    <h2 id="ai-images">AI-generated images</h2>
+    <p>You own the content you provide and the code generated for your projects, and you can export it. {seller} owns the {site.name} service, software and brand. You give us permission to host and process your content only to provide the service.</p>
+
+    <h2>What is not allowed?</h2>
+    <p>Phishing pages, scams, malware, illegal content, content that infringes others' rights, attempts to break or overload the service, and misleading Launchpad listings, reviews or promotions. We may remove such content, stop a publish or suspend an account.</p>
+
+        <h2 id="ai-images">What are the rules for AI-generated images?</h2>
     <ul>
       <li><strong>Your use:</strong> you may use the AI images Jiniax creates for your website on that website and for your business, including commercial use, subject to these Terms and the image providers’ terms. Jiniax does not claim ownership of them.</li>
       <li><strong>No guarantee of uniqueness:</strong> AI images can look similar to images made for other people. Jiniax does not promise that AI images are protected by copyright or are unique. You are responsible for how you use them.</li>
       <li><strong>No AI training:</strong> you must not use AI images from Jiniax to train or improve other AI models.</li>
       <li><strong>Content limits:</strong> Jiniax’s images never show text, logos or real or famous people, and harmful content is blocked. You must not try to get around these limits.</li>
     </ul>
-    <h2>How do credits work?</h2>
-    <p>To be completed with legal review. See <a href="/pricing">pricing</a>.</p>
+
+    <h2>Are there any guarantees?</h2>
+    <p>We work hard to keep {site.name} reliable, but the service is provided “as is”. AI output can contain mistakes; review your product before you publish it. Launchpad and promotion increase visibility but do not guarantee users, leads or sales, and no SEO tool can guarantee search rankings.</p>
+
+    <h2>How is liability limited?</h2>
+    <p>To the extent the law allows, our total liability for any claim is limited to the amount you paid us in the 12 months before the claim. We are not liable for indirect or consequential losses.</p>
+
+    <h2>Can these terms or my account end?</h2>
+    <p>You can close your account at any time. We may suspend or close accounts that break these terms. We may update these terms and will post changes here with a new effective date.</p>
+
+    <h2>Which law applies?</h2>
+    <p>These terms are governed by the laws of India. Courts in {l.jurisdiction} have jurisdiction.</p>
+
     <h2>How can I contact you?</h2>
-    <p>Email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
-  </LegalDraft>
+    <LegalContact />
+  </LegalPage>
 </Base>

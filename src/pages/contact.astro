@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Icon from '../components/Icon.astro';
+import LegalContact from '../components/LegalContact.astro';
 import { staticPages } from '../lib/pages';
 import { site } from '../config/site';
 
@@ -15,14 +16,19 @@ const meta = staticPages.contact;
   <section class="container-x py-4">
     <h2 class="sr-only">Ways to reach us</h2>
     <div class="grid gap-4 sm:grid-cols-2">
-      <a href={`mailto:${site.contactEmail}`} class="flex items-center gap-3 rounded-md border border-line p-5 hover:border-accent">
+      <a href={`mailto:${site.legal.supportEmail}`} class="flex items-center gap-3 rounded-md border border-line p-5 hover:border-accent">
         <span class="text-link"><Icon name="mail" /></span>
-        <span><span class="block font-semibold">Email</span><span class="text-muted">{site.contactEmail}</span></span>
+        <span><span class="block font-semibold">Email</span><span class="text-muted">{site.legal.supportEmail}</span></span>
       </a>
       <a href="/invite" class="flex items-center gap-3 rounded-md border border-line p-5 hover:border-accent">
         <span class="text-link"><Icon name="ticket" /></span>
         <span><span class="block font-semibold">Request an invite</span><span class="text-muted">Join the Alpha list</span></span>
       </a>
     </div>
+  </section>
+  <section class="container-x prose-o max-w-3xl py-6">
+    <h2>Business details</h2>
+    <LegalContact />
+    <p>Policies: <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/refund-policy">Refunds and cancellation</a> · <a href="/delivery-policy">Service delivery</a></p>
   </section>
 </Base>
