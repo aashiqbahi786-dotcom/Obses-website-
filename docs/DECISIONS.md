@@ -95,3 +95,6 @@
 - Policy paths changed to the app's exact links: `/refund`, `/delivery`.
 - Old plans (Starter/Launch/Scale, $9–$59, "complimentary ad credits") removed everywhere; promotion = "promotion wallet" on Pro from $25; custom domain, APK/AAB and Search Console from $25.
 - Founder (2026-12-01): **Free plan does not include Launchpad.** Launchpad is on Pro: 7 days on the $5 plan, 30 days from $25. All "free Launchpad" and "free ad credit" wording removed.
+
+## App links (founder, 2026-12-01)
+- The platform is at **https://app.jiniax.com** (`site.appUrl`). Every "Start building" CTA, the header "Log in", the footer "Open Jiniax app", Free "Get started" and Pro "Upgrade" (`/#/plans`) link there. The old `/invite` mailto page stays reachable but is no longer linked from CTAs. SoftwareApplication schema has `installUrl`; llms.txt lists the app URL.

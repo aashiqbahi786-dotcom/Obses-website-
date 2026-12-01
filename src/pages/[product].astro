@@ -1,4 +1,5 @@
 ---
+import { site } from '../config/site';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
@@ -31,7 +32,7 @@ const others = (await sortedProducts()).filter((x) => x.id !== entry.id);
 >
   <PageHeader title={p.title} answer={p.answer} eyebrow={soon ? undefined : 'Available in Alpha'} comingSoon={soon}>
     <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-      <a href="/invite" class="inline-flex items-center justify-center rounded-sm bg-accent px-6 py-3 font-semibold text-accent-contrast hover:bg-accent-hover">Request an invite</a>
+      <a href={site.appUrl} class="inline-flex items-center justify-center rounded-sm bg-accent px-6 py-3 font-semibold text-accent-contrast hover:bg-accent-hover">Start building</a>
       <a href="/products" class="inline-flex items-center justify-center rounded-sm border border-line px-6 py-3 font-semibold hover:bg-surface">All 5 products</a>
     </div>
   </PageHeader>

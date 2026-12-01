@@ -1,4 +1,5 @@
 ---
+import { site } from '../config/site';
 /**
  * Home — the Build → Launch → Grow story (founder brief 2026-12-01), in the product's "Lamp" design system.
  * Mock UI below is illustrative (aria-hidden); every claim in text comes from the product/feature pages.
@@ -92,7 +93,7 @@ const lede = 'mt-4 max-w-2xl text-lg text-muted';
       <h1 class="mt-6 text-5xl md:text-7xl">From idea to launch.<br /><span class="text-link">From launch to growth.</span></h1>
       <p data-answer class="mt-6 max-w-3xl text-lg text-muted md:text-xl">{answer}</p>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-        <a href="/invite" class={btnPrimary}>Start building <Icon name="arrow-up" size={18} /></a>
+        <a href={site.appUrl} class={btnPrimary}>Start building <Icon name="arrow-up" size={18} /></a>
         <a href="/features/launchpad" class={btnSecondary}>Explore Launchpad</a>
       </div>
     </div>
@@ -458,7 +459,7 @@ const lede = 'mt-4 max-w-2xl text-lg text-muted';
       <h2 class="text-4xl md:text-6xl">Say it. It's built.</h2>
       <p class="mx-auto mt-4 max-w-xl text-night-muted">Build it, launch it, get feedback and grow it — all in one place.</p>
       <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-        <a href="/invite" class={btnPrimary}>Start building <Icon name="arrow-up" size={18} /></a>
+        <a href={site.appUrl} class={btnPrimary}>Start building <Icon name="arrow-up" size={18} /></a>
         <a href="/features/launchpad" class="inline-flex min-h-11 items-center justify-center rounded-sm border border-night-line px-6 py-3 font-semibold hover:border-accent">Explore Launchpad</a>
       </div>
     </div>

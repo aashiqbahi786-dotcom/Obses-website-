@@ -23,6 +23,8 @@ export async function buildLlmsTxt(full: boolean): Promise<string> {
   );
   out.push('Numbers on this site come only from dated internal evals; competitor facts are sourced and dated or shown as "—".', '');
 
+  out.push(`App (sign up, log in, build): ${site.appUrl}`, '');
+
   out.push('## Main pages', '');
   for (const p of Object.values(staticPages)) out.push(`- [${p.label}](${abs(p.path)}): ${p.description}`);
   out.push('');

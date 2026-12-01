@@ -40,6 +40,7 @@ export const softwareApplication = (description: string, name: string = site.nam
   operatingSystem: 'Web, Android',
   description,
   inLanguage: 'en',
+  installUrl: site.appUrl,
   offers,
   publisher: { '@id': abs('/#organization') },
 });

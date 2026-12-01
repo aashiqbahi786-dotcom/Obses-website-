@@ -3,6 +3,8 @@
  * packages/shared/src/catalog.ts in the platform repo. Do not invent prices or features.
  * INR = USD × ₹92.05 (rate of 2026-12-01), whole rupees; taxes as applicable.
  */
+import { site } from '../config/site';
+
 export const inrRate = { value: 92.05, date: '2026-12-01' };
 
 export const freeGrants = [
@@ -16,7 +18,7 @@ export const grantsNote = 'Used up your AI, Cloud or Connector credits? The rest
 export const freePlan = {
   name: 'Free',
   tagline: 'Try Jiniax and build your first apps.',
-  cta: { label: 'Get started', href: 'https://app.jiniax.com' },
+  cta: { label: 'Get started', href: site.appUrl },
   ticks: [
     'No credit card needed',
     'Build websites, web apps, Android apps, Cinematic websites and pitch decks',
@@ -53,7 +55,7 @@ export const defaultTierIndex = 1; // 100 credits ($25)
 export const proPlan = {
   name: 'Pro',
   tagline: 'For people building and launching real products.',
-  cta: { label: 'Upgrade', href: 'https://app.jiniax.com/#/plans' },
+  cta: { label: 'Upgrade', href: `${site.appUrl}/#/plans` },
   ticks: [
     'Unused monthly credits roll over (valid 2 months)',
     'On-demand credit top-ups (never expire)',

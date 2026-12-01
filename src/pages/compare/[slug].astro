@@ -51,7 +51,7 @@ const btnSecondary = 'inline-flex min-h-11 items-center justify-center gap-2 rou
       {verified ? `${verified} facts verified, last checked ${fmt(lastChecked)}` : `Official pages could not be reached on ${fmt(researchChecked)} — nothing filled from memory`}
     </p>
     <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-      <a href="/invite" class={btnPrimary}>Start building with Jiniax <Icon name="arrow-up" size={16} /></a>
+      <a href={site.appUrl} class={btnPrimary}>Start building with Jiniax <Icon name="arrow-up" size={16} /></a>
       <a href="/compare#matrix" class={btnSecondary}>Compare all builders</a>
     </div>
   </PageHeader>
@@ -98,7 +98,7 @@ const btnSecondary = 'inline-flex min-h-11 items-center justify-center gap-2 rou
         <p class="mt-2 text-night-muted">Start free. Showcase on Launchpad with Pro.</p>
       </div>
       <div class="flex flex-col gap-3 sm:flex-row">
-        <a href="/invite" class={btnPrimary}>Start building</a>
+        <a href={site.appUrl} class={btnPrimary}>Start building</a>
         <a href="/features" class="inline-flex min-h-11 items-center justify-center rounded-sm border border-night-line px-5 py-2.5 font-semibold hover:border-accent">Explore features</a>
       </div>
     </div>

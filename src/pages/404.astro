@@ -1,4 +1,5 @@
 ---
+import { site } from '../config/site';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 
@@ -7,7 +8,7 @@ const links = [
   { href: '/features', label: 'Features', icon: 'sparkles' },
   { href: '/use-cases', label: 'Use cases', icon: 'store' },
   { href: '/pricing', label: 'Pricing', icon: 'calculator' },
-  { href: '/invite', label: 'Request an invite', icon: 'ticket' },
+  { href: site.appUrl, label: 'Open Jiniax', icon: 'arrow-up-right' },
 ];
 ---
 <Base title="Page not found — Jiniax" description="This page does not exist. Find what you need from the links below." path="/404" noindex>
