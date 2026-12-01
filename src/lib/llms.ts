@@ -62,9 +62,9 @@ export async function buildLlmsTxt(full: boolean): Promise<string> {
   out.push('');
 
   if (full) {
-    out.push('## Pricing', '');
+    out.push('## Plans & credits', '');
     out.push(
-      'Free $0 (5 credits a day, up to 30 a month, "Built with Jiniax" badge); Starter $9 (36 credits a month + 10 bonus); Pro $19 (76 + 10 bonus, custom domain); Launch $39 (156 + 10 bonus, Launchpad spotlight 7 days, Android builds); Scale $59 (236 + 10 bonus, Launchpad spotlight 14 days, Android builds). Launchpad basics (showcase, launch, idea review, feedback) are free; paid plans have an ad-free builder and complimentary ad credits. One credit ≈ $0.25 of value; a task costs at least 0.5 credit, rounded up in 0.5 steps, at most 60.',
+      'Free $0: 5 build credits a day (up to 30 a month), plus 4 AI, 20 Cloud and 1 Connector credit a month; 5 jiniax.app sites; Jiniax badge. Pro: 20 credits $5, 100 $25, 200 $50, 400 $100, 800 $200, 1,200 $294, 2,000 $480, 3,000 $705 per month; yearly = 2 months free. From $25: 5 daily build credits every day with no cap, custom domain, APK/AAB export, Google Search Console, promotion wallet ($5; $10 from $100). Unused monthly credits roll over (valid 2 months). Extra credits from $5 for 20, never expire. 1 credit = $0.25 of work. Spend order: daily, monthly, extra. Rupee prices at ₹92.05 per $1 (2026-12-01), taxes as applicable. Details: https://jiniax.com/credits',
       '',
     );
     out.push('## FAQ', '');

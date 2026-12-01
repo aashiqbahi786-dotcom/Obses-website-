@@ -87,3 +87,11 @@
 - **Refund policy: full refund within 14 days of any payment, cancel any time** (Paddle rejects under 14 days or "all sales final").
 - Added for gateway review: `/refund-policy`, `/delivery-policy`; Terms and Privacy rewritten as final (no "draft" label), Terms name Paddle.com as Merchant of Record for USD orders; footer and contact show business details from `site.legal`. Lawyer review still recommended.
 - Readiness check: `npm run check:payments` lists missing founder details (business name/type, address, phone, Grievance Officer, INR prices).
+
+## Pricing page = app's locked pricing (founder, 2026-12-01)
+- Source of truth: platform `packages/shared/src/catalog.ts` / "Jiniax pricing: the full setup (LOCKED 2026-12-01)". Website data in `src/lib/pricing.ts` (Free; Pro ladder 20–3,000 credits, $5–$705; yearly "2 months free"; ₹ at 92.05; top-ups; credit types; level features).
+- `/pricing` rebuilt as "Plans & credits" with Monthly/Yearly and $ USD/₹ India toggles (remembered per device), credit dropdown (default 100 · $25), features by selected price, extra credits, credit types, FAQ, legal links. Upgrade/Buy link to app.jiniax.com.
+- New SEO page `/credits` ("How Jiniax credits work") with Article + FAQPage schema.
+- Policy paths changed to the app's exact links: `/refund`, `/delivery`.
+- Old plans (Starter/Launch/Scale, $9–$59, "complimentary ad credits") removed everywhere; promotion = "promotion wallet" on Pro from $25; custom domain, APK/AAB and Search Console from $25.
+- Open question for founder: the home/compare copy says basic Launchpad showcasing is free, while the locked plan table lists Launchpad from the $5 Pro plan (7 days) — confirm whether Free includes basic Launchpad.

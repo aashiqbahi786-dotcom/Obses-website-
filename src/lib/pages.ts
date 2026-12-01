@@ -80,9 +80,9 @@ export const staticPages = {
   pricing: {
     path: '/pricing',
     label: 'Pricing',
-    title: 'Pricing — Jiniax Plans and Credits',
+    title: 'Plans & Credits — Jiniax Pricing',
     description:
-      'Jiniax pricing: Free, Starter, Pro, Launch and Scale plans, how credits work, and what each plan includes — from ad-free building to Launchpad.',
+      'Jiniax pricing: Free plan with daily build credits, Pro from $5 a month with 20 to 3,000 credits, yearly 2 months free, extra credits, in USD or rupees.',
   },
   about: {
     path: '/about',
@@ -111,13 +111,19 @@ export const staticPages = {
     description: 'How Jiniax collects, uses, shares and protects personal data on the website, in the builder and in payments, and how to reach us.',
   },
   refund: {
-    path: '/refund-policy',
+    path: '/refund',
     label: 'Refund and cancellation',
     title: 'Refund and Cancellation Policy — Jiniax',
     description: 'Cancel any time. Ask for a full refund within 14 days of any payment. How to request a refund and how long it takes to reach you.',
   },
+  credits: {
+    path: '/credits',
+    label: 'How credits work',
+    title: 'How Jiniax Credits Work — Daily, Monthly and Extra',
+    description: 'How Jiniax credits work: daily build credits, monthly plan credits, extra credits, AI, Cloud and Connector credits, spend order, rollover and resets.',
+  },
   delivery: {
-    path: '/delivery-policy',
+    path: '/delivery',
     label: 'Service delivery',
     title: 'Service Delivery Policy — Jiniax',
     description: 'Jiniax is a digital service. Access is delivered online right after payment; nothing is shipped. What happens if access does not start.',

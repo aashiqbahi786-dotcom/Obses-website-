@@ -8,7 +8,7 @@ for (const [k, label] of [['businessName', 'Registered business name (as on KYC)
   if (!val(k)) missing.push(label);
 if (!/inr: '/.test(pricing)) missing.push('INR prices for India (src/lib/pricing.ts)');
 const dist = new URL('../dist/', import.meta.url).pathname;
-for (const page of ['about', 'contact', 'pricing', 'terms', 'privacy', 'refund-policy', 'delivery-policy'])
+for (const page of ['about', 'contact', 'pricing', 'terms', 'privacy', 'refund', 'delivery'])
   if (!existsSync(`${dist}${page}.html`)) missing.push(`Page /${page} not built`);
 const terms = existsSync(`${dist}terms.html`) ? readFileSync(`${dist}terms.html`, 'utf8') : '';
 if (!/Paddle\.com is the Merchant of Record/.test(terms)) missing.push('Terms must name Paddle.com as Merchant of Record');

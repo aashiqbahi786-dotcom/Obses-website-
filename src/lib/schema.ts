@@ -27,8 +27,8 @@ const offers = {
   '@type': 'AggregateOffer',
   priceCurrency: 'USD',
   lowPrice: '0',
-  highPrice: '59',
-  offerCount: 5,
+  highPrice: '705',
+  offerCount: 9,
   url: abs('/pricing'),
 };
 

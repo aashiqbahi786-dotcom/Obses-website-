@@ -60,19 +60,19 @@ export const jiniaxColumn: Record<CriterionId, { value: CellValue; note?: string
   'live-preview': { value: 'yes' },
   'visual-editor': { value: 'yes' },
   backend: { value: 'yes' },
-  'custom-domain': { value: 'yes', note: 'Pro plan and above' },
+  'custom-domain': { value: 'yes', note: 'Pro from $25' },
   seo: { value: 'yes', note: 'SEO-friendly generation and analysis' },
   'search-console': { value: 'yes', note: 'One-click connection' },
   'security-scan': { value: 'yes' },
   showcase: { value: 'yes', note: 'Free on Launchpad' },
-  launchpad: { value: 'yes', note: 'Free; spotlight on Launch and Scale' },
+  launchpad: { value: 'yes', note: 'Listings 7 days ($5 Pro) or 30 days (from $25)' },
   'idea-review': { value: 'yes', note: 'Free' },
   'mvp-testing': { value: 'yes', note: 'Free early feedback' },
   collaboration: { value: 'yes', note: 'Creator community on Launchpad' },
-  advertising: { value: 'yes', note: 'Complimentary credits on paid plans; more can be bought' },
+  advertising: { value: 'yes', note: 'Promotion wallet on Pro from $25; more can be bought' },
   'code-ownership': { value: 'yes', note: 'Zip and GitHub export; backend transfer' },
   'free-plan': { value: 'yes', note: '5 credits a day' },
-  pricing: { value: 'yes', note: 'Free, then $9–$59 a month' },
+  pricing: { value: 'yes', note: 'Free; Pro $5–$705 a month (USD or ₹)' },
 };
 
 export const valueLabel: Record<CellValue, string> = {

@@ -9,7 +9,7 @@ import Faq from '../components/Faq.astro';
 import Icon from '../components/Icon.astro';
 import { staticPages } from '../lib/pages';
 import { faqPage, softwareApplication } from '../lib/schema';
-import { plans } from '../lib/pricing';
+import { freePlan, proTiers, freeGrants, usd } from '../lib/pricing';
 
 const meta = staticPages.home;
 const faq = (await getEntry('faq', 'home'))!.data.items;
@@ -66,7 +66,7 @@ const journey = [
   { icon: 'rocket', title: 'Launch', text: 'Publish and list it on Launchpad.' },
   { icon: 'message-circle', title: 'Collect feedback', text: 'Real people try it and tell you.' },
   { icon: 'refresh-cw', title: 'Improve', text: 'Ask for changes in the same chat.' },
-  { icon: 'megaphone', title: 'Promote', text: 'Reach more people with ad credits.' },
+  { icon: 'megaphone', title: 'Promote', text: 'Reach more people with your promotion wallet.' },
 ];
 
 const ecosystem = [
@@ -380,8 +380,8 @@ const lede = 'mt-4 max-w-2xl text-lg text-muted';
       <div class="mt-10 grid gap-4 md:grid-cols-3">
         <div class="rounded-md border border-line bg-card p-5">
           <span class="icon-tile inline-flex h-11 w-11 items-center justify-center rounded-sm"><Icon name="ticket-percent" size={20} /></span>
-          <h3 class="mt-4 font-display text-lg font-bold">Complimentary ad credits</h3>
-          <p class="mt-1 text-sm text-muted">Paid plans include complimentary advertising credits. They are a fixed plan benefit, not unlimited advertising.</p>
+          <h3 class="mt-4 font-display text-lg font-bold">Promotion wallet</h3>
+          <p class="mt-1 text-sm text-muted">Pro plans from $25 include a promotion wallet ($5, or $10 from $100). It is a fixed plan benefit, not unlimited advertising.</p>
         </div>
         <div class="rounded-md border border-line bg-card p-5">
           <span class="icon-tile inline-flex h-11 w-11 items-center justify-center rounded-sm"><Icon name="chart-line" size={20} /></span>
@@ -429,19 +429,24 @@ const lede = 'mt-4 max-w-2xl text-lg text-muted';
     <div class="container-x">
       <p class={eyebrow}><Icon name="badge-percent" size={14} /> Pricing</p>
       <h2 id="pricing" class={h2}>How much does Jiniax cost?</h2>
-      <p class={lede}>Start free. You see a credit estimate before every task and pay by task size.</p>
-      <ul class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        {plans.map((p) => (
-          <li class:list={['flex flex-col rounded-md border bg-card p-5', p.highlight ? 'border-fg' : 'border-line']}>
-            <h3 class="font-semibold">{p.name}</h3>
-            <p class="mt-2"><span class="font-display text-3xl font-extrabold">{p.price}</span><span class="text-sm text-muted"> /month</span></p>
-            {p.inr && <p class="text-sm text-muted">In India: <span class="font-semibold text-fg">{p.inr}</span> /month</p>}
-            <p class="mt-1 text-sm text-muted">{p.credits}</p>
-            <ul class="mt-4 space-y-1.5 text-sm">{p.items.map((i) => <li class="flex items-start gap-2"><span class="mt-0.5 text-ok"><Icon name="check" size={14} /></span>{i}</li>)}</ul>
-          </li>
-        ))}
-      </ul>
-      <a href="/pricing" class="mt-6 inline-flex items-center gap-1 font-semibold text-link">Compare plans <Icon name="arrow-right" size={16} /></a>
+      <p class={lede}>Start free with daily build credits. Upgrade to Pro for more credits — monthly or yearly, in US dollars or rupees.</p>
+      <div class="mt-10 grid gap-4 md:grid-cols-2">
+        <div class="flex flex-col rounded-md border border-line bg-card p-6">
+          <h3 class="font-display text-2xl font-bold">Free</h3>
+          <p class="mt-1 text-sm text-muted">{freePlan.tagline}</p>
+          <p class="mt-3"><span class="font-display text-4xl font-extrabold">$0</span><span class="text-sm text-muted"> / month</span></p>
+          <ul class="mt-4 space-y-1.5 text-sm">{freeGrants.slice(0, 1).concat(freePlan.ticks.slice(0, 3)).map((t) => <li class="flex items-start gap-2"><span class="mt-0.5 text-ok"><Icon name="check" size={14} /></span>{t}</li>)}</ul>
+        </div>
+        <div class="flex flex-col rounded-md border-2 border-fg bg-card p-6">
+          <h3 class="font-display text-2xl font-bold">Pro</h3>
+          <p class="mt-1 text-sm text-muted">For people building and launching real products.</p>
+          <p class="mt-3"><span class="text-sm text-muted">from </span><span class="font-display text-4xl font-extrabold">{usd(proTiers[0].usd.monthly)}</span><span class="text-sm text-muted"> / month</span></p>
+          <ul class="mt-4 space-y-1.5 text-sm">
+            {[`${proTiers[0].credits} to ${proTiers.at(-1)!.credits.toLocaleString('en-US')} monthly credits`, 'Daily build credits on top', 'Unused monthly credits roll over (valid 2 months)', 'Yearly billing: 2 months free', 'Pay in US dollars or rupees'].map((t) => <li class="flex items-start gap-2"><span class="mt-0.5 text-ok"><Icon name="check" size={14} /></span>{t}</li>)}
+          </ul>
+        </div>
+      </div>
+      <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2"><a href="/pricing" class="inline-flex items-center gap-1 font-semibold text-link">See plans &amp; credits <Icon name="arrow-right" size={16} /></a><a href="/credits" class="inline-flex items-center gap-1 font-semibold text-link">How credits work <Icon name="arrow-right" size={16} /></a></p>
     </div>
   </section>
 

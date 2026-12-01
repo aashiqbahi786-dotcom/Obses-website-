@@ -23,7 +23,7 @@ build-a-website-without-coding:
     - q: What should I write in my first request?
       a: Say what you sell, who your customers are, which pages you need and the style you like. One or two clear sentences are enough to start; you can refine everything afterwards.
     - q: Do I need hosting or a domain first?
-      a: No. Publishing gives you a free address in one tap. You can connect your own domain later on the Pro plan and above.
+      a: No. Publishing gives you a free address in one tap. You can connect your own domain later on Pro plans from $25.
     - q: How do I know the website works?
       a: Jiniax runs a typecheck and a build before saving every change, and if the preview shows an error, Fix with AI repairs it.
   related: [website-builder, publish-and-hosting, custom-domains]
@@ -170,17 +170,17 @@ get-your-first-users:
   answer: >-
     Getting first users means putting your product where people discover new things and making it
     easy to try. With Jiniax, publish your app, list it on Launchpad with a live demo, collect
-    ratings and feedback, and use the complimentary ad credits included in paid plans to show it as a
+    ratings and feedback, and use the promotion wallet included in Pro plans from $25 to show it as a
     labelled promoted card inside Jiniax.
   steps:
     - Publish your app with a clear name and one-line promise.
     - Showcase it on Launchpad with screenshots and a live demo link.
     - Ask early visitors for ratings and feedback.
-    - Use your complimentary ad credits to run a promoted campaign.
+    - Use your promotion wallet to run a promoted campaign.
     - Share your link with your own customers and community.
   sections:
     - q: Is promotion included in my plan?
-      a: Starter, Pro, Launch and Scale include complimentary ad credits at no extra charge. Additional promotion can be bought separately.
+      a: Pro plans include a promotion wallet — $5 on the $25 and $50 plans, $10 from $100. Additional promotion can be bought separately.
     - q: Will promotion bring sales?
       a: Promotion increases visibility; it does not guarantee clicks, leads or sales.
   related: [launchpad, ads-promotion, publish-and-hosting]
@@ -243,8 +243,8 @@ connect-a-custom-domain:
   answer: >-
     To publish a website on your own domain, first publish it to a free address, then connect a
     domain you own. In Jiniax you enter your domain, add the DNS record shown at your registrar, and
-    the domain is verified and secured with SSL automatically. Custom domains are included on the
-    Pro plan and above.
+    the domain is verified and secured with SSL automatically. Custom domains are included on
+    Pro plans from $25.
   steps:
     - Buy a domain from any registrar.
     - Publish your site in one tap.

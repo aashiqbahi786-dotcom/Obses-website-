@@ -13,9 +13,9 @@ home:
     - q: What is a 3D scroll website?
       a: A website where scrolling drives a 3D story — camera moves, turning products and scene changes. Jiniax builds them with ready kits and a timeline editor.
     - q: Is Jiniax Launchpad free?
-      a: Yes. Basic product showcasing, launching, idea review and early feedback are free. Paid plans add complimentary ad credits, and Launch and Scale add a Launchpad spotlight.
+      a: Basic product showcasing, launching, idea review and early feedback are free. On Pro, listings stay up 7 days on the $5 plan and 30 days from $25, and plans from $25 include a promotion wallet.
     - q: How do I get my first users?
-      a: Launch and showcase your product on Launchpad, collect early feedback, connect with other creators, and promote it with the ad credits included in paid plans.
+      a: Launch and showcase your product on Launchpad, collect early feedback, connect with other creators, and promote it with the promotion wallet included in Pro plans from $25.
     - q: What is the Jiniax Graph Engine?
       a: A live map of your project's files, functions and dependencies. It lets the AI read only the context a task needs, for smarter edits and less unnecessary token use.
     - q: Can I build an Android app without coding?
@@ -23,7 +23,7 @@ home:
     - q: Do I own what I build?
       a: Yes. Export your code as a zip or to GitHub, connect your own domain, and transfer your backend to your own account.
     - q: Is Jiniax free?
-      a: Yes, there is a Free plan with 5 credits a day. Paid plans start at $9 a month. See the Pricing page.
+      a: Yes. The Free plan gives 5 build credits a day, up to 30 a month, plus monthly AI, Cloud and Connector credits. Pro starts at $5 a month. See Plans & credits.
     - q: Why is Jiniax invite-only?
       a: We are testing with a small group first so we can fix problems before opening more widely.
 
@@ -46,13 +46,9 @@ why-jiniax:
 pricing:
   items:
     - q: What is a credit?
-      a: A unit for paying for AI work. One credit is about $0.25 of value.
-    - q: How much will my task cost?
-      a: You see an estimate before every task. A task costs at least 0.5 credit, rounds up in 0.5 steps and costs at most 60 credits.
-    - q: What happens when my credits run out?
-      a: On the Free plan, credits refresh daily (5 a day, up to 30 a month). Paid plans give monthly credits, and you can upgrade any time.
-    - q: What else do paid plans include?
-      a: All paid plans have an ad-free builder and include complimentary ad credits. Pro and above add custom domains; Launch and Scale add Launchpad days and Android builds.
+      a: 1 credit = $0.25 of work. Bigger changes use more credits.
+    - q: Do extra credits expire?
+      a: No, never.
 
 benchmarks:
   items:
@@ -66,13 +62,13 @@ compare:
     - q: What is Jiniax?
       a: Jiniax is an AI-powered build-to-launch-to-growth platform. It builds websites, web apps, animated websites, Android apps and AI agents from a description, then helps you launch them on a free Launchpad, collect early feedback, collaborate with creators and promote them.
     - q: How is Jiniax different from Lovable?
-      a: Lovable is strong at full-stack web apps and documents SEO tools and a Google Search Console integration. Jiniax also builds Android apps, AI agents and animated websites, adds a free Launchpad for showcase, idea review and feedback, and includes ad credits on paid plans.
+      a: Lovable is strong at full-stack web apps and documents SEO tools and a Google Search Console integration. Jiniax also builds Android apps, AI agents and animated websites, adds a free Launchpad for showcase, idea review and feedback, and includes a promotion wallet on Pro plans from $25.
     - q: "Jiniax vs Bolt.new: which platform should I choose?"
       a: Choose Bolt.new if you mainly want web apps with its Bolt Cloud backend and templates marketplace. Choose Jiniax if you also want Android apps, AI agents, animated websites, and a built-in path to launch, get feedback and promote your product.
     - q: Which AI builder supports websites and Android apps?
       a: Jiniax builds both websites and Android apps from the same chat, with APK and Google Play publishing. Bolt.new and Emergent also mention mobile apps on their official pages; see each comparison for sources.
     - q: Which platform helps launch and promote products?
-      a: Jiniax includes a free Launchpad for showcasing, launching, idea review and early feedback, and paid plans include complimentary ad credits. Lovable documents ad campaigns through Google, YouTube and Facebook integrations.
+      a: Jiniax includes a free Launchpad for showcasing, launching, idea review and early feedback, and Pro plans from $25 include a promotion wallet. Lovable documents ad campaigns through Google, YouTube and Facebook integrations.
     - q: What is a graph-based AI coding engine?
       a: It keeps a map of a project's files, functions and dependencies, so the AI can retrieve only the code related to a request and understand what a change will affect, instead of reading the whole project every time.
     - q: How does Jiniax reduce AI token consumption?
@@ -95,7 +91,7 @@ compare-confidence:
     - q: Will AI changes break unrelated functionality?
       a: Jiniax limits that risk. Scope Lock keeps edits inside affected files, Impact Analysis shows what a change touches, every change must pass a typecheck and build before it is saved, and Undo is one tap away. No tool can promise zero bugs.
     - q: Are there hidden costs?
-      a: Plan prices are public. You see a credit estimate before every task; a task costs between 0.5 and 60 credits. Usage is not unlimited, complimentary ad credits are limited to your plan, and extra promotion is paid separately.
+      a: Plan prices are public, in US dollars and rupees. You see a credit estimate before every task, credits are used in a fixed order (daily, monthly, extra), extra credits never expire, and the promotion wallet is limited to your plan. Usage is not unlimited.
     - q: Can I launch without spending money on advertising?
       a: Yes. Showcasing and launching on Jiniax Launchpad is free.
     - q: Can I get feedback before investing more?

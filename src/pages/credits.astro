@@ -1,0 +1,109 @@
+---
+/** SEO/AEO page: how Jiniax credits work. Facts only from the locked pricing (src/lib/pricing.ts). */
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Faq from '../components/Faq.astro';
+import Icon from '../components/Icon.astro';
+import { staticPages, ogSlug } from '../lib/pages';
+import { article, faqPage } from '../lib/schema';
+import { creditTypes, topUps, proTiers, inrRate } from '../lib/pricing';
+import { site } from '../config/site';
+
+const meta = staticPages.credits;
+const image = new URL(`/og/${ogSlug(meta.path)}.png`, site.url).toString();
+const order = [
+  { icon: 'sun', title: 'Daily credits', text: '5 build credits a day. Used first. Reset at 00:00 UTC.' },
+  { icon: 'calendar', title: 'Monthly plan credits', text: 'Your Pro plan credits. Used next. Roll over, valid 2 months.' },
+  { icon: 'wallet', title: 'Extra credits', text: 'Top-ups you bought. Used last. Never expire.' },
+];
+const faq = [
+  { q: 'How much is one Jiniax credit worth?', a: '1 credit is worth $0.25 of work. Bigger changes use more credits than small ones.' },
+  { q: 'When do daily build credits reset?', a: 'Every day at 00:00 UTC, which is 5:30 AM in India. Daily credits are used the same day and do not carry over.' },
+  { q: 'How many daily credits do I get?', a: 'Free and the $5 Pro plan: 5 a day, up to 30 per calendar month. Pro from $25: 5 every day, all month, with no cap — about 150 more in a 30-day month.' },
+  { q: 'Do monthly credits expire?', a: 'Unused monthly plan credits roll over while you are subscribed, and each month’s credits stay valid for 2 months from issue.' },
+  { q: 'Do extra credits expire?', a: 'No. Extra credits (top-ups) never expire.' },
+  { q: 'In which order are credits used?', a: 'Daily credits first, then monthly plan credits, then extra credits.' },
+  { q: 'What happens when my AI, Cloud or Connector credits run out?', a: 'The rest is taken from your main credits, in the same order: daily, then monthly, then extra.' },
+  { q: 'What happens when all my credits are used up?', a: 'AI inside your app pauses with a clear message, your published site stays live, and you get an alert to top up.' },
+  { q: 'Which AI model do my credits use?', a: 'Free and the $5 plan run on our faster, lighter AI model. From $25 up, monthly credits use the main model; daily credits always use the lighter model.' },
+  { q: 'Can I pay in rupees?', a: `Yes. Switch to "₹ India" on the pricing page. Rupee prices use ₹${inrRate.value} per $1 (${inrRate.date}); taxes as applicable.` },
+];
+---
+<Base
+  title={meta.title}
+  description={meta.description}
+  path={meta.path}
+  crumbs={[{ label: staticPages.pricing.label, path: '/pricing' }, { label: meta.label, path: meta.path }]}
+  schema={[article({ path: meta.path, title: 'How Jiniax credits work', description: meta.description, image }), faqPage(faq)]}
+>
+  <PageHeader
+    title="How Jiniax credits work"
+    eyebrow="Plans & credits"
+    answer="Jiniax uses credits to pay for AI work; 1 credit is worth $0.25 of work. Build credits pay for the builder and come as 5 daily credits, your monthly plan credits and extra credits you buy. Every plan also gets monthly AI, Cloud and Connector credits. Credits are used daily first, then monthly, then extra."
+  />
+
+  <section class="container-x py-6" aria-labelledby="types">
+    <h2 id="types" class="text-2xl md:text-3xl">What kinds of credits are there?</h2>
+    <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+      {creditTypes.map((c) => (
+        <li class="rounded-md border border-line bg-card p-5">
+          <h3 class="font-display text-lg font-bold">{c.name}</h3>
+          <p class="mt-1 text-sm">{c.pays}.</p>
+          <p class="mt-2 text-sm text-muted">{c.given}.</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="container-x py-6" aria-labelledby="order">
+    <h2 id="order" class="text-2xl md:text-3xl">In which order are credits used?</h2>
+    <ol class="mt-6 grid gap-3 md:grid-cols-3">
+      {order.map((o, i) => (
+        <li class="rounded-md border border-line bg-card p-5">
+          <span class="font-display text-sm font-extrabold text-link">0{i + 1}</span>
+          <span class="mt-1 flex items-center gap-2 font-display text-lg font-bold"><Icon name={o.icon} size={20} /> {o.title}</span>
+          <p class="mt-1 text-sm text-muted">{o.text}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-4 text-sm text-muted">When the month's AI, Cloud or Connector credits run out, the rest is taken from your main credits in the same order.</p>
+  </section>
+
+  <section class="container-x prose-o max-w-3xl py-6">
+    <h2>How do daily build credits work?</h2>
+    <ul>
+      <li><strong>Free and the $5 Pro plan:</strong> 5 build credits a day, up to 30 per calendar month (5 a day for 6 days, then none until the 1st).</li>
+      <li><strong>Pro from $25:</strong> 5 build credits every day, all month, with no cap — about 150 more in a 30-day month, on top of your monthly credits.</li>
+      <li>They reset at 00:00 UTC (5:30 AM India) and are used the same day; they do not carry over.</li>
+    </ul>
+
+    <h2>How do monthly plan credits work?</h2>
+    <p>Pro plans include {proTiers[0].credits} to {proTiers.at(-1)!.credits.toLocaleString('en-US')} monthly credits, depending on the plan you choose. Unused monthly credits roll over while you are subscribed, and each month's credits stay valid for 2 months from issue. Monthly grants are given on your billing date.</p>
+
+    <h2>How do extra credits (top-ups) work?</h2>
+    <p>Buy extra credits any time, on any plan — from {topUps[0].credits} credits for {topUps[0].usd} to {topUps.at(-1)!.credits} credits for {topUps.at(-1)!.usd}. They never expire and are used after your daily and monthly credits.</p>
+
+    <h2>What are AI, Cloud and Connector credits?</h2>
+    <ul>
+      <li><strong>AI credits</strong> pay for AI inside your own apps and agents — 4 a month on every plan.</li>
+      <li><strong>Cloud credits</strong> pay for Jiniax Cloud hosting and database — 20 a month on every plan.</li>
+      <li><strong>Connector credits</strong> pay for integrations — 1 a month on every plan.</li>
+    </ul>
+    <p>On the Free plan these are given on the 1st of each calendar month; on paid plans, on your billing date.</p>
+
+    <h2>What happens when I run out of credits?</h2>
+    <p>If you have no credits left at all, AI inside your app pauses with a clear message, your published site stays live, and you get an alert to top up.</p>
+
+    <h2>Which AI model do my credits use?</h2>
+    <p>Free and the $5 plan run on our faster, lighter AI model. From $25 up, monthly credits use the main model, while daily credits always use the lighter model.</p>
+  </section>
+
+  <section class="container-x py-6">
+    <div class="flex flex-col gap-3 rounded-lg bg-night p-6 text-night-text md:flex-row md:items-center md:justify-between md:p-8">
+      <div><h2 class="text-2xl">See plans and prices</h2><p class="mt-1 text-night-muted">Monthly or yearly, in US dollars or rupees.</p></div>
+      <a href="/pricing" class="inline-flex min-h-11 items-center justify-center rounded-sm bg-accent px-5 py-2.5 font-semibold text-accent-contrast hover:bg-accent-hover">Plans &amp; credits</a>
+    </div>
+  </section>
+
+  <Faq items={faq} />
+</Base>

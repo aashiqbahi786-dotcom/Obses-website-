@@ -146,7 +146,7 @@ publish-and-hosting:
     - q: Can I take my app down?
       a: Yes. Unpublish at any time, or roll back to an earlier published version.
     - q: Can I use my own domain?
-      a: Yes. On the Pro plan and above, connect your own domain with one DNS record; SSL is automatic.
+      a: Yes. On Pro plans from $25 a month, connect your own domain with one DNS record; SSL is automatic.
   related: [pre-publish-security-scan, custom-domains, website-builder]
   faq:
     - q: Did publishing work in testing?
@@ -190,7 +190,7 @@ credit-estimate-before-every-task:
     spending predictable, which matters when you are testing an idea or running a small business on a tight budget.
   sections:
     - q: How are credits counted?
-      a: A task costs at least 0.5 credit, is rounded up in steps of 0.5, and costs at most 60 credits. See Pricing.
+      a: 1 credit is worth $0.25 of work, and bigger changes use more credits. Daily credits are used first, then monthly, then extra. See How credits work.
     - q: Can I decide not to run a task?
       a: Yes. The estimate appears before the task runs.
   related: [brainstorm-and-build-modes, fix-with-ai]
@@ -224,7 +224,7 @@ launchpad:
     - q: Can I meet other creators?
       a: Yes. Discover other creators and startups, connect with founders and builders, collaborate on projects and share knowledge and opportunities.
     - q: What is free?
-      a: Basic product showcasing, launching, idea review and early feedback are free. Launch and Scale plans add a Launchpad spotlight for 7 or 14 days.
+      a: Basic product showcasing, launching, idea review and early feedback are free. Listings stay up 7 days on the $5 Pro plan and 30 days on Pro plans from $25.
     - q: Are reviews real?
       a: Only signed-in users with real activity can review, one review per person per listing, and unusual bursts are checked.
   limits:
@@ -239,28 +239,27 @@ ads-promotion:
   status: available
   title: Ads and promotion for your product
   shortTitle: Ads & promotion
-  metaTitle: Promote Your App — Complimentary Ad Credits and Campaigns
-  description: Paid Jiniax plans include complimentary ad credits to promote your product. Buy more promotion separately to reach more relevant people.
+  metaTitle: Promote Your App — Promotion Wallet and Campaigns
+  description: Pro plans from $25 include a promotion wallet to promote your product inside Jiniax. Buy more promotion separately to reach more relevant people.
   icon: megaphone
-  summary: Complimentary ad credits on paid plans, plus paid campaigns when you need more reach.
+  summary: A promotion wallet on Pro plans from $25, plus paid campaigns when you need more reach.
   answer: >-
-    Jiniax helps you promote what you build. Paid plans include complimentary advertising credits —
-    a fixed plan benefit, not unlimited advertising — to promote your website, app or AI agent to
-    relevant audiences inside Jiniax. When you need more reach, you can buy additional promotion
-    separately. Every campaign is reviewed before it runs.
+    Jiniax helps you promote what you build. Pro plans include a promotion wallet — $5 on the $25 and
+    $50 plans, $10 from $100 — to promote your website, app or AI agent inside Jiniax. It is a fixed
+    plan benefit, not unlimited advertising; buy more promotion separately. Every campaign is reviewed.
   sections:
     - q: How do I promote my product?
-      a: Select a published product, choose its goal, category and audience, apply your ad credits and submit. After review, the campaign goes live.
+      a: Select a published product, choose its goal, category and audience, pay from your promotion wallet and submit. After review, the campaign goes live.
     - q: Where is my promotion shown?
       a: As a clearly labelled promoted card inside Jiniax and on Launchpad — never covering anyone's code, preview or errors. Clicks lead to your Launchpad page or your product.
     - q: What if I need more than the included credits?
-      a: Buy additional promotion separately. Complimentary credits are limited to what your plan includes.
+      a: Buy additional promotion separately. The promotion wallet is limited to what your plan includes.
   limits:
     - Promotion increases visibility; it does not guarantee clicks, leads or sales.
   related: [launchpad, publish-and-hosting]
   faq:
     - q: Who sees promoted cards?
-      a: People using Jiniax and Launchpad visitors. Paid plans have an ad-free builder.
+      a: People using Jiniax and Launchpad visitors.
     - q: Can anything be promoted?
       a: No. Every campaign is reviewed, and unsafe or misleading products are rejected.
 
@@ -392,14 +391,14 @@ custom-domains:
   icon: link
   summary: Your own domain on your published app, with automatic SSL.
   answer: >-
-    Every published Jiniax app gets a free address, and on the Pro plan and above you can connect
+    Every published Jiniax app gets a free jiniax.app address, and on Pro plans from $25 you can connect
     your own domain, such as yourbusiness.com. Add the DNS record Jiniax shows you, and the domain is
     verified and secured with SSL automatically. Your visitors see your brand, not ours.
   sections:
     - q: How do I connect my domain?
       a: Open your published app, choose Custom domain, enter your domain and add the DNS record shown at your registrar. Jiniax verifies it and turns on SSL.
     - q: Which plans include custom domains?
-      a: Pro, Launch and Scale.
+      a: Pro plans from $25 a month (100 credits) and up.
   related: [publish-and-hosting, export]
 
 export:
