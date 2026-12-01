@@ -97,13 +97,6 @@ export const staticPages = {
     title: 'Contact Jiniax',
     description: 'Questions, partnerships or press? Email the Jiniax team.',
   },
-  invite: {
-    path: '/invite',
-    label: 'Request an invite',
-    title: 'Request an Invite to the Jiniax Alpha',
-    description:
-      'Jiniax is in invite-only Alpha. Tell us what you want to build and request an invite to try the AI app builder.',
-  },
   privacy: {
     path: '/privacy',
     label: 'Privacy',

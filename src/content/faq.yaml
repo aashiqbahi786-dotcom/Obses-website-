@@ -24,8 +24,8 @@ home:
       a: Yes. Export your code as a zip or to GitHub, connect your own domain, and transfer your backend to your own account.
     - q: Is Jiniax free?
       a: Yes. The Free plan gives 5 build credits a day, up to 30 a month, plus monthly AI, Cloud and Connector credits. Pro starts at $5 a month. See Plans & credits.
-    - q: Why is Jiniax invite-only?
-      a: We are testing with a small group first so we can fix problems before opening more widely.
+    - q: How do I start?
+      a: Open app.jiniax.com, sign up and start building on the Free plan. No credit card needed.
 
 product:
   items:

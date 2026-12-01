@@ -19,7 +19,7 @@ export const site = {
   social: [] as { name: string; url: string }[],
   /** Text logo until the real logo exists. Set a path in /public to switch. */
   logo: '/logo.png' as string | null,
-  status: 'Invite-only Alpha',
+  status: 'Open to everyone — start free at app.jiniax.com',
   /** Temporary Cloudflare address: always noindex (duplicate of the real domain). */
   tempHost: 'obses-website.aashiqbahi786.workers.dev',
   /** True while the contact email above is not set up yet. */

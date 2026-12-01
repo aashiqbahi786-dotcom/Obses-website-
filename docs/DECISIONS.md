@@ -98,3 +98,6 @@
 
 ## App links (founder, 2026-12-01)
 - The platform is at **https://app.jiniax.com** (`site.appUrl`). Every "Start building" CTA, the header "Log in", the footer "Open Jiniax app", Free "Get started" and Pro "Upgrade" (`/#/plans`) link there. The old `/invite` mailto page stays reachable but is no longer linked from CTAs. SoftwareApplication schema has `installUrl`; llms.txt lists the app URL.
+
+## No invite step (founder, 2026-12-01)
+- Signup is open: every CTA lands directly on app.jiniax.com. The `/invite` page and every "invite-only Alpha" mention were removed; `/invite` 301-redirects to https://app.jiniax.com (`public/_redirects`). Product pages say "Available now".
