@@ -63,7 +63,40 @@ benchmarks:
 
 compare:
   items:
-    - q: Where do the competitor facts come from?
-      a: Only from each product's official website, with a link and the date we checked. If we could not verify a fact, the table shows a dash.
-    - q: Is Jiniax better than every other builder?
-      a: Not at everything. Each comparison page lists where the other tool is stronger, with sources.
+    - q: What is Jiniax?
+      a: Jiniax is an AI-powered build-to-launch-to-growth platform. It builds websites, web apps, animated websites, Android apps and AI agents from a description, then helps you launch them on a free Launchpad, collect early feedback, collaborate with creators and promote them.
+    - q: How is Jiniax different from Lovable?
+      a: Lovable is strong at full-stack web apps and documents SEO tools and a Google Search Console integration. Jiniax also builds Android apps, AI agents and animated websites, adds a free Launchpad for showcase, idea review and feedback, and includes ad credits on paid plans.
+    - q: "Jiniax vs Bolt.new: which platform should I choose?"
+      a: Choose Bolt.new if you mainly want web apps with its Bolt Cloud backend and templates marketplace. Choose Jiniax if you also want Android apps, AI agents, animated websites, and a built-in path to launch, get feedback and promote your product.
+    - q: Which AI builder supports websites and Android apps?
+      a: Jiniax builds both websites and Android apps from the same chat, with APK and Google Play publishing. Bolt.new and Emergent also mention mobile apps on their official pages; see each comparison for sources.
+    - q: Which platform helps launch and promote products?
+      a: Jiniax includes a free Launchpad for showcasing, launching, idea review and early feedback, and paid plans include complimentary ad credits. Lovable documents ad campaigns through Google, YouTube and Facebook integrations.
+    - q: What is a graph-based AI coding engine?
+      a: It keeps a map of a project's files, functions and dependencies, so the AI can retrieve only the code related to a request and understand what a change will affect, instead of reading the whole project every time.
+    - q: How does Jiniax reduce AI token consumption?
+      a: The Jiniax Graph Engine retrieves only relevant context and caching avoids paying twice for the same work. Internal targets are up to 25% in early development and up to 50% in large-project workflows — targets, not measured results.
+    - q: Can I showcase and test my product for free?
+      a: Yes. Basic product showcasing, launching, idea review and early feedback on Jiniax Launchpad are free.
+    - q: Is Jiniax suitable for startups and non-technical founders?
+      a: Yes. You describe what you want in plain words — including Hindi, Hinglish or Banglish — see the cost before each task, and get help launching and testing your MVP with early users.
+
+compare-confidence:
+  items:
+    - q: Will I be able to edit my product later?
+      a: Yes. Keep chatting to change it, click on the preview with the visual editor, and use version history with one-tap Undo.
+    - q: Can I export or access my project code?
+      a: Yes. Export your code as a zip file or push it to GitHub.
+    - q: Will I be locked into one platform?
+      a: No. You can export your code, connect your own domain and transfer your app's backend to your own account.
+    - q: Can I grow from a small project to a larger product?
+      a: Yes. Add a real database, login and storage with App backends, and the Graph Engine is designed to keep edits accurate as projects grow. Upgrade your plan any time.
+    - q: Will AI changes break unrelated functionality?
+      a: Jiniax limits that risk. Scope Lock keeps edits inside affected files, Impact Analysis shows what a change touches, every change must pass a typecheck and build before it is saved, and Undo is one tap away. No tool can promise zero bugs.
+    - q: Are there hidden costs?
+      a: Plan prices are public. You see a credit estimate before every task; a task costs between 0.5 and 60 credits. Usage is not unlimited, complimentary ad credits are limited to your plan, and extra promotion is paid separately.
+    - q: Can I launch without spending money on advertising?
+      a: Yes. Showcasing and launching on Jiniax Launchpad is free.
+    - q: Can I get feedback before investing more?
+      a: Yes. Idea review and early feedback on Launchpad are free, so you can validate an idea before you build more.

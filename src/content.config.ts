@@ -64,7 +64,7 @@ const useCases = defineCollection({
 });
 
 const cell = z.object({
-  value: z.enum(['yes', 'no', 'coming-soon', 'unknown']),
+  value: z.enum(['yes', 'partial', 'integration', 'no', 'coming-soon', 'unknown']),
   note: z.string().optional(),
   source: z.string().url().optional(),
   checked: z.string().optional(),

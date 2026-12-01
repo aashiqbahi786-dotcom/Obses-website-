@@ -74,3 +74,10 @@
 - New feature pages: Smart Editing, SEO Engine. Launchpad: basics (showcase, launch, idea review, early feedback) are **free**; Launch/Scale add a "Launchpad spotlight" (7/14 days) — wording to confirm with founder. Ads: complimentary ad credits on paid plans (not unlimited); extra promotion bought separately.
 - Graph Engine targets (founder): up to 25% token reduction in early development, up to 50% in new-repository/large-project workflows — shown only as internal targets, not measured results.
 - Product mock-ups on the home page are illustrative UI (aria-hidden), labelled "example" where they show feedback or collaboration text.
+
+## Compare page upgrade (founder brief, 2026-12-01)
+- Existing compare pages and routes kept; data model extended (not replaced): 27 criteria in 5 groups (`src/lib/compare.ts`), 5 labels (Available / Partially supported / Requires integration / Not supported / Coming soon) plus "Not verified".
+- Competitors: existing six + **Bubble** (founder list). Facts re-checked 2026-12-01 from official pages (evidence in `reports/competitors/*/2026-12-01/`). Dora AI and Bubble could not be reached → all "Not verified". Absence is never marked "Not supported" without proof.
+- Newly verified competitor strengths are shown honestly (e.g. Lovable: Google Search Console integration, SEO/AEO tools, ad campaigns via Google/YouTube/Facebook; Replit: feedback widget; v0: community gallery; Emergent: AI Agent Builder).
+- `/compare`: founder headline + supporting message, research byline and checked date, competitor selector, category filters, full matrix, "More than an AI builder" (A–F with Free / All plans / Paid plans tags), "Build with confidence" (8 answers from real policies), 9 natural-language FAQs, CTAs to existing pages. Article (author = Jiniax, dateModified = checked date) + FAQPage schema.
+- Not done on purpose: "Neo4j Graph Engine" wording (the engine currently runs in memory; Neo4j is optional in the platform plan) — called "Jiniax Graph Engine". Product schema not added (no reviews/ratings to support it; SoftwareApplication with offers is used instead).

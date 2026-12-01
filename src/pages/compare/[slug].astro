@@ -4,54 +4,103 @@ import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import ComparisonTable from '../../components/ComparisonTable.astro';
 import Faq from '../../components/Faq.astro';
-import Cta from '../../components/Cta.astro';
-import { faqPage } from '../../lib/schema';
-import { staticPages } from '../../lib/pages';
+import Icon from '../../components/Icon.astro';
+import { article, faqPage } from '../../lib/schema';
+import { staticPages, ogSlug } from '../../lib/pages';
+import { groups, researchChecked } from '../../lib/compare';
+import { site } from '../../config/site';
 
 export async function getStaticPaths() {
   const items = await getCollection('compare');
-  return items.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  return items.map((entry) => ({ params: { slug: entry.id }, props: { entry, all: items } }));
 }
-interface Props { entry: CollectionEntry<'compare'> }
-const { entry } = Astro.props;
+interface Props { entry: CollectionEntry<'compare'>; all: CollectionEntry<'compare'>[] }
+const { entry, all } = Astro.props;
 const c = entry.data;
 const path = `/compare/${entry.id}`;
-const checkedDates = Object.values(c.cells).map((x) => x.checked).filter(Boolean).sort();
-const lastChecked = checkedDates.at(-1);
+const image = new URL(`/og/${ogSlug(path)}.png`, site.url).toString();
+const dates = Object.values(c.cells).map((x) => x.checked).filter((d): d is string => Boolean(d)).sort();
+const lastChecked = dates.at(-1) ?? researchChecked;
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const verified = Object.keys(c.cells).length;
 const faq = [
   ...c.faq,
   {
+    q: `Jiniax vs ${c.name}: which should I choose?`,
+    a: `Choose ${c.name} if its strengths listed on this page are what you need most. Choose Jiniax if you want websites, web apps, animated websites, Android apps and AI agents in one place, plus a free Launchpad for showcase, idea review and early feedback, and ad credits to promote your product.`,
+  },
+  {
     q: `Where do the ${c.name} facts come from?`,
-    a: `Only from ${c.name}'s official website (${c.officialUrl}), with the date checked. Unverified cells show a dash.`,
+    a: `Only from ${c.name}'s official pages (${c.officialUrl}), checked on ${fmt(lastChecked)}. Anything we could not confirm is marked Not verified, which does not mean ${c.name} lacks it.`,
   },
 ];
+const others = all.filter((x) => x.id !== entry.id).sort((a, b) => a.data.order - b.data.order);
+const btnPrimary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-sm bg-accent px-5 py-2.5 font-semibold text-accent-contrast hover:bg-accent-hover';
+const btnSecondary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-line-strong bg-card px-5 py-2.5 font-semibold hover:bg-surface';
 ---
 <Base
   title={c.metaTitle}
   description={c.description}
   path={path}
   crumbs={[{ label: staticPages.compare.label, path: '/compare' }, { label: `Jiniax vs ${c.name}`, path }]}
-  schema={[faqPage(faq)]}
+  schema={[article({ path, title: `Jiniax vs ${c.name}`, description: c.description, image, dateModified: lastChecked }), faqPage(faq)]}
 >
-  <PageHeader title={`Jiniax vs ${c.name}`} answer={c.answer} />
+  <PageHeader title={`Jiniax vs ${c.name}`} answer={c.answer}>
+    <p class="mt-4 text-sm text-muted">
+      Researched by the {site.name} team from <a href={c.officialUrl} rel="nofollow noopener" class="text-link underline">{c.name}'s official pages</a> ·
+      {verified ? `${verified} facts verified, last checked ${fmt(lastChecked)}` : `Official pages could not be reached on ${fmt(researchChecked)} — nothing filled from memory`}
+    </p>
+    <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+      <a href="/invite" class={btnPrimary}>Start building with Jiniax <Icon name="arrow-up" size={16} /></a>
+      <a href="/compare#matrix" class={btnSecondary}>Compare all builders</a>
+    </div>
+  </PageHeader>
 
   <section class="container-x py-6" aria-labelledby="table">
-    <h2 id="table" class="text-2xl font-bold">How do Jiniax and {c.name} compare, feature by feature?</h2>
-    <p class="mt-2 text-sm text-muted">
-      {lastChecked ? `Competitor facts last checked ${lastChecked}.` : `${c.name} facts not verified yet — every cell shows a dash until it is checked against the official site.`}
-    </p>
-    <div class="mt-6"><ComparisonTable name={c.name} cells={c.cells} /></div>
+    <h2 id="table" class="text-2xl md:text-3xl">How do Jiniax and {c.name} compare, feature by feature?</h2>
+    <nav aria-label="Jump to category" class="mt-4">
+      <ul class="flex flex-wrap gap-2">{groups.map((g) => <li><a href={`#group-${g.id}`} class="inline-flex min-h-11 items-center rounded-full border border-line bg-card px-4 text-sm font-medium hover:border-line-strong">{g.label}</a></li>)}</ul>
+    </nav>
+    <div class="mt-5"><ComparisonTable name={c.name} cells={c.cells} /></div>
   </section>
 
   <section class="container-x prose-o max-w-3xl py-6">
     <h2>Where is {c.name} stronger?</h2>
     {c.stronger.length
       ? <ul>{c.stronger.map((s) => <li>{s.text} (<a href={s.source} rel="nofollow noopener">source</a>, checked {s.checked})</li>)}</ul>
-      : <p>We have not verified this from {c.name}'s official site yet, so we do not list anything here. We list strengths only with a source and a date.</p>}
+      : <p>We could not verify {c.name}'s strengths from its official pages yet, so we list nothing here. We only list strengths with a source and a date.</p>}
+    <h2>What does Jiniax add?</h2>
+    <ul>
+      <li><strong>More product types in one place:</strong> websites, web apps, animated websites, Android apps, AI agents and agent templates.</li>
+      <li><strong>Graph Engine and Smart Editing:</strong> context-aware edits that touch only affected files, checked by a typecheck and build before saving.</li>
+      <li><strong>SEO Engine:</strong> Google Search Console connection, problem detection and one-click fixes where supported.</li>
+      <li><strong>Free Launchpad:</strong> showcase, launch, idea review and early feedback at no cost.</li>
+      <li><strong>Build-to-Promote:</strong> complimentary ad credits on paid plans; more promotion can be bought.</li>
+      <li><strong>Your language:</strong> describe your product in Hindi, Hinglish, Banglish or English.</li>
+    </ul>
     <h2>Who should choose Jiniax?</h2>
-    <p>People who do not code, who want to describe their idea in Hinglish, Hindi, Banglish or English, who build from a phone, or who want an Android app as well as a website, with the cost shown before every task.</p>
+    <p>Creators, founders and small businesses who want to build and also launch, test and promote their product — especially non-technical founders who want clear costs and help getting their first users.</p>
+  </section>
+
+  <section class="container-x py-6" aria-labelledby="other-comparisons">
+    <h2 id="other-comparisons" class="text-2xl">Other comparisons</h2>
+    <ul class="mt-4 flex flex-wrap gap-2">
+      {others.map((o) => <li><a href={`/compare/${o.id}`} class="inline-flex min-h-11 items-center rounded-full border border-line bg-card px-4 text-sm font-semibold hover:border-line-strong">Jiniax vs {o.data.name}</a></li>)}
+    </ul>
   </section>
 
   <Faq items={faq} />
-  <Cta />
+
+  <section class="container-x py-10">
+    <div class="flex flex-col items-start gap-4 rounded-lg bg-night p-6 text-night-text md:flex-row md:items-center md:justify-between md:p-10">
+      <div>
+        <h2 class="text-2xl md:text-3xl">Ready to build and launch?</h2>
+        <p class="mt-2 text-night-muted">Start free. Showcase on Launchpad at no cost.</p>
+      </div>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <a href="/invite" class={btnPrimary}>Start building</a>
+        <a href="/features" class="inline-flex min-h-11 items-center justify-center rounded-sm border border-night-line px-5 py-2.5 font-semibold hover:border-accent">Explore features</a>
+      </div>
+    </div>
+  </section>
 </Base>

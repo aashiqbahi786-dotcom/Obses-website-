@@ -78,7 +78,7 @@ export const breadcrumbList = (crumbs: { label: string; path: string }[]) => ({
 });
 
 /** Guide article (HowTo-style steps live in the HTML as an ordered list). */
-export const article = (p: { path: string; title: string; description: string; image: string }) => ({
+export const article = (p: { path: string; title: string; description: string; image: string; dateModified?: string }) => ({
   '@type': 'Article',
   '@id': abs(p.path) + '#article',
   headline: p.title,
@@ -86,7 +86,7 @@ export const article = (p: { path: string; title: string; description: string; i
   image: p.image,
   inLanguage: 'en',
   datePublished: site.contentUpdated,
-  dateModified: site.contentUpdated,
+  dateModified: p.dateModified ?? site.contentUpdated,
   author: { '@id': abs('/#organization') },
   publisher: { '@id': abs('/#organization') },
   mainEntityOfPage: { '@id': abs(p.path) + '#webpage' },

@@ -3,50 +3,147 @@ import { getCollection, getEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import Faq from '../../components/Faq.astro';
-import Cta from '../../components/Cta.astro';
 import Icon from '../../components/Icon.astro';
-import { staticPages } from '../../lib/pages';
-import { faqPage } from '../../lib/schema';
-import { criteria, obsessColumn, valueLabel } from '../../lib/compare';
+import { staticPages, ogSlug } from '../../lib/pages';
+import { article, faqPage } from '../../lib/schema';
+import { criteria, groups, jiniaxColumn, valueLabel, valueTone, researchChecked, type CellValue } from '../../lib/compare';
+import { site } from '../../config/site';
 
 const meta = staticPages.compare;
-const items = (await getCollection('compare')).sort((a, b) => a.data.order - b.data.order);
+const competitors = (await getCollection('compare')).sort((a, b) => a.data.order - b.data.order);
 const faq = (await getEntry('faq', 'compare'))!.data.items;
+const confidence = (await getEntry('faq', 'compare-confidence'))!.data.items;
+const checkedLabel = new Date(researchChecked).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const image = new URL(`/og/${ogSlug(meta.path)}.png`, site.url).toString();
+const short: Record<CellValue, string> = { yes: 'Available', partial: 'Partial', integration: 'Integration', no: 'Not supported', 'coming-soon': 'Planned', unknown: '—' };
+
+const advantages = [
+  { id: 'A', icon: 'layers', title: 'Multi-product creation', tag: 'Free to start', items: ['Websites', 'Web apps', 'Animated websites', 'Android apps', 'AI agents', 'Agent templates'], href: '/products' },
+  { id: 'B', icon: 'waypoints', title: 'Jiniax Graph Engine', tag: 'All plans', items: ['Understands how files and functions relate', 'Retrieves only relevant context', 'Helps reduce unnecessary token use', 'Built for larger projects'], href: '/features/smart-code-graph',
+    note: 'Internal targets: up to 25% fewer tokens in early development and up to 50% in new-repository and large-project workflows. Targets, not measured results; not guaranteed for every project.' },
+  { id: 'C', icon: 'git-branch', title: 'Smart Editing Engine', tag: 'All plans', items: ['Understands structure before editing', 'Identifies affected files', 'Reduces unrelated changes', 'Typecheck and build before saving'], href: '/features/smart-editing' },
+  { id: 'D', icon: 'search-check', title: 'SEO Optimization Engine', tag: 'All plans', items: ['SEO-friendly generation', 'Google Search Console connection', 'Detects SEO problems', 'One-click fixes where supported', 'Publishing and indexing help'], href: '/features/seo-engine' },
+  { id: 'E', icon: 'rocket', title: 'Free Jiniax Launchpad', tag: 'Free', items: ['Product showcase', 'Product launch', 'Idea review', 'Early feedback and MVP testing', 'Community collaboration'], href: '/features/launchpad',
+    note: 'Launch and Scale plans add a Launchpad spotlight (7 or 14 days).' },
+  { id: 'F', icon: 'megaphone', title: 'Build-to-Promote', tag: 'Paid plans', items: ['Build', 'Launch', 'Collect feedback', 'Improve', 'Promote with ad credits'], href: '/features/ads-promotion',
+    note: 'Paid plans include complimentary ad credits (not unlimited); extra promotion is bought separately.' },
+];
+const btnPrimary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-sm bg-accent px-5 py-2.5 font-semibold text-accent-contrast hover:bg-accent-hover';
+const btnSecondary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-line-strong bg-card px-5 py-2.5 font-semibold hover:bg-surface';
 ---
-<Base title={meta.title} description={meta.description} path={meta.path} crumbs={[{ label: meta.label, path: meta.path }]} schema={[faqPage(faq)]}>
+<Base
+  title={meta.title}
+  description={meta.description}
+  path={meta.path}
+  crumbs={[{ label: meta.label, path: meta.path }]}
+  schema={[article({ path: meta.path, title: 'Choose more than an AI builder. Choose a complete product journey.', description: meta.description, image, dateModified: researchChecked }), faqPage([...faq, ...confidence])]}
+>
   <PageHeader
-    title="Compare Jiniax with other AI app builders"
-    answer="These pages compare Jiniax with Lovable, Bolt.new, Replit, v0, Emergent and Dora AI, feature by feature. Competitor facts come only from each product's official website, with a link and the date checked. If a fact is not verified, the table shows a dash. We also say where other tools are stronger."
-  />
-  <section class="container-x py-6" aria-labelledby="list">
-    <h2 id="list" class="text-2xl font-bold">Which comparison do you want to see?</h2>
-    <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map((c) => (
-        <li>
-          <a href={`/compare/${c.id}`} class="flex items-center justify-between rounded-md border border-line p-5 font-semibold hover:border-accent">
-            Jiniax vs {c.data.name} <Icon name="arrow-right" />
-          </a>
-        </li>
+    title="Choose more than an AI builder. Choose a complete product journey."
+    answer="Jiniax brings product creation, intelligent editing, SEO optimization, product launching, early feedback and promotion into one connected ecosystem. This page compares Jiniax with Lovable, Bolt.new, Replit, v0, Emergent, Dora AI and Bubble across 27 criteria, using only facts from each product's official pages, with sources and dates."
+  >
+    <p class="mt-4 text-sm text-muted">Researched by the {site.name} team from official product pages · Facts checked {checkedLabel} · Unverified facts are marked “Not verified”.</p>
+    <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+      <a href="/invite" class={btnPrimary}>Start building with Jiniax <Icon name="arrow-up" size={16} /></a>
+      <a href="#matrix" class={btnSecondary}>Compare all features</a>
+    </div>
+  </PageHeader>
+
+  <section class="container-x py-6" aria-labelledby="pick">
+    <h2 id="pick" class="text-2xl md:text-3xl">Which comparison do you want to see?</h2>
+    <ul class="mt-5 flex flex-wrap gap-2">
+      {competitors.map((c) => (
+        <li><a href={`/compare/${c.id}`} class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-card px-4 text-sm font-semibold hover:border-line-strong">Jiniax vs {c.data.name} <Icon name="arrow-right" size={14} /></a></li>
       ))}
     </ul>
   </section>
-  <section class="container-x py-8" aria-labelledby="jiniax-col">
-    <h2 id="jiniax-col" class="text-2xl font-bold">What does Jiniax offer today?</h2>
-    <div class="mt-6 overflow-x-auto rounded-md border border-line">
-      <table class="w-full text-left text-sm">
-        <caption class="sr-only">Jiniax features and status</caption>
-        <thead class="bg-surface"><tr><th scope="col" class="px-3 py-3 md:px-4">Feature</th><th scope="col" class="px-3 py-3 md:px-4">Jiniax</th></tr></thead>
-        <tbody>
-          {criteria.map((c) => (
-            <tr class="border-t border-line">
-              <th scope="row" class="px-3 py-3 md:px-4 font-medium">{c.label}</th>
-              <td class="px-3 py-3 md:px-4">{valueLabel[obsessColumn[c.id].value]}{obsessColumn[c.id].note && <span class="block text-xs text-muted">{obsessColumn[c.id].note}</span>}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+
+  <section class="container-x py-10" aria-labelledby="advantages">
+    <h2 id="advantages" class="text-3xl md:text-4xl">More than an AI builder — a complete product growth ecosystem</h2>
+    <p class="mt-3 max-w-2xl text-muted">What Jiniax adds beyond a single AI builder, and which parts are free or paid.</p>
+    <ul class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {advantages.map((a) => (
+        <li class="flex flex-col rounded-md border border-line bg-card p-5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="icon-tile inline-flex h-11 w-11 items-center justify-center rounded-sm"><Icon name={a.icon} size={20} /></span>
+            <span class:list={['rounded-full px-2.5 py-0.5 text-xs font-semibold', a.tag === 'Free' ? 'bg-ok-soft text-ok-text' : a.tag === 'Paid plans' ? 'bg-warn-soft text-warn-text' : 'bg-surface text-fg-2']}>{a.tag}</span>
+          </div>
+          <h3 class="mt-4 font-display text-lg font-bold">{a.id}. {a.title}</h3>
+          <ul class="mt-2 space-y-1 text-sm text-muted">{a.items.map((i) => <li class="flex gap-2"><span class="text-ok"><Icon name="check" size={14} /></span>{i}</li>)}</ul>
+          {a.note && <p class="mt-3 text-xs text-muted">{a.note}</p>}
+          <a href={a.href} class="mt-auto pt-4 text-sm font-semibold text-link">Learn more →</a>
+        </li>
+      ))}
+    </ul>
+    <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+      <a href="/features" class={btnSecondary}>Explore Jiniax features</a>
+      <a href="/features/launchpad" class={btnSecondary}>Explore the free Launchpad</a>
     </div>
   </section>
+
+  <section class="bg-surface py-12" aria-labelledby="matrix" id="matrix">
+    <div class="container-x">
+      <h2 id="matrix-title" class="text-3xl md:text-4xl">How do all AI builders compare, feature by feature?</h2>
+      <p class="mt-3 max-w-3xl text-muted">Labels: Available · Partially supported · Requires integration · Not supported · Coming soon / Planned · “—” not verified. Open a single comparison for notes and source links.</p>
+      <nav aria-label="Comparison categories" class="mt-5">
+        <ul class="flex flex-wrap gap-2">
+          {groups.map((g) => <li><a href={`#m-${g.id}`} class="inline-flex min-h-11 items-center rounded-full border border-line bg-card px-4 text-sm font-medium hover:border-line-strong">{g.label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="mt-6 overflow-x-auto rounded-md border border-line bg-card">
+        <table class="w-full min-w-[56rem] text-left text-sm">
+          <caption class="sr-only">Jiniax compared with {competitors.map((c) => c.data.name).join(', ')}</caption>
+          <thead class="bg-surface">
+            <tr>
+              <th scope="col" class="sticky left-0 z-10 bg-surface px-3 py-3 font-semibold">Criterion</th>
+              <th scope="col" class="px-3 py-3 font-semibold">Jiniax</th>
+              {competitors.map((c) => <th scope="col" class="px-3 py-3 font-semibold"><a href={`/compare/${c.id}`} class="underline-offset-2 hover:underline">{c.data.name}</a></th>)}
+            </tr>
+          </thead>
+          {groups.map((g) => (
+            <tbody id={`m-${g.id}`}>
+              <tr class="border-t border-line"><th scope="rowgroup" colspan={2 + competitors.length} class="sticky left-0 bg-card px-3 py-2 text-xs font-semibold uppercase tracking-wide text-muted">{g.label}</th></tr>
+              {criteria.filter((c) => c.group === g.id).map((c) => (
+                <tr class="border-t border-line">
+                  <th scope="row" class="sticky left-0 z-10 max-w-[12rem] bg-card px-3 py-2.5 font-medium">{c.label}</th>
+                  <td class="px-3 py-2.5"><span class={`inline-block whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold ${valueTone[jiniaxColumn[c.id].value]}`}>{short[jiniaxColumn[c.id].value]}</span></td>
+                  {competitors.map((comp) => {
+                    const v = (comp.data.cells[c.id]?.value ?? 'unknown') as CellValue;
+                    return <td class="px-3 py-2.5"><span class={`inline-block whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold ${valueTone[v]}`} title={valueLabel[v]}>{short[v]}</span></td>;
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
+      </div>
+      <p class="mt-3 text-xs text-muted">Scroll sideways on small screens. Dora AI and Bubble pages could not be reached on {checkedLabel}; their cells stay unverified.</p>
+    </div>
+  </section>
+
+  <section class="container-x py-12" aria-labelledby="confidence">
+    <h2 id="confidence" class="text-3xl md:text-4xl">Build with confidence. Grow without uncertainty.</h2>
+    <p class="mt-3 max-w-2xl text-muted">Straight answers to the questions people ask before choosing a platform.</p>
+    <div class="mt-8 grid gap-3 md:grid-cols-2">
+      {confidence.map((c) => (
+        <details class="group rounded-md border border-line bg-card p-4">
+          <summary class="flex min-h-11 items-center justify-between gap-3 font-semibold"><h3 class="text-base">{c.q}</h3><span class="chev shrink-0 transition-transform"><Icon name="chevron-down" /></span></summary>
+          <p class="pt-2 text-sm text-muted">{c.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
   <Faq items={faq} />
-  <Cta />
+
+  <section class="container-x py-10">
+    <div class="rounded-lg bg-night px-6 py-12 text-center text-night-text md:px-12">
+      <h2 class="text-3xl md:text-5xl">Build it. Launch it. Grow it.</h2>
+      <p class="mx-auto mt-3 max-w-xl text-night-muted">One connected journey from idea to promoted product.</p>
+      <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+        <a href="/invite" class={btnPrimary}>Start building with Jiniax</a>
+        <a href="/features/launchpad" class="inline-flex min-h-11 items-center justify-center rounded-sm border border-night-line px-5 py-2.5 font-semibold hover:border-accent">Explore the free Launchpad</a>
+      </div>
+    </div>
+  </section>
 </Base>
