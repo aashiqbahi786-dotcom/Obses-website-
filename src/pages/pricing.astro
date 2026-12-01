@@ -7,28 +7,15 @@ import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
 import { staticPages } from '../lib/pages';
 import { faqPage } from '../lib/schema';
+import { plans } from '../lib/pricing';
 
 const meta = staticPages.pricing;
 const faq = (await getEntry('faq', 'pricing'))!.data.items;
-type Item = { text: string };
-const plans: { name: string; price: string; credits: string; items: Item[]; highlight?: boolean }[] = [
-  { name: 'Free', price: '$0', credits: '5 credits a day, up to 30 a month', items: [{ text: 'Free address for published apps' }, { text: '“Built with Jiniax” badge' }, { text: 'Shows promoted cards' }] },
-  { name: 'Starter', price: '$9', credits: '36 credits a month + 10 bonus', items: [{ text: 'Ad-free' }, { text: 'Promotion coupon' }] },
-  { name: 'Pro', price: '$19', credits: '76 credits a month + 10 bonus', items: [{ text: 'Ad-free' }, { text: 'Promotion coupon' }, { text: 'Custom domain' }], highlight: true },
-  {
-    name: 'Launch', price: '$39', credits: '156 credits a month + 10 bonus',
-    items: [{ text: 'Everything in Pro' }, { text: 'Launchpad showcase, 7 days' }, { text: 'Android builds' }],
-  },
-  {
-    name: 'Scale', price: '$59', credits: '236 credits a month + 10 bonus',
-    items: [{ text: 'Everything in Pro' }, { text: 'Launchpad showcase, 14 days' }, { text: 'Android builds' }],
-  },
-];
 ---
 <Base title={meta.title} description={meta.description} path={meta.path} crumbs={[{ label: meta.label, path: meta.path }]} schema={[faqPage(faq)]}>
   <PageHeader
     title="Jiniax pricing"
-    answer="Jiniax has five plans: Free, Starter at $9, Pro at $19, Launch at $39 and Scale at $59 a month. You pay with credits, by task size, and see an estimate before every task. Paid plans are ad-free and include a promotion coupon; Launch and Scale add Launchpad showcase days."
+    answer="Jiniax has five plans: Free, Starter at $9, Pro at $19, Launch at $39 and Scale at $59 a month. You pay with credits, by task size, and see an estimate before every task. Launchpad basics are free for everyone; paid plans are ad-free and include complimentary ad credits."
   />
 
   <section class="container-x py-8" aria-labelledby="plans">
@@ -42,7 +29,7 @@ const plans: { name: string; price: string; credits: string; items: Item[]; high
           {p.items.length > 0 && (
             <ul class="mt-4 space-y-2 text-sm">
               {p.items.map((i) => (
-                <li class="flex flex-wrap items-center gap-2"><span class="text-accent"><Icon name="check" size={16} /></span>{i.text}</li>
+                <li class="flex items-start gap-2"><span class="mt-0.5 text-ok"><Icon name="check" size={16} /></span>{i}</li>
               ))}
             </ul>
           )}

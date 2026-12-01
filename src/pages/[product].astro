@@ -41,7 +41,7 @@ const others = (await sortedProducts()).filter((x) => x.id !== entry.id);
     <ul class="mt-6 grid gap-3 sm:grid-cols-2">
       {p.gets.map((g) => (
         <li class="flex gap-3 rounded-md border border-line p-4">
-          <span class="mt-0.5 shrink-0 text-accent"><Icon name="check" /></span><span>{g}</span>
+          <span class="mt-0.5 shrink-0 text-link"><Icon name="check" /></span><span>{g}</span>
         </li>
       ))}
     </ul>

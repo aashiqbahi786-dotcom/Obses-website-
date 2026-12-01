@@ -12,10 +12,12 @@ home:
       a: Yes. The AI agent builder starts from templates — customer support, business automation, data analysis or personal assistant — that you customize by form, chat or an advanced editor.
     - q: What is a 3D scroll website?
       a: A website where scrolling drives a 3D story — camera moves, turning products and scene changes. Jiniax builds them with ready kits and a timeline editor.
+    - q: Is Jiniax Launchpad free?
+      a: Yes. Basic product showcasing, launching, idea review and early feedback are free. Paid plans add complimentary ad credits, and Launch and Scale add a Launchpad spotlight.
     - q: How do I get my first users?
-      a: Showcase your product on Launchpad to get reviews, feedback and early users for your MVP, and use the promotion coupon in paid plans to promote it inside Jiniax.
-    - q: Why is Jiniax cheaper to run?
-      a: Its smart code graph sends the AI only the code a task needs, instead of the whole project, and caching avoids paying twice for the same work.
+      a: Launch and showcase your product on Launchpad, collect early feedback, connect with other creators, and promote it with the ad credits included in paid plans.
+    - q: What is the Jiniax Graph Engine?
+      a: A live map of your project's files, functions and dependencies. It lets the AI read only the context a task needs, for smarter edits and less unnecessary token use.
     - q: Can I build an Android app without coding?
       a: Yes. Jiniax builds Android apps with React Native and Expo and shows them in a phone-frame preview. Download an APK or publish to Google Play.
     - q: Do I own what I build?
@@ -50,7 +52,7 @@ pricing:
     - q: What happens when my credits run out?
       a: On the Free plan, credits refresh daily (5 a day, up to 30 a month). Paid plans give monthly credits, and you can upgrade any time.
     - q: What else do paid plans include?
-      a: All paid plans are ad-free and include a promotion coupon. Pro and above add custom domains; Launch and Scale add Launchpad days and Android builds.
+      a: All paid plans have an ad-free builder and include complimentary ad credits. Pro and above add custom domains; Launch and Scale add Launchpad days and Android builds.
 
 benchmarks:
   items:

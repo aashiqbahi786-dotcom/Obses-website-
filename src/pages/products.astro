@@ -21,7 +21,7 @@ const products = await sortedProducts();
         <li><Card href={`/${p.id}`} icon={p.data.icon} title={p.data.name} text={p.data.tagline} comingSoon={p.data.status === 'coming-soon'} headingLevel="h3" /></li>
       ))}
     </ul>
-    <p class="mt-8 text-muted">Want the details of how the builder works? See <a href="/product" class="text-accent underline">how Jiniax works</a> or <a href="/features" class="text-accent underline">all features</a>.</p>
+    <p class="mt-8 text-muted">Want the details of how the builder works? See <a href="/product" class="text-link underline">how Jiniax works</a> or <a href="/features" class="text-link underline">all features</a>.</p>
   </section>
   <Cta />
 </Base>

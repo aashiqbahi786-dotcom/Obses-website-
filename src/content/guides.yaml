@@ -170,17 +170,17 @@ get-your-first-users:
   answer: >-
     Getting first users means putting your product where people discover new things and making it
     easy to try. With Jiniax, publish your app, list it on Launchpad with a live demo, collect
-    ratings and feedback, and use the promotion coupon included in paid plans to show it as a
+    ratings and feedback, and use the complimentary ad credits included in paid plans to show it as a
     labelled promoted card inside Jiniax.
   steps:
     - Publish your app with a clear name and one-line promise.
     - Showcase it on Launchpad with screenshots and a live demo link.
     - Ask early visitors for ratings and feedback.
-    - Use your promotion coupon to run a promoted campaign.
+    - Use your complimentary ad credits to run a promoted campaign.
     - Share your link with your own customers and community.
   sections:
-    - q: Is the promotion really free?
-      a: The promotion coupon is included with Starter, Pro, Launch and Scale plans, so there is no extra charge for it.
+    - q: Is promotion included in my plan?
+      a: Starter, Pro, Launch and Scale include complimentary ad credits at no extra charge. Additional promotion can be bought separately.
     - q: Will promotion bring sales?
       a: Promotion increases visibility; it does not guarantee clicks, leads or sales.
   related: [launchpad, ads-promotion, publish-and-hosting]

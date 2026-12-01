@@ -14,7 +14,7 @@ export const site = {
   url: `https://${domain}`,
   appUrl: `https://app.${domain}`,
   contactEmail: `hello@${domain}`,
-  tagline: 'Describe it. Jiniax builds it.',
+  tagline: "Say it. It's built.",
   /** Shown in the footer and in JSON-LD; leave empty until accounts exist. */
   social: [] as { name: string; url: string }[],
   /** Text logo until the real logo exists. Set a path in /public to switch. */
@@ -38,9 +38,8 @@ export const site = {
 
 export const nav = [
   { href: '/products', label: 'Products' },
-  { href: '/features', label: 'Features' },
-  { href: '/use-cases', label: 'Use cases' },
+  { href: '/features/smart-code-graph', label: 'Graph Engine' },
+  { href: '/features/launchpad', label: 'Launchpad' },
   { href: '/guides', label: 'Guides' },
-  { href: '/compare', label: 'Compare' },
   { href: '/pricing', label: 'Pricing' },
 ] as const;

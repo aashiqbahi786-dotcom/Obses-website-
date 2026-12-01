@@ -1,165 +1,460 @@
 ---
-import { getCollection, getEntry } from 'astro:content';
+/**
+ * Home — the Build → Launch → Grow story (founder brief 2026-12-01), in the product's "Lamp" design system.
+ * Mock UI below is illustrative (aria-hidden); every claim in text comes from the product/feature pages.
+ */
+import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Card from '../components/Card.astro';
 import Faq from '../components/Faq.astro';
-import Cta from '../components/Cta.astro';
 import Icon from '../components/Icon.astro';
-import SectionHeader from '../components/SectionHeader.astro';
-import HeroMockup from '../components/HeroMockup.astro';
 import { staticPages } from '../lib/pages';
 import { faqPage, softwareApplication } from '../lib/schema';
-import { usps, steps } from '../lib/usp';
-import { latestRun } from '../lib/benchmarks';
-import { sortedProducts } from '../lib/refs';
+import { plans } from '../lib/pricing';
 
 const meta = staticPages.home;
 const faq = (await getEntry('faq', 'home'))!.data.items;
-const useCases = (await getCollection('useCases')).sort((a, b) => a.data.order - b.data.order);
-const competitors = (await getCollection('compare')).sort((a, b) => a.data.order - b.data.order);
 const answer =
-  'Jiniax is an AI builder for people who do not code. Describe your idea in plain words — English, Hinglish, Hindi or Banglish — and Jiniax builds a website, web app, Android app, AI agent or 3D scroll website, checks it and publishes it. It works from your phone, and you see the cost before every task.';
-const products = await sortedProducts();
-const grow = [
-  { icon: 'rocket', title: 'Showcase your product', text: 'List what you built on Launchpad with screenshots and a live demo, in front of people looking for new products.', href: '/features/launchpad' },
-  { icon: 'message-square-heart', title: 'Get reviews and feedback', text: 'Visitors try your app and leave ratings and feedback. Read it all in your creator dashboard.', href: '/features/launchpad' },
-  { icon: 'users', title: 'Test your MVP with early users', text: 'Real people try your first version, so you learn what works before a bigger launch.', href: '/features/launchpad' },
-  { icon: 'megaphone', title: 'Free ads promotion', text: 'Paid plans include a promotion coupon to promote your app inside Jiniax — free ad credit.', href: '/features/ads-promotion' },
+  'Jiniax is an AI-powered build-to-launch-to-growth platform. Describe an idea and Jiniax builds a website, web app, animated website, Android app or AI agent, checks it and publishes it. Then launch it on Jiniax Launchpad, collect early feedback, collaborate with creators and promote it to the people who need it.';
+
+const categories = [
+  { icon: 'globe', title: 'Websites', text: 'Business sites, menus, portfolios and landing pages.', href: '/website-builder' },
+  { icon: 'app-window', title: 'Web applications', text: 'Booking, trackers, dashboards and tools that do real work.', href: '/web-app-builder' },
+  { icon: 'box', title: 'Animated websites', text: 'Cinematic scroll stories with 3D scenes and motion.', href: '/3d-website-builder' },
+  { icon: 'smartphone', title: 'Android applications', text: 'Native-feel apps, APK and Google Play publishing.', href: '/mobile-app-builder' },
+  { icon: 'bot', title: 'AI agents', text: 'Support, automation, data and assistant agents.', href: '/ai-agent-builder' },
+  { icon: 'layout-template', title: 'AI agent templates', text: 'Start from a ready agent, customise and reuse it.', href: '/ai-agent-builder' },
 ];
-const graph = [
-  { icon: 'scan-search', title: 'Context Retrieval', text: 'Sends the AI only the code a task needs — fewer tokens.' },
-  { icon: 'shield-check', title: 'Hallucination Guard', text: 'Checks every file and function the AI mentions really exists.' },
-  { icon: 'lock', title: 'Scope Lock', text: 'Keeps edits inside the files a task should touch.' },
-  { icon: 'git-fork', title: 'Impact Analysis', text: 'Shows what a change affects before it is made.' },
-  { icon: 'brain', title: 'Project Memory', text: 'Remembers key decisions about your app.' },
-  { icon: 'layers', title: 'Smart cache', text: 'Never pays twice for the same work.' },
+
+const graphBenefits = [
+  'Smarter code understanding',
+  'Context-aware editing',
+  'Less unnecessary token use',
+  'Better handling of large projects',
+  'Accurate changes across connected files',
+  'Lower risk of unrelated edits',
 ];
-const strip = latestRun.results.filter((r) => ['android-requirements', 'android-preview', 'publishing'].includes(r.id));
+
+const editSteps = [
+  { icon: 'file-search', title: 'Understand the project', text: 'Reads the structure, components and how files connect.' },
+  { icon: 'git-branch', title: 'Find affected files', text: 'Maps exactly what a request will touch — and what it will not.' },
+  { icon: 'wand', title: 'Make context-aware edits', text: 'Changes only what the request needs.' },
+  { icon: 'shield-check', title: 'Avoid unnecessary changes', text: 'Scope Lock keeps edits inside the right files.' },
+  { icon: 'list-checks', title: 'Validate before publishing', text: 'Typecheck and build run before a change is saved.' },
+];
+
+const seoFlow = ['Connect Search Console', 'Analyze', 'Detect problems', 'Fix', 'Publish'];
+const seoFeatures = [
+  'SEO-friendly website generation',
+  'Technical SEO analysis',
+  'One-click Google Search Console connection',
+  'Problem detection with one-click fixes where supported',
+  'One-click publish and update',
+  'Sitemap and indexing assistance',
+  'SEO performance monitoring',
+];
+
+const launchpad = [
+  { icon: 'rocket', title: 'Product showcase', items: ['Publish a product page', 'Screenshots, video and description', 'Websites, apps and AI agents', 'A public product profile'] },
+  { icon: 'globe', title: 'Product launch', items: ['Launch what you just built', 'Reach people around the world', 'Discover new creators and startups'] },
+  { icon: 'lightbulb', title: 'Idea review', items: ['Share early ideas', 'Get opinions from other creators', 'Validate before you spend more'] },
+  { icon: 'message-circle', title: 'Early feedback & MVP testing', items: ['Collect early user feedback', 'Get suggestions to improve', 'Learn what people like and dislike'] },
+  { icon: 'handshake', title: 'Community & collaboration', items: ['Discover other creators', 'Connect with founders and builders', 'Collaborate and share opportunities'] },
+];
+
+const journey = [
+  { icon: 'wand', title: 'Build', text: 'Describe it. Jiniax builds and checks it.' },
+  { icon: 'rocket', title: 'Launch', text: 'Publish and list it on Launchpad.' },
+  { icon: 'message-circle', title: 'Collect feedback', text: 'Real people try it and tell you.' },
+  { icon: 'refresh-cw', title: 'Improve', text: 'Ask for changes in the same chat.' },
+  { icon: 'megaphone', title: 'Promote', text: 'Reach more people with ad credits.' },
+];
+
+const ecosystem = [
+  { stage: 'Build', modules: [['AI App Builder', '/products'], ['AI Agent Builder', '/ai-agent-builder'], ['Graph Engine', '/features/smart-code-graph'], ['Smart Editing', '/features/smart-editing']] },
+  { stage: 'Launch', modules: [['SEO Engine', '/features/seo-engine'], ['Product Showcase', '/features/launchpad'], ['Launchpad', '/features/launchpad']] },
+  { stage: 'Grow', modules: [['Community & Collaboration', '/features/launchpad'], ['Ads & Promotion', '/features/ads-promotion']] },
+];
+
+const btnPrimary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-sm bg-accent px-6 py-3 font-semibold text-accent-contrast hover:bg-accent-hover';
+const btnSecondary = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-line-strong bg-card px-6 py-3 font-semibold hover:bg-surface';
+const eyebrow = 'inline-flex items-center gap-2 text-sm font-semibold text-link';
+const h2 = 'mt-3 text-3xl md:text-5xl';
+const lede = 'mt-4 max-w-2xl text-lg text-muted';
 ---
-<Base
-  title={meta.title}
-  description={meta.description}
-  path={meta.path}
-  schema={[softwareApplication(meta.description), faqPage(faq)]}
->
-  <section class="container-x grid items-center gap-12 pt-10 pb-12 md:pt-16 lg:grid-cols-[1.15fr_0.85fr]">
-    <div>
-      <p class="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-sm text-muted">
-        <span class="h-2 w-2 rounded-full bg-accent" aria-hidden="true"></span> Build · Launch · Grow
+<Base title={meta.title} description={meta.description} path={meta.path} schema={[softwareApplication(meta.description), faqPage(faq)]}>
+
+  <!-- 2. Hero -->
+  <section class="container-x pt-10 pb-16 md:pt-16">
+    <div class="max-w-4xl reveal">
+      <p class="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1 text-sm font-medium">
+        <span class="text-ember"><Icon name="sparkle" size={14} /></span> Build · Launch · Grow
       </p>
-      <h1 class="mt-5 text-4xl font-extrabold md:text-6xl">
-        Build websites, apps, AI agents and 3D sites by just describing them
-      </h1>
-      <p data-answer class="mt-6 max-w-2xl text-lg text-muted md:text-xl">{answer}</p>
+      <h1 class="mt-6 text-5xl md:text-7xl">From idea to launch.<br /><span class="text-link">From launch to growth.</span></h1>
+      <p data-answer class="mt-6 max-w-3xl text-lg text-muted md:text-xl">{answer}</p>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-        <a href="/invite" class="inline-flex items-center justify-center gap-2 rounded-sm bg-accent px-6 py-3 font-semibold text-accent-contrast hover:bg-accent-hover">Start building <Icon name="arrow-right" size={18} /></a>
-        <a href="/product" class="inline-flex items-center justify-center rounded-sm border border-line px-6 py-3 font-semibold hover:bg-surface">See how it works</a>
-      </div>
-      <ul class="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
-        <li class="inline-flex items-center gap-1.5"><span class="text-accent"><Icon name="languages" size={16} /></span> Hinglish, Hindi, Banglish</li>
-        <li class="inline-flex items-center gap-1.5"><span class="text-accent"><Icon name="smartphone" size={16} /></span> Works from your phone</li>
-        <li class="inline-flex items-center gap-1.5"><span class="text-accent"><Icon name="calculator" size={16} /></span> Cost shown first</li>
-      </ul>
-    </div>
-    <HeroMockup />
-  </section>
-
-  <section class="container-x py-12" aria-labelledby="how">
-    <SectionHeader id="how" title="How does Jiniax work?" intro="Four steps, all from one chat." />
-    <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {steps.map((s, i) => (
-        <li class="rounded-md border border-line p-5">
-          <span class="icon-tile inline-flex h-12 w-12 items-center justify-center rounded-md text-accent-contrast"><Icon name={s.icon} size={22} /></span>
-          <h3 class="mt-4 font-semibold">{i + 1}. {s.title}</h3>
-          <p class="mt-2 text-sm text-muted">{s.text}</p>
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <section class="container-x py-12" aria-labelledby="what">
-    <SectionHeader id="what" title="What can I build with Jiniax?" intro="Five products, one chat." />
-    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {products.map((p) => (
-        <li><Card href={`/${p.id}`} icon={p.data.icon} title={p.data.name} text={p.data.tagline} comingSoon={p.data.status === 'coming-soon'} /></li>
-      ))}
-    </ul>
-    <p class="mt-6"><a href="/products" class="font-semibold text-accent underline underline-offset-2">All products</a></p>
-  </section>
-
-  <section class="container-x py-12" aria-labelledby="grow">
-    <div class="rounded-lg border border-line bg-surface p-6 md:p-10">
-      <SectionHeader id="grow" title="How do I get my first users?" intro="Jiniax does not stop at “your app is live”. Launch it, get feedback and grow." />
-      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {grow.map((g) => <li><Card {...g} /></li>)}
-      </ul>
-    </div>
-  </section>
-
-  <section class="py-12" aria-labelledby="graph">
-    <div class="bg-[#0b0f17] py-14 text-[#f3f6fb]">
-      <div class="container-x">
-        <p class="inline-flex items-center gap-2 text-sm font-semibold text-[#7aa3f2]"><Icon name="waypoints" size={18} /> Smart code graph</p>
-        <h2 id="graph" class="mt-3 max-w-3xl text-2xl font-bold md:text-4xl">Why does Jiniax use fewer tokens?</h2>
-        <p class="mt-4 max-w-3xl text-[#a3aec2]">Jiniax keeps a live graph of your project. Instead of sending the whole codebase to the AI, it sends only what a task needs — so every task uses fewer tokens and costs less, and the AI checks its work against your real code.</p>
-        <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {graph.map((g) => (
-            <li class="flex gap-3 rounded-md border border-[#232c3f] bg-[#121826] p-4">
-              <span class="mt-0.5 shrink-0 text-[#7aa3f2]"><Icon name={g.icon} /></span>
-              <span><span class="block font-semibold">{g.title}</span><span class="text-sm text-[#a3aec2]">{g.text}</span></span>
-            </li>
-          ))}
-        </ul>
-        <p class="mt-6"><a href="/features/smart-code-graph" class="inline-flex items-center gap-1 font-semibold text-[#7aa3f2] underline underline-offset-2">How the code graph works <Icon name="arrow-right" size={16} /></a></p>
+        <a href="/invite" class={btnPrimary}>Start building <Icon name="arrow-up" size={18} /></a>
+        <a href="/features/launchpad" class={btnSecondary}>Explore Launchpad</a>
       </div>
     </div>
-  </section>
 
-  <section class="container-x py-12" aria-labelledby="why">
-    <SectionHeader id="why" title="Why is Jiniax different?" intro="Eight reasons people choose Jiniax." />
-    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {usps.map((u) => <li><Card icon={u.icon} title={u.title} text={u.text} comingSoon={u.roadmap} /></li>)}
-    </ul>
-    <p class="mt-6"><a href="/why-jiniax" class="font-semibold text-accent underline underline-offset-2">Why Jiniax, in detail</a></p>
-  </section>
-
-  <section class="container-x py-12" aria-labelledby="bench">
-    <div class="rounded-lg border border-line bg-surface p-6 md:p-8">
-      <SectionHeader id="bench" title="Does the AI actually build working apps?" intro={`Results from our ${latestRun.label}, ${latestRun.date}, model ${latestRun.model}. Small samples; see the method and limits.`} />
-      <dl class="mt-6 grid gap-6 sm:grid-cols-3">
-        {strip.map((r) => (
-          <div>
-            <dt class="text-sm text-muted">{r.title}</dt>
-            <dd class="mt-1 text-3xl font-extrabold">{r.headline}</dd>
+    <!-- Product mockup in the builder's own style -->
+    <div class="reveal mt-12 overflow-hidden rounded-lg border border-line bg-card shadow-raised" aria-hidden="true">
+      <div class="flex items-center gap-3 border-b border-line px-4 py-3 text-sm">
+        <svg width="22" height="22" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#0E0D12" /><path d="M23 13v14a8.5 8.5 0 0 1-15 5.4" fill="none" stroke="#F7F4EE" stroke-width="4.6" stroke-linecap="round" /><path d="M34 6c.6 4.5 2.6 6.4 7 7-4.4.6-6.4 2.5-7 7-.6-4.5-2.6-6.4-7-7 4.4-.6 6.4-2.5 7-7z" fill="#F5B841" /></svg>
+        <span class="font-semibold">Sunrise Yoga</span>
+        <span class="ml-auto hidden gap-1 sm:flex">
+          <span class="rounded-full bg-accent px-3 py-1 font-semibold text-accent-contrast">Build</span>
+          <span class="rounded-full px-3 py-1 text-muted">Preview</span>
+          <span class="rounded-full px-3 py-1 text-muted">Launch</span>
+          <span class="rounded-full px-3 py-1 text-muted">Grow</span>
+        </span>
+      </div>
+      <div class="grid md:grid-cols-[0.85fr_1.15fr]">
+        <div class="space-y-3 border-b border-line bg-surface p-4 md:border-r md:border-b-0">
+          <div class="ml-auto max-w-[85%] rounded-md rounded-br-sm bg-card px-3 py-2 text-sm shadow-sm">Add online booking and a class timetable.</div>
+          <div class="rounded-md border border-line bg-card p-3 text-sm">
+            <p class="font-semibold">One question before I build</p>
+            <p class="mt-1 text-muted">How should people pay for a class?</p>
+            <div class="mt-2 space-y-1.5">
+              <div class="rounded-sm border-2 border-fg px-3 py-2">Pay online when booking</div>
+              <div class="rounded-sm border border-line px-3 py-2 text-muted">Pay at the studio</div>
+            </div>
+            <div class="mt-3 flex gap-2"><span class="rounded-sm bg-accent px-4 py-1.5 font-semibold text-accent-contrast">Continue</span><span class="px-2 py-1.5 font-medium">Skip, you decide</span></div>
           </div>
-        ))}
-      </dl>
-      <p class="mt-6"><a href="/benchmarks" class="font-semibold text-accent underline underline-offset-2">Method, results and limits</a></p>
+          <div class="flex items-center gap-2 rounded-md bg-ok-soft px-3 py-2 text-sm font-medium text-ok-text"><Icon name="circle-check" size={16} /> Typecheck and build passed · 3 files changed</div>
+        </div>
+        <div class="p-4">
+          <div class="overflow-hidden rounded-md border border-line">
+            <div class="flex items-center justify-between bg-card px-4 py-3 text-sm"><span class="font-semibold">Sunrise Yoga</span><span class="text-muted">Classes · Teachers · Book</span></div>
+            <div class="grid gap-4 bg-card px-4 pb-4 sm:grid-cols-2">
+              <div class="pt-2">
+                <p class="font-display text-2xl font-extrabold leading-tight">Find your calm, one class at a time</p>
+                <p class="mt-2 text-sm text-muted">Small groups, every morning and evening.</p>
+                <span class="mt-3 inline-block rounded-full bg-ok px-4 py-1.5 text-sm font-semibold text-white">Book a class</span>
+              </div>
+              <div class="h-32 rounded-md sm:h-auto" style="background: radial-gradient(60% 55% at 60% 45%, #fcd28a 0%, #f2a65a 35%, transparent 70%), linear-gradient(180deg, #f6c38b 0%, #e8956a 55%, #557a52 56%, #3f6a45 100%);"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 bg-surface p-3 text-xs">
+              <div class="rounded-sm bg-card p-2"><span class="text-muted">7:00 am</span><br /><b>Hatha flow</b></div>
+              <div class="rounded-sm bg-card p-2"><span class="text-muted">9:30 am</span><br /><b>Gentle yoga</b></div>
+              <div class="rounded-sm bg-card p-2"><span class="text-muted">6:30 pm</span><br /><b>Vinyasa</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="container-x py-12" aria-labelledby="cmp">
-    <SectionHeader id="cmp" title="How does Jiniax compare with other AI app builders?" intro="Factual tables with sources and dates. Where we could not verify a fact, we show a dash." />
-    <ul class="mt-6 flex flex-wrap gap-2">
-      {competitors.map((c) => (
-        <li><a href={`/compare/${c.id}`} class="inline-flex rounded-full border border-line px-4 py-2 text-sm font-medium hover:border-accent">Jiniax vs {c.data.name}</a></li>
-      ))}
-    </ul>
-  </section>
-
-  <section class="container-x py-12" aria-labelledby="uc">
-    <SectionHeader id="uc" title="Who uses Jiniax?" intro="Small businesses, creators, students, founders and agencies." />
-    <ul class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-5">
-      {useCases.map((u) => (
+  <!-- 3. Product categories -->
+  <section class="container-x py-16" aria-labelledby="build-what">
+    <p class={eyebrow}><Icon name="sparkle" size={14} /> One platform, many products</p>
+    <h2 id="build-what" class={h2}>What can you build with Jiniax?</h2>
+    <p class={lede}>Turn an idea or a single prompt into a working digital product — not just a website.</p>
+    <ul class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {categories.map((c) => (
         <li>
-          <a href={`/use-cases/${u.id}`} class="flex items-center gap-2 rounded-md border border-line p-3 text-sm font-medium hover:border-accent">
-            <span class="text-accent"><Icon name={u.data.icon} /></span>{u.data.shortTitle}
+          <a href={c.href} class="group flex h-full items-start gap-4 rounded-md border border-line bg-card p-5 transition hover:-translate-y-0.5 hover:border-line-strong hover:shadow-raised">
+            <span class="icon-tile inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-sm"><Icon name={c.icon} size={22} /></span>
+            <span><span class="block font-display text-lg font-bold">{c.title}</span><span class="text-sm text-muted">{c.text}</span></span>
+            <span class="ml-auto self-center text-muted transition group-hover:translate-x-0.5"><Icon name="arrow-right" size={18} /></span>
           </a>
         </li>
       ))}
     </ul>
   </section>
 
+  <!-- 4. AI App Builder + AI Agent Builder -->
+  <section class="bg-surface py-16" aria-labelledby="builders">
+    <div class="container-x">
+      <p class={eyebrow}><Icon name="wand" size={14} /> Two builders</p>
+      <h2 id="builders" class={h2}>How do the AI App Builder and AI Agent Builder work?</h2>
+      <div class="mt-10 grid gap-5 lg:grid-cols-2">
+        <article class="flex flex-col rounded-lg border border-line bg-card p-6">
+          <h3 class="font-display text-2xl font-extrabold">AI App Builder</h3>
+          <p class="mt-2 text-muted">Describe a website, web app, animated site or Android app in your own words. Jiniax plans it, asks when something is unclear, writes it, checks it and shows it in a live preview.</p>
+          <div class="mt-6 space-y-2 rounded-md bg-surface p-4 text-sm" aria-hidden="true">
+            <div class="rounded-sm bg-card px-3 py-2">“A booking site for my yoga studio with a timetable.”</div>
+            <div class="flex flex-wrap gap-2">
+              <span class="rounded-full bg-warn-soft px-3 py-1 font-medium text-warn-text">Preview ready</span>
+              <span class="rounded-full bg-ok-soft px-3 py-1 font-medium text-ok-text">● Live</span>
+              <span class="rounded-full bg-card px-3 py-1 font-medium text-muted">Draft</span>
+            </div>
+          </div>
+          <a href="/products" class="mt-6 inline-flex items-center gap-1 font-semibold text-link">See all products <Icon name="arrow-right" size={16} /></a>
+        </article>
+        <article class="flex flex-col rounded-lg border border-line bg-card p-6">
+          <h3 class="font-display text-2xl font-extrabold">AI Agent Builder</h3>
+          <p class="mt-2 text-muted">Start from a template, teach it your business, test it in a chat panel and connect it to your apps — with permissions you control and approval before sensitive actions.</p>
+          <div class="mt-6 rounded-md bg-surface p-4 text-sm" aria-hidden="true">
+            <div class="flex flex-wrap gap-2">
+              {['Customer support', 'Business automation', 'Data analysis', 'Personal assistant'].map((t, i) => (
+                <span class:list={['rounded-full px-3 py-1 font-medium', i === 0 ? 'bg-night text-night-text' : 'border border-line bg-card']}>{t}</span>
+              ))}
+            </div>
+            <div class="mt-3 rounded-sm bg-card px-3 py-2"><b>Test:</b> “Do you have evening classes?” → “Yes — Vinyasa at 6:30 pm. Want me to book it?”</div>
+          </div>
+          <a href="/ai-agent-builder" class="mt-6 inline-flex items-center gap-1 font-semibold text-link">Explore the Agent Builder <Icon name="arrow-right" size={16} /></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Graph Engine -->
+  <section class="py-16" aria-labelledby="graph">
+    <div class="container-x">
+      <div class="overflow-hidden rounded-lg bg-night p-6 text-night-text md:p-12">
+        <div class="grid items-center gap-10 lg:grid-cols-2">
+          <div>
+            <p class="inline-flex items-center gap-2 text-sm font-semibold text-accent"><Icon name="waypoints" size={16} /> Jiniax Graph Engine</p>
+            <h2 id="graph" class="mt-3 text-3xl md:text-5xl">How does Jiniax understand your whole project?</h2>
+            <p class="mt-4 text-night-muted">The Graph Engine keeps a live map of your code — files, components, functions, dependencies and how they connect. Instead of sending the whole project to the AI, it retrieves only the context a task needs.</p>
+            <ul class="mt-6 grid gap-2 sm:grid-cols-2">
+              {graphBenefits.map((b) => <li class="flex items-start gap-2 text-sm"><span class="mt-0.5 text-accent"><Icon name="check" size={16} /></span>{b}</li>)}
+            </ul>
+          </div>
+          <svg viewBox="0 0 475 320" class="w-full" role="img" aria-label="Diagram: a request connects only to the files and functions it affects; unrelated files stay untouched.">
+            <g stroke="#36323f" stroke-width="1.5" fill="none"><path d="M240 40 L130 120" /><path d="M240 40 L350 120" /><path d="M130 120 L60 210" /><path d="M130 120 L185 210" /><path d="M350 120 L300 210" /><path d="M350 120 L415 210" /><path d="M185 210 L185 285" /></g>
+            <g stroke="#F5B841" stroke-width="2" fill="none" class="pulse-edge"><path d="M240 40 L130 120" /><path d="M130 120 L185 210" /><path d="M185 210 L185 285" /></g>
+            <g><rect x="188" y="25" width="104" height="30" rx="10" fill="#F5B841" stroke="#F5B841" /><text x="240" y="45" text-anchor="middle" font-size="12" font-family="Inter, sans-serif" fill="#1b1820">Your request</text></g>
+            <g><rect x="78" y="105" width="104" height="30" rx="10" fill="#F5B841" stroke="#F5B841" /><text x="130" y="125" text-anchor="middle" font-size="12" font-family="Inter, sans-serif" fill="#1b1820">Book.tsx</text></g>
+            <g><rect x="298" y="105" width="104" height="30" rx="10" fill="#18161f" stroke="#36323f" /><text x="350" y="125" text-anchor="middle" font-size="12" font-family="Inter, sans-serif" fill="#a39dab">Home.tsx</text></g>
+            <g><rect x="8" y="195" width="104" height="30" rx="10" fill="#18161f" stroke="#36323f" /><text x="60" y="215" text-anchor="middle" font-size="12" font-family="Inter, sans-serif" fill="#a39dab">styles.css</text></g>
+            <g><rect x="133" y="195" width="104" height="30" rx="10" fill="#F5B841" stroke="#F5B841" /><text x="185" y="215" text-anchor="middle" font-size="12" font-family="Inter, sans-serif" fill="#1b1820">useClasses()</text></g>
+            <g><rect x="248" y="195" width="104" height="30" rx="10" fill="#18161f" stroke="#36323f" /><text x="300" y="215" text-anchor="middle" font-size="12" font-family="Inter, sans-serif" fill="#a39dab">Header.tsx</text></g>
+            <g><rect x="363" y="195" width="104" height="30" rx="10" fill="#18161f" stroke="#36323f" /><text x="415" y="215" text-anchor="middle" font-size="12" font-family="Inter, sans-serif" fill="#a39dab">Footer.tsx</text></g>
+            <g><rect x="133" y="270" width="104" height="30" rx="10" fill="#F5B841" stroke="#F5B841" /><text x="185" y="290" text-anchor="middle" font-size="12" font-family="Inter, sans-serif" fill="#1b1820">classes table</text></g>
+            <text x="415" y="250" text-anchor="middle" font-size="11" font-family="Inter, sans-serif" fill="#a39dab">untouched</text>
+          </svg>
+        </div>
+        <div class="mt-10 grid gap-4 md:grid-cols-2">
+          <div class="rounded-md border border-night-line p-5">
+            <p class="text-xs font-semibold uppercase tracking-wide text-night-muted">Internal target</p>
+            <p class="mt-1 font-display text-4xl font-extrabold text-accent">Up to 25%</p>
+            <p class="mt-1 text-sm text-night-muted">token reduction in early project development</p>
+          </div>
+          <div class="rounded-md border border-night-line p-5">
+            <p class="text-xs font-semibold uppercase tracking-wide text-night-muted">Internal target</p>
+            <p class="mt-1 font-display text-4xl font-extrabold text-accent">Up to 50%</p>
+            <p class="mt-1 text-sm text-night-muted">token reduction potential in new-repository and large-project workflows, through graph-based context retrieval</p>
+          </div>
+        </div>
+        <p class="mt-4 text-xs text-night-muted">These are performance targets set by the Jiniax team, not measured results, and not guaranteed for every project. Measured results will be published on the <a href="/benchmarks" class="underline">Benchmarks</a> page.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Smart Editing -->
+  <section class="container-x py-16" aria-labelledby="editing">
+    <div class="grid items-start gap-10 lg:grid-cols-2">
+      <div>
+        <p class={eyebrow}><Icon name="git-branch" size={14} /> Smart Editing Engine</p>
+        <h2 id="editing" class={h2}>Why are Jiniax edits safer than plain AI code generation?</h2>
+        <p class={lede}>Jiniax understands your existing project before it changes anything — so a small request stays a small change.</p>
+        <ol class="mt-8 space-y-3">
+          {editSteps.map((s, i) => (
+            <li class="flex gap-4">
+              <span class="icon-tile inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm"><Icon name={s.icon} size={20} /></span>
+              <span><span class="block font-semibold">{i + 1}. {s.title}</span><span class="text-sm text-muted">{s.text}</span></span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="rounded-lg border border-line bg-card p-5 shadow-raised" aria-hidden="true">
+        <p class="text-xs font-semibold uppercase tracking-wide text-muted">Change plan</p>
+        <p class="mt-1 font-semibold">“Show class prices on the home page.”</p>
+        <div class="mt-4 space-y-2 font-mono text-sm">
+          <div class="flex justify-between rounded-sm bg-surface px-3 py-2"><span>src/pages/Home.tsx</span><span class="text-warn-text">edit</span></div>
+          <div class="flex justify-between rounded-sm bg-surface px-3 py-2"><span>src/components/PriceList.tsx</span><span class="text-ok-text">new</span></div>
+          <div class="flex justify-between rounded-sm bg-surface px-3 py-2"><span>src/data/classes.ts</span><span class="text-muted">read only</span></div>
+          <div class="rounded-sm border border-dashed border-line px-3 py-2 text-muted">Everything else: untouched</div>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2 text-sm">
+          <span class="rounded-full bg-ok-soft px-3 py-1 font-medium text-ok-text">✓ Typecheck</span>
+          <span class="rounded-full bg-ok-soft px-3 py-1 font-medium text-ok-text">✓ Build</span>
+          <span class="rounded-full bg-warn-soft px-3 py-1 font-medium text-warn-text">Ready to publish</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SEO Engine -->
+  <section class="bg-surface py-16" aria-labelledby="seo">
+    <div class="container-x">
+      <p class={eyebrow}><Icon name="search-check" size={14} /> SEO &amp; One-Click Optimization Engine</p>
+      <h2 id="seo" class={h2}>How does Jiniax help people find your product?</h2>
+      <p class={lede}>Every site starts SEO-friendly. Connect Google Search Console, see what needs fixing and fix it in one click wherever supported.</p>
+      <ol class="mt-8 flex flex-wrap items-center gap-2" aria-label="SEO workflow">
+        {seoFlow.map((s, i) => (
+          <li class="flex items-center gap-2">
+            <span class:list={['rounded-full px-4 py-2 text-sm font-semibold', i === seoFlow.length - 1 ? 'bg-accent text-accent-contrast' : 'border border-line bg-card']}>{s}</span>
+            {i < seoFlow.length - 1 && <span class="text-muted"><Icon name="arrow-right" size={16} /></span>}
+          </li>
+        ))}
+      </ol>
+      <div class="mt-10 grid gap-6 lg:grid-cols-2">
+        <ul class="grid content-start gap-3 sm:grid-cols-2">
+          {seoFeatures.map((f) => <li class="flex items-start gap-2 rounded-md border border-line bg-card p-4 text-sm"><span class="mt-0.5 text-ok"><Icon name="check" size={16} /></span>{f}</li>)}
+        </ul>
+        <div class="rounded-lg border border-line bg-card p-5 shadow-raised" aria-hidden="true">
+          <div class="flex items-center justify-between"><p class="font-semibold">SEO check · sunrise-yoga</p><span class="rounded-full bg-ok-soft px-3 py-1 text-xs font-semibold text-ok-text">Search Console connected</span></div>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li class="flex items-center justify-between rounded-sm bg-surface px-3 py-2">Pages missing a meta description <span class="rounded-sm bg-night px-3 py-1 text-xs font-semibold text-night-text">Fix</span></li>
+            <li class="flex items-center justify-between rounded-sm bg-surface px-3 py-2">Image without alt text <span class="rounded-sm bg-night px-3 py-1 text-xs font-semibold text-night-text">Fix</span></li>
+            <li class="flex items-center justify-between rounded-sm bg-surface px-3 py-2">Sitemap submitted <span class="text-ok-text">✓</span></li>
+          </ul>
+          <p class="mt-4 text-xs text-muted">Search engines decide indexing and rankings; no tool can guarantee them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Launchpad -->
+  <section class="container-x py-16" aria-labelledby="launchpad">
+    <div class="flex flex-wrap items-center gap-3">
+      <p class={eyebrow}><Icon name="rocket" size={14} /> Jiniax Launchpad</p>
+      <span class="rounded-full bg-ok-soft px-3 py-1 text-xs font-bold uppercase tracking-wide text-ok-text">Free</span>
+    </div>
+    <h2 id="launchpad" class={h2}>Where do you launch what you built?</h2>
+    <p class={lede}>Launchpad is Jiniax's free launch platform. Introduce your product to the world, get opinions on ideas, collect early feedback and meet other creators. Basic showcasing, launching, idea review and early feedback are free.</p>
+    <ul class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+      {launchpad.map((l) => (
+        <li class="rounded-md border border-line bg-card p-5">
+          <span class="icon-tile inline-flex h-11 w-11 items-center justify-center rounded-sm"><Icon name={l.icon} size={20} /></span>
+          <h3 class="mt-4 font-display text-lg font-bold">{l.title}</h3>
+          <ul class="mt-2 space-y-1 text-sm text-muted">{l.items.map((i) => <li>· {i}</li>)}</ul>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- 9. Showcase + Idea review -->
+  <section class="bg-surface py-16" aria-labelledby="showcase">
+    <div class="container-x grid items-center gap-10 lg:grid-cols-2">
+      <div>
+        <p class={eyebrow}><Icon name="eye" size={14} /> Product Showcase &amp; Idea Review</p>
+        <h2 id="showcase" class={h2}>How do you show your product — or test an idea first?</h2>
+        <p class={lede}>Give every product a public page with screenshots, video, description and a live demo. Not built yet? Share the idea and ask other creators what they think before you invest more time and money.</p>
+        <a href="/features/launchpad" class="mt-6 inline-flex items-center gap-1 font-semibold text-link">How Launchpad works <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2" aria-hidden="true">
+        <div class="rounded-md border border-line bg-card p-4 shadow-raised">
+          <div class="h-24 rounded-sm" style="background: linear-gradient(180deg, #f6c38b 0%, #e8956a 60%, #557a52 61%);"></div>
+          <p class="mt-3 font-semibold">Sunrise Yoga</p>
+          <p class="text-xs text-muted">Website · Fitness</p>
+          <div class="mt-3 flex gap-2 text-xs"><span class="rounded-sm bg-accent px-3 py-1.5 font-semibold text-accent-contrast">Live demo</span><span class="rounded-sm border border-line px-3 py-1.5 font-medium">Give feedback</span></div>
+        </div>
+        <div class="rounded-md border border-line bg-card p-4 shadow-raised">
+          <span class="rounded-full bg-warn-soft px-2.5 py-0.5 text-xs font-semibold text-warn-text">Idea</span>
+          <p class="mt-3 font-semibold">Tiffin delivery for office workers</p>
+          <p class="mt-1 text-xs text-muted">Would you use a daily lunch subscription you can pause any day?</p>
+          <div class="mt-3 flex gap-2 text-xs"><span class="rounded-sm border border-line px-3 py-1.5">I would use it</span><span class="rounded-sm border border-line px-3 py-1.5">Suggest a change</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Feedback + Community -->
+  <section class="container-x py-16" aria-labelledby="feedback">
+    <div class="grid items-center gap-10 lg:grid-cols-2">
+      <div class="order-2 space-y-3 lg:order-1" aria-hidden="true">
+        <div class="rounded-md border border-line bg-card p-4 text-sm"><p class="text-xs font-semibold uppercase tracking-wide text-muted">Feedback · example</p><p class="mt-1">“Booking was easy. Show prices before the last step.”</p><span class="mt-2 inline-block rounded-full bg-warn-soft px-2.5 py-0.5 text-xs font-semibold text-warn-text">Suggestion</span></div>
+        <div class="rounded-md border border-line bg-card p-4 text-sm"><p class="text-xs font-semibold uppercase tracking-wide text-muted">Collaboration request · example</p><p class="mt-1">“I design yoga apparel — want to cross-promote?”</p><div class="mt-2 flex gap-2 text-xs"><span class="rounded-sm bg-night px-3 py-1 font-semibold text-night-text">Connect</span><span class="rounded-sm border border-line px-3 py-1">Later</span></div></div>
+      </div>
+      <div class="order-1 lg:order-2">
+        <p class={eyebrow}><Icon name="users" size={14} /> Early Feedback &amp; Community</p>
+        <h2 id="feedback" class={h2}>How do you test an MVP and find collaborators?</h2>
+        <p class={lede}>Real people try your product and tell you what they like, what they don't and what to build next. Discover other creators, connect with founders and builders, and collaborate on projects.</p>
+        <ul class="mt-6 grid gap-2 text-sm sm:grid-cols-2">
+          {['Collect early user feedback', 'Get improvement ideas', 'Test product concepts', 'Discover creators and startups', 'Connect with founders', 'Share knowledge and opportunities'].map((t) => <li class="flex items-start gap-2"><span class="mt-0.5 text-ok"><Icon name="check" size={16} /></span>{t}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Advertising & Promotion -->
+  <section class="bg-surface py-16" aria-labelledby="promote">
+    <div class="container-x">
+      <p class={eyebrow}><Icon name="megaphone" size={14} /> Build-to-Promote</p>
+      <h2 id="promote" class={h2}>How do you promote your finished product?</h2>
+      <p class={lede}>Promote websites, apps and AI agents to relevant audiences and increase their visibility — right where people discover new products.</p>
+      <div class="mt-10 grid gap-4 md:grid-cols-3">
+        <div class="rounded-md border border-line bg-card p-5">
+          <span class="icon-tile inline-flex h-11 w-11 items-center justify-center rounded-sm"><Icon name="ticket-percent" size={20} /></span>
+          <h3 class="mt-4 font-display text-lg font-bold">Complimentary ad credits</h3>
+          <p class="mt-1 text-sm text-muted">Paid plans include complimentary advertising credits. They are a fixed plan benefit, not unlimited advertising.</p>
+        </div>
+        <div class="rounded-md border border-line bg-card p-5">
+          <span class="icon-tile inline-flex h-11 w-11 items-center justify-center rounded-sm"><Icon name="chart-line" size={20} /></span>
+          <h3 class="mt-4 font-display text-lg font-bold">Paid campaigns</h3>
+          <p class="mt-1 text-sm text-muted">Need more reach? Buy additional promotion separately and target relevant audiences.</p>
+        </div>
+        <div class="rounded-md border border-line bg-card p-5" aria-hidden="true">
+          <span class="rounded-full border border-line px-2.5 py-0.5 text-xs font-semibold text-muted">Promoted</span>
+          <p class="mt-3 font-semibold">Sunrise Yoga — book your first class</p>
+          <p class="mt-1 text-sm text-muted">Small-group yoga, every morning and evening.</p>
+          <span class="mt-3 inline-block rounded-sm bg-accent px-3 py-1.5 text-sm font-semibold text-accent-contrast">Visit</span>
+        </div>
+      </div>
+      <p class="mt-4 text-xs text-muted">Promotion increases visibility; it does not guarantee clicks, leads or sales. Every campaign is reviewed.</p>
+    </div>
+  </section>
+
+  <!-- 12. Workflow + ecosystem -->
+  <section class="container-x py-16" aria-labelledby="journey">
+    <p class={eyebrow}><Icon name="trending-up" size={14} /> One connected journey</p>
+    <h2 id="journey" class={h2}>How does everything in Jiniax work together?</h2>
+    <ol class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      {journey.map((j, i) => (
+        <li class="relative rounded-md border border-line bg-card p-5">
+          <span class="font-display text-sm font-extrabold text-link">0{i + 1}</span>
+          <span class="mt-2 flex items-center gap-2 font-display text-lg font-bold"><Icon name={j.icon} size={20} /> {j.title}</span>
+          <p class="mt-1 text-sm text-muted">{j.text}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="mt-10 grid gap-4 lg:grid-cols-3">
+      {ecosystem.map((e) => (
+        <div class="rounded-lg bg-night p-5 text-night-text">
+          <p class="text-xs font-semibold uppercase tracking-wide text-accent">{e.stage}</p>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            {e.modules.map(([name, href]) => <li><a href={href} class="inline-flex min-h-11 items-center rounded-full border border-night-line px-4 text-sm hover:border-accent">{name}</a></li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 13. Pricing -->
+  <section class="bg-surface py-16" aria-labelledby="pricing">
+    <div class="container-x">
+      <p class={eyebrow}><Icon name="badge-percent" size={14} /> Pricing</p>
+      <h2 id="pricing" class={h2}>How much does Jiniax cost?</h2>
+      <p class={lede}>Start free. You see a credit estimate before every task and pay by task size.</p>
+      <ul class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        {plans.map((p) => (
+          <li class:list={['flex flex-col rounded-md border bg-card p-5', p.highlight ? 'border-fg' : 'border-line']}>
+            <h3 class="font-semibold">{p.name}</h3>
+            <p class="mt-2"><span class="font-display text-3xl font-extrabold">{p.price}</span><span class="text-sm text-muted"> /month</span></p>
+            <p class="mt-1 text-sm text-muted">{p.credits}</p>
+            <ul class="mt-4 space-y-1.5 text-sm">{p.items.map((i) => <li class="flex items-start gap-2"><span class="mt-0.5 text-ok"><Icon name="check" size={14} /></span>{i}</li>)}</ul>
+          </li>
+        ))}
+      </ul>
+      <a href="/pricing" class="mt-6 inline-flex items-center gap-1 font-semibold text-link">Compare plans <Icon name="arrow-right" size={16} /></a>
+    </div>
+  </section>
+
   <Faq items={faq} />
-  <Cta />
+
+  <!-- 14. Final CTA -->
+  <section class="container-x py-16">
+    <div class="rounded-lg bg-night px-6 py-14 text-center text-night-text md:px-12">
+      <h2 class="text-4xl md:text-6xl">Say it. It's built.</h2>
+      <p class="mx-auto mt-4 max-w-xl text-night-muted">Build it, launch it, get feedback and grow it — all in one place.</p>
+      <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <a href="/invite" class={btnPrimary}>Start building <Icon name="arrow-up" size={18} /></a>
+        <a href="/features/launchpad" class="inline-flex min-h-11 items-center justify-center rounded-sm border border-night-line px-6 py-3 font-semibold hover:border-accent">Explore Launchpad</a>
+      </div>
+    </div>
+  </section>
 </Base>

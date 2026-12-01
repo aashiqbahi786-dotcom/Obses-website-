@@ -36,7 +36,7 @@ export const obsessColumn: Record<CriterionId, { value: CellValue; note?: string
   export: { value: 'yes', note: 'Zip and GitHub' },
   'visual-editor': { value: 'yes' },
   launchpad: { value: 'yes', note: 'Showcase, reviews, early users' },
-  promotion: { value: 'yes', note: 'Promotion coupon on paid plans' },
+  promotion: { value: 'yes', note: 'Complimentary ad credits on paid plans' },
 };
 
 export const valueLabel: Record<CellValue, string> = {

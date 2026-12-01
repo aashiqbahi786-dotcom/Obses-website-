@@ -41,7 +41,13 @@ _Last updated: 2026-11-20_
 - New: Launchpad, Free ads promotion, Smart code graph pages; home growth + code-graph sections; hero mockup; pricing as current.
 - 53 pages; all checks pass; Lighthouse mobile 100 on 9 key pages (local; `is-crawlable` skipped in pre-launch).
 
+## Homepage redesign (2026-12-01)
+- New home in the product's Lamp design system; logo, favicon, OG images and footer updated; Smart Editing + SEO Engine pages; Launchpad free basics; ad credits wording. 65 pages, all checks pass, Lighthouse mobile 100 on 6 key pages (local).
+- On session branch for founder approval before going to `main`.
+
 ## Pending
+- **Founder info for About page (parked by founder):** Maidul Mallick, Kolkata, India — add when the founder says so.
+- Confirm "Launchpad spotlight, 7/14 days" wording for Launch/Scale plans.
 - **Launch day checklist (one file: `src/config/site.ts`):**
   1. `domain` → real domain (canonical URLs, sitemap, OG images, JSON-LD and llms.txt all read it).
   2. `contactEmail` → real email.

@@ -32,7 +32,7 @@ const groups = [
       <nav aria-label={`Sitemap: ${g.title}`}>
         <h2 class="text-lg font-bold">{g.title}</h2>
         <ul class="mt-3 space-y-2 text-sm">
-          {g.links.map((l) => <li><a class="text-accent underline-offset-2 hover:underline" href={l.href}>{l.label}</a></li>)}
+          {g.links.map((l) => <li><a class="text-link underline-offset-2 hover:underline" href={l.href}>{l.label}</a></li>)}
         </ul>
       </nav>
     ))}

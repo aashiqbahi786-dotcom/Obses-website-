@@ -1,55 +1,96 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Design tokens — the only place colours live. */
+/* Design tokens — Jiniax "Lamp" system, same values as the product (apps/web/src/index.css). */
 :root {
-  --bg: #ffffff;
-  --surface: #f6f8fb;
-  --text: #0b0f17;
-  --muted: #4b5565;
-  --border: #e3e8f0;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-soft: #eef3ff;
-  --accent-contrast: #ffffff;
-  --warn-soft: #fff4d6;
-  --warn-text: #6b4a00;
+  --bg: #f7f4ee;          /* paper */
+  --surface: #f3efe7;     /* paper, one step deeper: alternate sections */
+  --card: #ffffff;
+  --text: #1b1820;        /* ink */
+  --text-2: #3a3540;
+  --muted: #5e5765;
+  --border: #e7e1d6;
+  --border-strong: #dcd5c8;
+  --accent: #f5b841;      /* lamp gold: primary actions only */
+  --accent-hover: #e2a21b;
+  --accent-soft: #fdf1d8;
+  --accent-contrast: #1b1820;
+  --link: #b4380e;        /* ember deep: links and highlighted text (AA on paper) */
+  --ember: #e2582b;
+  --spark: #f5b841;
+  --night: #0e0d12;       /* always-dark panels */
+  --night-2: #18161f;
+  --night-line: #2a2632;
+  --night-text: #f4f1ea;
+  --night-muted: #a39dab;
+  --ok: #2f7d5b;
+  --ok-soft: #e3f1e9;
+  --ok-text: #1f5e43;
+  --warn-soft: #fdf1d8;
+  --warn-text: #7a4e00;
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --bg: #0b0f17;
-  --surface: #121826;
-  --text: #f3f6fb;
-  --muted: #a3aec2;
-  --border: #232c3f;
-  --accent: #5b8def;
-  --accent-hover: #7aa3f2;
-  --accent-soft: #16223d;
-  --accent-contrast: #0b0f17;
-  --warn-soft: #3a2e0c;
-  --warn-text: #ffd98a;
+  --bg: #0e0d12;
+  --surface: #121017;
+  --card: #18161f;
+  --text: #f4f1ea;
+  --text-2: #d6d1dc;
+  --muted: #a39dab;
+  --border: #26232d;
+  --border-strong: #36323f;
+  --accent: #f5b841;
+  --accent-hover: #f7c96a;
+  --accent-soft: #3a2e12;
+  --accent-contrast: #1b1820;
+  --link: #f5b841;
+  --spark: #e2582b;
+  --night: #18161f;
+  --night-2: #1f1c26;
+  --night-line: #2a2632;
+  --ok: #5fc296;
+  --ok-soft: #1b2e25;
+  --ok-text: #7fd4ae;
+  --warn-soft: #3a2e12;
+  --warn-text: #f5cf7a;
   color-scheme: dark;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-card: var(--card);
   --color-fg: var(--text);
+  --color-fg-2: var(--text-2);
   --color-muted: var(--muted);
   --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
   --color-accent-contrast: var(--accent-contrast);
+  --color-link: var(--link);
+  --color-ember: var(--ember);
+  --color-spark: var(--spark);
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-night-line: var(--night-line);
+  --color-night-text: var(--night-text);
+  --color-night-muted: var(--night-muted);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-ok-text: var(--ok-text);
   --color-warn-soft: var(--warn-soft);
   --color-warn-text: var(--warn-text);
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, "Noto Sans Devanagari", sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 22px;
 }
 
 html {
@@ -64,7 +105,8 @@ body {
   line-height: 1.5;
   overflow-x: hidden;
 }
-h1, h2, h3 { line-height: 1.15; letter-spacing: -0.015em; }
+h1, h2, h3 { line-height: 1.1; letter-spacing: -0.02em; }
+h1, h2 { font-family: var(--font-display); font-weight: 800; }
 
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -80,14 +122,22 @@ h1, h2, h3 { line-height: 1.15; letter-spacing: -0.015em; }
 .prose-o h3 { font-size: 1.125rem; font-weight: 600; margin-top: 1.5rem; }
 .prose-o ul { list-style: disc; padding-left: 1.25rem; }
 .prose-o li { margin-block: 0.25rem; }
-.prose-o a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.prose-o a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
 
 .skip-link { position: absolute; left: -9999px; }
 .skip-link:focus { left: 16px; top: 8px; z-index: 100; background: var(--bg); padding: 8px 12px; }
 
-.icon-tile { background: linear-gradient(135deg, var(--accent), var(--accent-hover)); box-shadow: 0 6px 16px -8px var(--accent); }
+.icon-tile { background: var(--card); border: 1px solid var(--border); color: var(--text); box-shadow: 0 1px 2px rgb(14 13 18 / 0.05); }
 details > summary { list-style: none; cursor: pointer; }
 details > summary::-webkit-details-marker { display: none; }
 details[open] .chev { transform: rotate(180deg); }
 
 table { border-collapse: collapse; }
+
+.shadow-raised { box-shadow: 0 1px 2px rgb(14 13 18 / 0.05), 0 12px 32px rgb(14 13 18 / 0.08); }
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { animation: reveal 0.6s ease both; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .pulse-edge { stroke-dasharray: 4 6; animation: dash 3s linear infinite; }
+  @keyframes dash { to { stroke-dashoffset: -40; } }
+}

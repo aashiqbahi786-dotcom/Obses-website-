@@ -7,45 +7,45 @@ const products = (await getCollection('products')).sort((a, b) => a.data.order -
 const useCases = (await getCollection('useCases')).sort((a, b) => a.data.order - b.data.order).slice(0, 6);
 const year = new Date().getFullYear();
 ---
-<footer class="mt-24 border-t border-line bg-surface">
+<footer class="mt-8 bg-night text-night-text">
   <div class="container-x grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-5">
     <div class="lg:col-span-2">
       <a href="/" class="flex items-center gap-2 font-bold text-lg"><Logo /></a>
-      <p class="mt-3 max-w-xs text-sm text-muted">{site.tagline} Websites, web apps, Android apps, AI agents and 3D websites from a description in your own language.</p>
-      <p class="mt-3 text-sm text-muted">{site.status}</p>
+      <p class="mt-3 max-w-xs text-sm text-night-muted">{site.tagline} Build websites, apps and AI agents — then launch, get feedback and grow.</p>
+      <p class="mt-3 text-sm text-night-muted">{site.status}</p>
     </div>
     <nav aria-label="Products">
-      <h2 class="text-sm font-semibold">Products</h2>
+      <h2 class="text-sm font-semibold text-accent">Products</h2>
       <ul class="mt-3 space-y-2 text-sm">
-        {products.map((p) => <li><a class="text-muted hover:text-fg" href={`/${p.id}`}>{p.data.shortName}</a></li>)}
-        <li><a class="text-muted hover:text-fg" href="/features">All features</a></li>
+        {products.map((p) => <li><a class="text-night-muted hover:text-night-text" href={`/${p.id}`}>{p.data.shortName}</a></li>)}
+        <li><a class="text-night-muted hover:text-night-text" href="/features">All features</a></li>
       </ul>
     </nav>
     <nav aria-label="Use cases">
-      <h2 class="text-sm font-semibold">Use cases</h2>
+      <h2 class="text-sm font-semibold text-accent">Use cases</h2>
       <ul class="mt-3 space-y-2 text-sm">
-        {useCases.map((u) => <li><a class="text-muted hover:text-fg" href={`/use-cases/${u.id}`}>{u.data.shortTitle}</a></li>)}
-        <li><a class="text-muted hover:text-fg" href="/use-cases">All use cases</a></li>
+        {useCases.map((u) => <li><a class="text-night-muted hover:text-night-text" href={`/use-cases/${u.id}`}>{u.data.shortTitle}</a></li>)}
+        <li><a class="text-night-muted hover:text-night-text" href="/use-cases">All use cases</a></li>
       </ul>
     </nav>
     <nav aria-label="Company">
-      <h2 class="text-sm font-semibold">Company</h2>
+      <h2 class="text-sm font-semibold text-accent">Company</h2>
       <ul class="mt-3 space-y-2 text-sm">
-        <li><a class="text-muted hover:text-fg" href="/product">How it works</a></li>
-        <li><a class="text-muted hover:text-fg" href="/why-jiniax">Why Jiniax</a></li>
-        <li><a class="text-muted hover:text-fg" href="/compare">Compare</a></li>
-        <li><a class="text-muted hover:text-fg" href="/benchmarks">Benchmarks</a></li>
-        <li><a class="text-muted hover:text-fg" href="/pricing">Pricing</a></li>
-        <li><a class="text-muted hover:text-fg" href="/about">About</a></li>
-        <li><a class="text-muted hover:text-fg" href="/contact">Contact</a></li>
-        <li><a class="text-muted hover:text-fg" href="/privacy">Privacy</a></li>
-        <li><a class="text-muted hover:text-fg" href="/terms">Terms</a></li>
-        <li><a class="text-muted hover:text-fg" href="/guides">Guides</a></li>
-        <li><a class="text-muted hover:text-fg" href="/sitemap">Sitemap</a></li>
+        <li><a class="text-night-muted hover:text-night-text" href="/product">How it works</a></li>
+        <li><a class="text-night-muted hover:text-night-text" href="/why-jiniax">Why Jiniax</a></li>
+        <li><a class="text-night-muted hover:text-night-text" href="/compare">Compare</a></li>
+        <li><a class="text-night-muted hover:text-night-text" href="/benchmarks">Benchmarks</a></li>
+        <li><a class="text-night-muted hover:text-night-text" href="/pricing">Pricing</a></li>
+        <li><a class="text-night-muted hover:text-night-text" href="/about">About</a></li>
+        <li><a class="text-night-muted hover:text-night-text" href="/contact">Contact</a></li>
+        <li><a class="text-night-muted hover:text-night-text" href="/privacy">Privacy</a></li>
+        <li><a class="text-night-muted hover:text-night-text" href="/terms">Terms</a></li>
+        <li><a class="text-night-muted hover:text-night-text" href="/guides">Guides</a></li>
+        <li><a class="text-night-muted hover:text-night-text" href="/sitemap">Sitemap</a></li>
       </ul>
     </nav>
   </div>
-  <div class="border-t border-line">
-    <p class="container-x py-6 text-sm text-muted">© {year} {site.name}</p>
+  <div class="border-t border-night-line">
+    <p class="container-x py-6 text-sm text-night-muted">© {year} {site.name}</p>
   </div>
 </footer>

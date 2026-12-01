@@ -7,7 +7,7 @@ import Logo from './Logo.astro';
 const { current } = Astro.props as { current: string };
 const isActive = (href: string) => current === href || current.startsWith(href + '/');
 ---
-<header class="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
+<header class="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur">
   <div class="container-x flex h-16 items-center gap-4">
     <a href="/" class="flex items-center gap-2 font-bold text-lg" aria-label={`${site.name} home`}>
       <Logo />
@@ -33,12 +33,12 @@ const isActive = (href: string) => current === href || current.startsWith(href +
       <a
         href="/invite"
         class="hidden sm:inline-flex items-center whitespace-nowrap rounded-sm bg-accent px-4 py-2 text-sm font-semibold text-accent-contrast hover:bg-accent-hover"
-      >Request an invite</a>
+      >Start building</a>
       <details class="lg:hidden relative" data-mobile-menu>
         <summary class="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-line" aria-label="Open menu">
           <Icon name="menu" />
         </summary>
-        <nav aria-label="Mobile" class="absolute right-0 mt-2 w-64 rounded-md border border-line bg-bg p-2 shadow-lg">
+        <nav aria-label="Mobile" class="absolute right-0 mt-2 w-64 rounded-md border border-line bg-card p-2 shadow-raised">
           <ul>
             {nav.map((item) => (
               <li><a href={item.href} class="block rounded-sm px-3 py-3 font-medium hover:bg-surface">{item.label}</a></li>
@@ -46,7 +46,9 @@ const isActive = (href: string) => current === href || current.startsWith(href +
             <li><a href="/product" class="block rounded-sm px-3 py-3 font-medium hover:bg-surface">How it works</a></li>
             <li><a href="/why-jiniax" class="block rounded-sm px-3 py-3 font-medium hover:bg-surface">Why Jiniax</a></li>
             <li><a href="/benchmarks" class="block rounded-sm px-3 py-3 font-medium hover:bg-surface">Benchmarks</a></li>
-            <li class="pt-2"><a href="/invite" class="block rounded-sm bg-accent px-3 py-3 text-center font-semibold text-accent-contrast">Request an invite</a></li>
+            <li><a href="/compare" class="block rounded-sm px-3 py-3 font-medium hover:bg-surface">Compare</a></li>
+            <li><a href="/use-cases" class="block rounded-sm px-3 py-3 font-medium hover:bg-surface">Use cases</a></li>
+            <li class="pt-2"><a href="/invite" class="block rounded-sm bg-accent px-3 py-3 text-center font-semibold text-accent-contrast">Start building</a></li>
           </ul>
         </nav>
       </details>

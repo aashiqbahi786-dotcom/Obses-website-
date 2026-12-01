@@ -11,9 +11,9 @@ export const staticPages = {
   home: {
     path: '/',
     label: 'Home',
-    title: 'Jiniax — Build Websites, Apps, AI Agents and 3D Sites',
+    title: 'Jiniax — Build, Launch and Grow Digital Products with AI',
     description:
-      'Describe your idea in English, Hinglish, Hindi or Banglish. Jiniax builds websites, web apps, Android apps, AI agents and 3D scroll websites.',
+      'Build websites, apps and AI agents with AI, launch them free on Jiniax Launchpad, get early feedback, collaborate and promote them — all in one place.',
   },
   products: {
     path: '/products',

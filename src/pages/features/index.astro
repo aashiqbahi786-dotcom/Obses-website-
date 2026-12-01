@@ -9,7 +9,7 @@ import { staticPages } from '../../lib/pages';
 
 const meta = staticPages.features;
 const all = (await getCollection('features')).sort((a, b) => a.data.order - b.data.order);
-const growIds = new Set(['launchpad', 'ads-promotion', 'app-backends', 'jiniax-ai-for-apps', 'custom-domains', 'export', 'android-apk-play-store-publishing']);
+const growIds = new Set(['seo-engine', 'launchpad', 'ads-promotion', 'app-backends', 'jiniax-ai-for-apps', 'custom-domains', 'export', 'android-apk-play-store-publishing']);
 const build = all.filter((f) => !growIds.has(f.id));
 const grow = all.filter((f) => growIds.has(f.id));
 ---

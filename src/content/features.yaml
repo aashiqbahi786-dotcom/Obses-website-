@@ -203,96 +203,138 @@ credit-estimate-before-every-task:
 launchpad:
   order: 12
   status: available
-  title: Launchpad — showcase your product and get early users
-  shortTitle: Launchpad showcase
-  metaTitle: Launchpad — Showcase Your App, Get Feedback and Users
-  description: Showcase the product you built on Jiniax Launchpad. Visitors explore and test it, leave ratings and feedback, and become your first users.
+  title: Jiniax Launchpad — launch, showcase and get early feedback for free
+  shortTitle: Launchpad
+  metaTitle: Jiniax Launchpad — Free Product Launch and Showcase
+  description: Launch and showcase your product, review ideas, collect early feedback and meet other creators on Jiniax Launchpad. The basics are free.
   icon: rocket
-  summary: Showcase your product, collect reviews and find early users for your MVP.
+  summary: Free launch platform — showcase, idea review, early feedback and community.
   answer: >-
-    Launchpad is where products built with Jiniax get seen. You list your published app with a
-    name, description, screenshots and a live demo link, and it appears in the Launchpad discovery
-    feed. Visitors explore and test it, leave ratings and feedback, and you read everything in your
-    creator dashboard — real early users for your MVP.
+    Jiniax Launchpad is a free launch platform for products built with Jiniax. Publish a product page
+    with screenshots, video and a live demo, launch it to people around the world, share early ideas
+    for review, collect feedback to test your MVP, and connect with other creators. Basic
+    showcasing, launching, idea review and early feedback are free.
   sections:
     - q: How do I showcase my product?
-      a: Publish your app, open Launchpad and add a name, description, screenshots, a live demo link, a category and who it is for. After a quick safety check, your listing goes live in the discovery feed.
-    - q: How do I get reviews and feedback?
-      a: Visitors open your live demo, try it and leave a rating and written feedback. You see all of it in your creator dashboard, so you know what to fix next.
-    - q: Can I test my MVP with early users?
-      a: Yes. Launchpad is built for that — people who browse the feed try new products and tell you what works. Use their feedback to improve before a bigger launch.
-    - q: How long does my listing stay up?
-      a: 7 days on the Launch plan and 14 days on the Scale plan.
+      a: Publish your app, open Launchpad and add a name, description, screenshots, video, a live demo link and a category. Your product gets a public profile that websites, apps and AI agents can all use.
+    - q: Can I get opinions on an idea before I build it?
+      a: Yes. Idea Review lets you share an early idea and get opinions from other creators, so you can validate it before investing more time and money.
+    - q: How do I test my MVP with early users?
+      a: Visitors open your live demo, try it and leave feedback and suggestions. You see what people like and dislike in your creator dashboard.
+    - q: Can I meet other creators?
+      a: Yes. Discover other creators and startups, connect with founders and builders, collaborate on projects and share knowledge and opportunities.
+    - q: What is free?
+      a: Basic product showcasing, launching, idea review and early feedback are free. Launch and Scale plans add a Launchpad spotlight for 7 or 14 days.
     - q: Are reviews real?
-      a: Only signed-in users with real activity can review, one review per person per listing, and unusual bursts of reviews are checked.
+      a: Only signed-in users with real activity can review, one review per person per listing, and unusual bursts are checked.
   limits:
     - Launchpad brings visibility and feedback; it does not guarantee users, leads or sales.
   related: [ads-promotion, publish-and-hosting, website-builder]
   faq:
-    - q: Which plans include Launchpad?
-      a: Launch (7 days) and Scale (14 days).
     - q: Is every listing checked?
       a: Yes. The live link must work, be safe and match the description. Phishing or misleading listings are removed.
 
 ads-promotion:
   order: 13
   status: available
-  title: Free ads promotion for your app
-  shortTitle: Free ads promotion
-  metaTitle: Free Ads Promotion — Promote Your App Inside Jiniax
-  description: Paid plans include a promotion coupon. Use it to run a promoted campaign for your published app inside Jiniax and reach new people.
+  title: Ads and promotion for your product
+  shortTitle: Ads & promotion
+  metaTitle: Promote Your App — Complimentary Ad Credits and Campaigns
+  description: Paid Jiniax plans include complimentary ad credits to promote your product. Buy more promotion separately to reach more relevant people.
   icon: megaphone
-  summary: Promotion coupons on paid plans to promote your app inside Jiniax.
+  summary: Complimentary ad credits on paid plans, plus paid campaigns when you need more reach.
   answer: >-
-    Every paid Jiniax plan includes a promotion coupon — free ad credit for your own product. Pick a
-    published app, choose its category and audience, apply the coupon, and Jiniax shows it as a
-    clearly labelled promoted card to people using the builder and to Launchpad visitors. Promotion
-    is reviewed first, so every card stays safe and honest.
+    Jiniax helps you promote what you build. Paid plans include complimentary advertising credits —
+    a fixed plan benefit, not unlimited advertising — to promote your website, app or AI agent to
+    relevant audiences inside Jiniax. When you need more reach, you can buy additional promotion
+    separately. Every campaign is reviewed before it runs.
   sections:
-    - q: How do I promote my app?
-      a: Select a published project, set the goal, category and audience, apply your coupon from the wallet and submit. After review, the campaign goes live.
+    - q: How do I promote my product?
+      a: Select a published product, choose its goal, category and audience, apply your ad credits and submit. After review, the campaign goes live.
     - q: Where is my promotion shown?
-      a: As a promoted card inside Jiniax — after an AI reply or while a long task runs — never covering code, preview or errors, and always labelled "Promoted". Clicks lead to your Launchpad page or your app.
-    - q: Is it really free?
-      a: The promotion coupon is included with Starter, Pro, Launch and Scale plans. You do not pay extra for that coupon.
+      a: As a clearly labelled promoted card inside Jiniax and on Launchpad — never covering anyone's code, preview or errors. Clicks lead to your Launchpad page or your product.
+    - q: What if I need more than the included credits?
+      a: Buy additional promotion separately. Complimentary credits are limited to what your plan includes.
   limits:
     - Promotion increases visibility; it does not guarantee clicks, leads or sales.
   related: [launchpad, publish-and-hosting]
   faq:
     - q: Who sees promoted cards?
-      a: People on the Free plan see promoted cards in safe places in the builder. Paid plans are ad-free.
+      a: People using Jiniax and Launchpad visitors. Paid plans have an ad-free builder.
     - q: Can anything be promoted?
       a: No. Every campaign is reviewed, and unsafe or misleading products are rejected.
 
 smart-code-graph:
   order: 14
   status: available
-  title: Smart code graph — fewer tokens, lower cost
-  shortTitle: Smart code graph
-  metaTitle: Smart Code Graph — Fewer Tokens, Lower AI Cost
-  description: Jiniax maps your project as a code graph, so the AI reads only the code that matters — fewer tokens, fewer mistakes and lower cost per task.
+  title: Jiniax Graph Engine — understands your whole project
+  shortTitle: Graph Engine
+  metaTitle: Jiniax Graph Engine — Context-Aware AI, Fewer Tokens
+  description: The Jiniax Graph Engine maps files, functions and dependencies so the AI reads only what a task needs — smarter edits and fewer wasted tokens.
   icon: waypoints
-  summary: A map of your code so the AI reads only what matters — fewer tokens, lower cost.
+  summary: A live map of your code so the AI reads only what matters.
   answer: >-
-    Jiniax keeps a live graph of your project — every file, component, function and import, and how
-    they connect. Instead of sending the whole project to the AI, it sends only the code a task
-    needs. That means fewer tokens, lower cost per task, and an AI that checks its claims against
-    your real code before saying "done".
+    The Jiniax Graph Engine keeps a live graph of your project — every file, component, function,
+    dependency and how they connect. Instead of sending the whole project to the AI, it retrieves only
+    the context a task needs. That means smarter edits across connected files, less unnecessary token
+    use, and better handling of large projects.
   sections:
-    - q: How does the code graph reduce tokens?
-      a: Context Retrieval picks only the files and functions related to your request, and three levels of cache avoid paying twice for the same work. The AI reads less, so each task costs less.
+    - q: How does the Graph Engine reduce tokens?
+      a: Graph-based context retrieval picks only the files and functions related to your request, and caching avoids paying twice for the same work. Our internal targets are up to 25% token reduction in early project development and up to 50% in new-repository and large-project workflows. These are targets, not measured results, and are not guaranteed for every project.
     - q: How does it stop AI mistakes?
       a: Hallucination Guard checks that the files, functions and imports the AI talks about really exist. Scope Lock keeps edits inside the files a task should touch.
     - q: How does it protect the rest of my app?
       a: Impact Analysis shows which files, functions and tests a change affects before it is made.
     - q: Does Jiniax remember my project?
       a: Yes. Project Memory keeps key decisions about your app, and saves long-term notes only when you confirm them.
-    - q: Do I need to set anything up?
-      a: No. The graph updates automatically every time a file changes.
-  related: [credit-estimate-before-every-task, live-preview-version-history-undo, web-app-builder]
+  related: [smart-editing, credit-estimate-before-every-task, web-app-builder]
   faq:
-    - q: How much does it save?
-      a: We measure savings with the graph on and off on real tasks and will publish the results on the Benchmarks page with their date and method.
+    - q: When will you publish measured savings?
+      a: We measure with the graph on and off on real tasks and will publish results on the Benchmarks page with their date and method.
+
+smart-editing:
+  order: 14.5
+  status: available
+  title: Smart Editing Engine — context-aware changes
+  shortTitle: Smart Editing
+  metaTitle: Smart Editing — AI Edits That Understand Your Project
+  description: Jiniax understands your project before it edits — it finds affected files, changes only what is needed and validates every change before publishing.
+  icon: git-branch
+  summary: Understands the project, finds affected files and changes only what is needed.
+  answer: >-
+    The Jiniax Smart Editing Engine understands your existing project before it changes anything. It
+    reads the structure, identifies which files a request affects, makes context-aware edits, avoids
+    unnecessary changes elsewhere, and validates every change with a typecheck and a build before it
+    is saved or published. A small request stays a small change.
+  sections:
+    - q: How is this different from basic AI code generation?
+      a: Basic generation rewrites code from a prompt. Smart Editing first maps the project with the Graph Engine, so it knows what a change touches and what it must leave alone.
+    - q: What if a change breaks something?
+      a: A change that fails the typecheck or build is not saved. Runtime errors in the preview get a Fix with AI button, and Undo is one tap away.
+  related: [smart-code-graph, fix-with-ai, live-preview-version-history-undo]
+
+seo-engine:
+  order: 14.6
+  status: available
+  title: SEO & One-Click Optimization Engine
+  shortTitle: SEO Engine
+  metaTitle: SEO Engine — Search Console, Fixes and One-Click Publish
+  description: SEO-friendly sites, technical SEO analysis, one-click Google Search Console connection, one-click fixes where supported and SEO monitoring.
+  icon: search-check
+  summary: Search Console connection, SEO analysis, one-click fixes and monitoring.
+  answer: >-
+    The Jiniax SEO Engine helps people find your product. Every site is generated SEO-friendly. Connect
+    Google Search Console in one click, let Jiniax analyse technical SEO and detect problems, fix them
+    in one click wherever supported, and publish the update. It also helps with sitemaps and indexing
+    and monitors SEO performance over time.
+  sections:
+    - q: What does the workflow look like?
+      a: Connect Google Search Console, analyse, detect problems, fix and publish — all from the builder.
+    - q: Which problems can it fix?
+      a: Common technical issues such as missing titles or descriptions and images without alt text. Where a one-click fix is not supported, Jiniax explains what to change.
+    - q: Will my site rank on Google?
+      a: Search engines decide indexing and rankings. The SEO Engine removes technical problems and helps with indexing, but no tool can guarantee rankings.
+  related: [publish-and-hosting, custom-domains, website-builder]
 
 app-backends:
   order: 15

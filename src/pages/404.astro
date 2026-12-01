@@ -12,12 +12,12 @@ const links = [
 ---
 <Base title="Page not found — Jiniax" description="This page does not exist. Find what you need from the links below." path="/404" noindex>
   <section class="container-x py-16 md:py-24">
-    <p class="text-sm font-semibold text-accent">404</p>
+    <p class="text-sm font-semibold text-link">404</p>
     <h1 class="mt-2 text-3xl font-extrabold md:text-5xl">This page does not exist</h1>
     <p class="mt-4 max-w-xl text-muted">The link may be old or mistyped. Yeh page nahi mila — try one of these:</p>
     <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
       {links.map((l) => (
-        <li><a href={l.href} class="flex items-center gap-2 rounded-md border border-line p-4 font-medium hover:border-accent"><span class="text-accent"><Icon name={l.icon} /></span>{l.label}</a></li>
+        <li><a href={l.href} class="flex items-center gap-2 rounded-md border border-line p-4 font-medium hover:border-accent"><span class="text-link"><Icon name={l.icon} /></span>{l.label}</a></li>
       ))}
     </ul>
   </section>

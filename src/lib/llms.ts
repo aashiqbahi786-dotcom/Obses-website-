@@ -64,7 +64,7 @@ export async function buildLlmsTxt(full: boolean): Promise<string> {
   if (full) {
     out.push('## Pricing', '');
     out.push(
-      'Free $0 (5 credits a day, up to 30 a month, "Built with Jiniax" badge); Starter $9 (36 credits a month + 10 bonus); Pro $19 (76 + 10 bonus, custom domain); Launch $39 (156 + 10 bonus, Launchpad 7 days, Android builds); Scale $59 (236 + 10 bonus, Launchpad 14 days, Android builds). All paid plans are ad-free and include a promotion coupon. One credit ≈ $0.25 of value; a task costs at least 0.5 credit, rounded up in 0.5 steps, at most 60.',
+      'Free $0 (5 credits a day, up to 30 a month, "Built with Jiniax" badge); Starter $9 (36 credits a month + 10 bonus); Pro $19 (76 + 10 bonus, custom domain); Launch $39 (156 + 10 bonus, Launchpad spotlight 7 days, Android builds); Scale $59 (236 + 10 bonus, Launchpad spotlight 14 days, Android builds). Launchpad basics (showcase, launch, idea review, feedback) are free; paid plans have an ad-free builder and complimentary ad credits. One credit ≈ $0.25 of value; a task costs at least 0.5 credit, rounded up in 0.5 steps, at most 60.',
       '',
     );
     out.push('## FAQ', '');

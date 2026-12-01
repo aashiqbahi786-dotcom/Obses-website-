@@ -23,7 +23,7 @@ const faq = (await getEntry('faq', 'why-jiniax'))!.data.items;
       {usps.map((u, i) => (
         <li class="rounded-md border border-line p-6">
           <div class="flex items-center justify-between gap-2">
-            <span class="inline-flex h-10 w-10 items-center justify-center rounded-sm bg-accent-soft text-accent"><Icon name={u.icon} /></span>
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-sm bg-accent-soft text-link"><Icon name={u.icon} /></span>
             {u.roadmap && <Badge />}
           </div>
           <h2 class="mt-4 text-xl font-bold">{i + 1}. {u.title}</h2>
@@ -32,7 +32,7 @@ const faq = (await getEntry('faq', 'why-jiniax'))!.data.items;
         </li>
       ))}
     </ol>
-    <p class="mt-6 text-sm text-muted">Want proof for “honest checks”? See the <a href="/benchmarks" class="text-accent underline">benchmarks</a> and the <a href="/compare" class="text-accent underline">comparisons</a>.</p>
+    <p class="mt-6 text-sm text-muted">Want proof for “honest checks”? See the <a href="/benchmarks" class="text-link underline">benchmarks</a> and the <a href="/compare" class="text-link underline">comparisons</a>.</p>
   </section>
   <Faq items={faq} />
   <Cta />

@@ -66,3 +66,11 @@
 - 10 English guides at `/guides/<slug>` (founder: English only, no Hinglish) with steps, question H2s, FAQ, Article JSON-LD and related products. Content uses only facts already on product/feature pages.
 - HTML sitemap at `/sitemap`; XML sitemap stays at `/sitemap-index.xml` (64 URLs, built automatically).
 - Nav adds "Guides"; desktop nav now shows from 1024px (menu button below that) so labels never wrap.
+
+## Homepage redesign in the product's design system (founder, 2026-12-01)
+- Founder did not like the previous UI. Site now uses the product's "Lamp" design system (tokens copied from the platform `apps/web/src/index.css`), Bricolage Grotesque + Inter, the J✦ mark and lowercase wordmark.
+- Positioning: **Build → Launch → Grow** platform. Hero: "From idea to launch. From launch to growth." CTAs: Start building / Explore Launchpad. Tagline: "Say it. It's built."
+- Home follows the founder's 15-section order (nav, hero, categories, App + Agent builders, Graph Engine, Smart Editing, SEO Engine, Launchpad, Showcase + Idea Review, Feedback + Community, Ads, workflow + ecosystem, pricing, final CTA, footer); FAQ added before the final CTA for AEO.
+- New feature pages: Smart Editing, SEO Engine. Launchpad: basics (showcase, launch, idea review, early feedback) are **free**; Launch/Scale add a "Launchpad spotlight" (7/14 days) — wording to confirm with founder. Ads: complimentary ad credits on paid plans (not unlimited); extra promotion bought separately.
+- Graph Engine targets (founder): up to 25% token reduction in early development, up to 50% in new-repository/large-project workflows — shown only as internal targets, not measured results.
+- Product mock-ups on the home page are illustrative UI (aria-hidden), labelled "example" where they show feedback or collaboration text.

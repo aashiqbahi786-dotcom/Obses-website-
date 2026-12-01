@@ -38,7 +38,7 @@ const tone: Record<CellValue, string> = {
               <span class={tone[t.value]}>{valueLabel[t.value]}</span>
               {t.note && <span class="block text-xs text-muted">{t.note}</span>}
               {t.source && (
-                <a href={t.source} rel="nofollow noopener" class="block text-xs text-accent underline">Source, checked {t.checked}</a>
+                <a href={t.source} rel="nofollow noopener" class="block text-xs text-link underline">Source, checked {t.checked}</a>
               )}
             </td>
           </tr>
