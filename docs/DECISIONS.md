@@ -101,3 +101,6 @@
 
 ## No invite step (founder, 2026-12-01)
 - Signup is open: every CTA lands directly on app.jiniax.com. The `/invite` page and every "invite-only Alpha" mention were removed; `/invite` 301-redirects to https://app.jiniax.com (`public/_redirects`). Product pages say "Available now".
+
+## Privacy: Spotlight section (founder, 2026-12-12)
+- Approved. `/privacy` has a "Spotlight (small cards from other makers)" section (anchor `#spotlight`) describing topic matching from chat (fixed word lists, no AI model, chat not stored for Spotlight), the Account opt-out, per-card daily counts (max 3 views a day per person), totals-only for makers and automatic checks. The "draft" label stays removed (payment-gateway review needs final pages); no table of contents exists on the page.
