@@ -45,27 +45,25 @@ export const site = {
     /** City and state only. */
     location: 'Kolkata, West Bengal, India' as string,
     proprietorName: 'Maidul Mallick' as string,
-    // [FOUNDER: full KYC address — street/village, PO, PS, district, Khanakul, West Bengal 712613]
-    // Used on Contact, Terms, Refund, Grievance and invoices. Never publish until filled.
-    registeredAddress: '' as string,
+    // Confirmed by founder 2026-12-13. District not given: add it if it is on the KYC address.
+    registeredAddress: 'Village and PO Ghoshpur, PS Khanakul, Khanakul, West Bengal 712613' as string,
     phone: '8515065571' as string,
     supportEmail: `hello@${domain}`,
     supportHours: 'Monday–Friday, 10 AM–6 PM' as string,
-    // [FOUNDER: grievance officer's full name] The 2026-12-12 brief named "Vinay Goswami"; the 2026-12-13 answers
-    // say "Proprietor and Grievance Officer". Confirm the name before publishing.
-    grievanceOfficer: '' as string,
-    grievanceDesignation: 'Proprietor and Grievance Officer' as string,
+    // Founder 2026-12-13: Vinay Goswami. His designation is not confirmed, so it says only "Grievance Officer".
+    grievanceOfficer: 'Vinay Goswami' as string,
+    grievanceDesignation: 'Grievance Officer' as string,
     /** Days until a deleted account is erased (product: 30). */
     retentionDays: '30' as string,
     /** Support reply time (founder 2026-12-13). */
     replyText: '24 working hours (Mon–Fri, 10:00–18:00 IST)' as string,
-    // [FOUNDER: GST status] set to 'registered' (and fill gstin) or 'not-registered'. Never show a GSTIN until it exists.
-    gstStatus: '' as '' | 'registered' | 'not-registered',
+    // Founder 2026-12-13: not registered (registration pending). Never show a GSTIN until it exists.
+    gstStatus: 'not-registered' as '' | 'registered' | 'not-registered',
     gstin: '' as string,
-    // [FOUNDER/CA: years the GST law requires payment orders and invoices to be kept]
-    taxRetentionYears: '' as string,
-    // [VERIFY: set to 'yes' after checking the exact cookie/storage names in the live app]
-    cookiesVerified: '' as string,
+    // Founder 2026-12-13: 1 year. CA to confirm: tax and accounting rules may require longer.
+    taxRetentionYears: '1' as string,
+    // Founder 2026-12-13: publish without exact cookie names (names not verified).
+    cookiesVerified: 'founder-approved' as string,
     /** City whose courts have jurisdiction (Terms). */
     city: 'Kolkata' as string,
     /** Last-updated date shown on each policy page that changed (YYYY-MM-DD). */
