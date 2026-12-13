@@ -60,8 +60,8 @@ export const site = {
     // Founder 2026-12-13: not registered (registration pending). Never show a GSTIN until it exists.
     gstStatus: 'not-registered' as '' | 'registered' | 'not-registered',
     gstin: '' as string,
-    // Founder 2026-12-13: 1 year. CA to confirm: tax and accounting rules may require longer.
-    taxRetentionYears: '1' as string,
+    // 6 years (changed from 1 on 2026-12-14: tax and accounting records are usually kept longer). CA to confirm.
+    taxRetentionYears: '6' as string,
     // Founder 2026-12-13: publish without exact cookie names (names not verified).
     cookiesVerified: 'founder-approved' as string,
     /** City whose courts have jurisdiction (Terms). */

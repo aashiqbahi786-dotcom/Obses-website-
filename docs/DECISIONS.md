@@ -138,3 +138,8 @@ Source: product repo locked decisions. Everything below is implemented on the wo
 - Each policy page shows only its own "Last updated" date (2026-12-13). Draft label kept until the lawyer review.
 - **Filled by founder 2026-12-13:** address "Village and PO Ghoshpur, PS Khanakul, Khanakul, West Bengal 712613" (district not given); grievance officer Vinay Goswami (designation shown only as "Grievance Officer", since the proprietor is Maidul Mallick); GST not registered (registration pending, no GSTIN shown); invoices kept 1 year (CA to confirm; wording "for tax and accounting reasons", not "as GST law requires"); cookie page published without exact cookie names (unverified).
 - **Open, not blocking the placeholder check:** district on the address; officer's real designation; CA confirmation of the invoice retention period; cookie/storage names; lawyer review before the draft label is removed.
+
+## Small legal edits (founder delegated, 2026-12-14) — branch only, not deployed
+- Source: an AI-generated "review" the founder pasted (NOT a lawyer). Applied only the low-risk points: **18+ only** (parental-consent option removed), **consumer's right to complain where they live** next to the Kolkata courts clause, **open-source note** in Terms ownership, **invoice retention 1 → 6 years** (CA to confirm).
+- Grievance timeline stays **48 hours / one month** (verified: E-Commerce Rules 2020, rule 4(5)). The stricter 24 hours / 15 days (IT Rules 2021) is sent to the lawyer as a question (brief Q19) because we should only promise what we can do.
+- Draft label stays until a real advocate reviews. New lawyer questions 19–22 in `docs/LAWYER_BRIEF.md`.
