@@ -100,6 +100,9 @@ const guides = defineCollection({
     sections: z.array(qa),
     related: z.array(z.string()),
     faq: z.array(qa).default([]),
+    // "Best of" guides: heading for the steps list, and the criteria ids shown in the comparison table.
+    stepsTitle: z.string().optional(),
+    matrix: z.array(z.string()).optional(),
   }),
 });
 

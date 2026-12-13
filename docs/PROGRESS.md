@@ -9,6 +9,9 @@ _Last updated: 2026-11-20_
 - Spotlight is opt-in for makers (privacy page + Spotlight feature page).
 - `npm run check:all` passes (0 errors).
 
+## 2026-12-14 — five "best of 2027" guides (branch only)
+- Added the 5 SEO guides with a comparison table (guides schema got optional `matrix` and `stepsTitle`). `npm run check:all` passes.
+
 ## Done
 - Repo created and attached (2026-11-20). Working rules in `CLAUDE.md`.
 - `docs/SITE_PLAN.md` approved by founder (2026-11-20).

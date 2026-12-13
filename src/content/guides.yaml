@@ -257,3 +257,194 @@ connect-a-custom-domain:
     - q: Can I take the site down?
       a: Yes. Unpublish at any time or roll back to an earlier version.
   related: [custom-domains, publish-and-hosting, pre-publish-security-scan]
+
+best-vibe-coding-platform-2027:
+  order: 10
+  title: Best vibe coding platform in 2027
+  shortTitle: Best vibe coding platform 2027
+  metaTitle: Best Vibe Coding Platform 2027 — What to Check
+  description: How to choose a vibe coding platform in 2027. Seven checks, a sourced comparison table and where Jiniax fits. Written by the Jiniax team.
+  icon: sparkles
+  answer: >-
+    The best vibe coding platform in 2027 is the one that lets you describe an app, see it run,
+    repair mistakes and keep your code. Check the preview, error repair, hosting, code export and
+    cost clarity. Jiniax is our own option. It builds every change before saving it, shows the Spark
+    cost first and exports your code.
+  stepsTitle: What should you check before you choose?
+  steps:
+    - Can you describe what you want in plain words and see it running in a live preview?
+    - Does the platform check its own work, for example with a typecheck and a build, and repair errors?
+    - Can you ask for a small change without breaking the rest of the app?
+    - Is the cost shown before each task, so you are not surprised?
+    - Can you export your full code, for example as a zip or to GitHub?
+    - Does it handle publishing, a custom domain, a database and login?
+    - Is there a free plan, so you can test it with a real idea first?
+  sections:
+    - q: What is vibe coding?
+      a: Vibe coding means building software by describing it to an AI in plain language, looking at the result and asking for changes, instead of writing the code yourself.
+    - q: How does Jiniax work as a vibe coding platform?
+      a: You describe the website, web app or Android app in a chat. Jiniax plans it, writes the code, runs a typecheck and a build before saving, and shows it in a live preview. If the preview shows an error, Fix with AI repairs it. Undo and version history are always there.
+    - q: What does Jiniax cost?
+      a: The Free plan gives 5 Sparks a day. Paid plans are one-time 30-day passes at ₹499, ₹2,499 and ₹4,999, with no auto-renew. Jiniax shows the Spark estimate before every task.
+    - q: Who is Jiniax not the right choice for?
+      a: Check the table below for your must-have points, and open the full comparison before you decide. Prices, limits and features change on every platform.
+  related: [web-app-builder, smart-editing, spark-estimate-before-every-task, export, visual-editor]
+  matrix: [websites, web-apps, android, live-preview, visual-editor, backend, code-ownership, cost-estimate, free-plan]
+  faq:
+    - q: Is Jiniax the best vibe coding platform?
+      a: That depends on what you need, and we write this page ourselves, so we do not rank ourselves first. Use the checks and the table, then try the free plan.
+    - q: Do I need to know how to code?
+      a: No. You describe what you want in your own words, in English, Hinglish, Hindi or Banglish.
+
+best-app-builder-for-non-coders-2027:
+  order: 11
+  title: Best app builder for non-coders in 2027
+  shortTitle: Best app builder for non-coders 2027
+  metaTitle: Best App Builder for Non-Coders 2027 — A Checklist
+  description: How a non-coder can choose an app builder in 2027. A simple checklist, a sourced comparison table and where Jiniax fits. Written by the Jiniax team.
+  icon: smartphone
+  answer: >-
+    The best app builder for non-coders in 2027 lets you describe an app in your own language, shows
+    it running at once, and handles the database, login and publishing for you. Jiniax is our own
+    option. It builds web and Android apps from a chat in English, Hinglish, Hindi or Banglish, and
+    starts free.
+  stepsTitle: What should a non-coder check?
+  steps:
+    - Can you write your request in your own language, not in technical words?
+    - Do you see the app running in a live preview before you commit?
+    - Does it set up the database, login and storage for you?
+    - Can it make an Android app, and not only a website?
+    - Can you publish on your own domain when you are ready?
+    - Is the price clear before each task, with a free plan to start?
+  sections:
+    - q: What can a non-coder build with Jiniax?
+      a: Websites, web apps, Android apps and AI agents. You describe the idea, try it in the preview and ask for changes in the same chat.
+    - q: Do I need a database or a server?
+      a: No. Jiniax gives your app a real database, user login and file storage when you publish. The preview uses a separate test database.
+    - q: Can I make an Android app?
+      a: Yes. Jiniax builds Android apps with React Native and Expo and shows them in a phone-frame preview. APK builds and Google Play publishing are on Pro and Business.
+    - q: Can I write in Hindi or Hinglish?
+      a: Yes. The AI replies in the language and script you write in.
+    - q: What if I want to leave later?
+      a: You can download your code as a zip or send it to GitHub, and transfer the backend to your own account.
+  related: [mobile-app-builder, web-app-builder, app-backends, custom-domains, export]
+  matrix: [web-apps, android, indic-languages, live-preview, backend, custom-domain, cost-estimate, free-plan, pricing]
+  faq:
+    - q: What is the easiest way to start?
+      a: Open Jiniax, write one or two sentences about your app and look at the preview. The Free plan gives 5 Sparks a day, up to 30 a month.
+    - q: Is Jiniax the best app builder for non-coders?
+      a: That depends on your app. We wrote this page, so we do not rank ourselves first. Use the checklist and the table, then test with a real idea.
+
+best-animated-website-builder-2027:
+  order: 12
+  title: Best animated website builder in 2027
+  shortTitle: Best animated website builder 2027
+  metaTitle: Best Animated Website Builder 2027 — 3D and Scroll
+  description: How to choose an animated, 3D scroll website builder in 2027. What to check, a sourced comparison table and where Jiniax fits. By the Jiniax team.
+  icon: box
+  answer: >-
+    The best animated website builder in 2027 lets you describe a story, then builds scroll
+    animation or 3D scenes without code, works on phones and keeps your text readable to search
+    engines. Jiniax is our own option. Its 3D scroll builder turns a brand story into camera moves
+    and scenes, with a timeline editor and ready kits.
+  stepsTitle: What should you check in an animated website builder?
+  steps:
+    - Can you describe the story in words and get scroll animation or 3D scenes without writing code?
+    - Does it work on phones, with touch and swipe?
+    - Does the important text stay in the page's HTML, so search engines and AI assistants can read it?
+    - Can you edit scenes later without rebuilding everything?
+    - Can you publish on your own domain and export the code?
+    - Can you try it for free first?
+  sections:
+    - q: What is a 3D scroll animation website?
+      a: A website where scrolling drives a 3D scene. The camera moves, objects turn and scenes change as the visitor scrolls, so the page tells a story instead of showing flat sections.
+    - q: What does the Jiniax 3D scroll website builder offer?
+      a: Story Journey, Product Hero Scroll and Variant Configurator layouts, a Story Timeline Editor where each scene is a block, and ready kits for farm and food, restaurants, car rental, mobile and electronics shops, cafés and tea stalls.
+    - q: Will it work on phones?
+      a: Yes. The 3D renders in the visitor's browser, supports touch and swipe, and adjusts quality automatically for the device.
+    - q: Is it good for SEO?
+      a: Important text stays in the page's HTML and not only inside the 3D canvas, so search engines and AI assistants can read it.
+    - q: Is the 3D a separate app?
+      a: No. It is a website, previewed in the same Jiniax preview and published the same way.
+  related: [3d-website-builder, website-builder, seo-engine, custom-domains, publish-and-hosting]
+  matrix: [3d-websites, websites, live-preview, seo, custom-domain, code-ownership, free-plan]
+  faq:
+    - q: Do I need to know 3D or animation?
+      a: No. Describe the story and pick a ready kit, then change scenes in the timeline editor.
+    - q: Is Jiniax the best animated website builder?
+      a: That depends on your project. We wrote this page, so we do not rank ourselves first. Use the checks and the table, then try the Free plan.
+
+best-ai-agent-builder-for-non-coders-2027:
+  order: 13
+  title: Best AI agent builder for non-coders in 2027
+  shortTitle: Best AI agent builder for non-coders 2027
+  metaTitle: Best AI Agent Builder for Non-Coders 2027 — A Checklist
+  description: How to choose an AI agent builder without coding in 2027. What to check, a sourced comparison table and where Jiniax fits. Written by the Jiniax team.
+  icon: bot
+  answer: >-
+    The best AI agent builder for non-coders in 2027 lets you create an agent from one line, teach
+    it your business, test it before it goes live and keep control of what it sends. Jiniax is our
+    own option. Its agents capture leads and answer customers, and auto-replies go out only after
+    you approve.
+  stepsTitle: What should you check in an AI agent builder?
+  steps:
+    - Can you create an agent from a plain description, without code?
+    - Can you add your own business knowledge, such as documents or pages?
+    - Can you test the agent in a chat before it talks to real customers?
+    - Do you control what it sends, for example by approving auto-replies?
+    - Where does it run, and does that match where your customers are?
+    - Is the price clear, and can you try it for free?
+  sections:
+    - q: What can a Jiniax agent do today?
+      a: Jiniax has two agent templates, Lead capture and Customer support. On paid plans the agent goes live as a chat widget on your Jiniax site. It captures leads and emails you alerts.
+    - q: Will it message my customers by itself?
+      a: Not without you. Customer auto-reply works only after you approve it, and agents act only within the permissions you set.
+    - q: Do I need an API key or an email service?
+      a: No. Email to customers comes only from Jiniax's own sender.
+    - q: What are the limits today?
+      a: Agents go live as a chat widget on your Jiniax site. Check the table and each product's official page if you need other channels.
+  related: [ai-agent-builder, jiniax-ai-for-apps, spark-estimate-before-every-task, app-backends]
+  matrix: [agents, agent-templates, indic-languages, backend, cost-estimate, free-plan, pricing]
+  faq:
+    - q: How do I build an agent without coding?
+      a: Describe the agent in one line, add your business knowledge, then test it in chat until it answers the way you want.
+    - q: Is Jiniax the best AI agent builder?
+      a: That depends on where you need the agent to run. We wrote this page, so we do not rank ourselves first. Use the checklist and the table.
+
+best-app-building-platform-2027:
+  order: 14
+  title: Best app building platform in 2027
+  shortTitle: Best app building platform 2027
+  metaTitle: Best App Building Platform 2027 — Compared
+  description: How to choose an app building platform in 2027, from first draft to launch. Checks, a sourced comparison table and where Jiniax fits. By the Jiniax team.
+  icon: layers
+  answer: >-
+    The best app building platform in 2027 covers more than the first draft. Look for websites, web
+    apps and Android apps from one chat, a database and login, your own domain, code export and a
+    way to launch and get feedback. Jiniax is our own option and includes a free Launchpad listing
+    for every user.
+  stepsTitle: What should a complete app building platform cover?
+  steps:
+    - Build websites, web apps and Android apps, ideally from one chat.
+    - Set up a database, login and storage without separate tools.
+    - Publish on your own domain.
+    - Let you export your code and move the backend to your own account.
+    - Help with search visibility, for example SEO checks.
+    - Help you launch, find early users and collect feedback.
+    - Show the price clearly, with a free plan.
+  sections:
+    - q: What does Jiniax cover from idea to launch?
+      a: Jiniax builds websites, web apps, Android apps, AI agents and 3D scroll websites. It publishes them, connects a custom domain on Pro and Business, and lists your product on Launchpad for free so you can collect early feedback.
+    - q: How much does it cost?
+      a: Free is ₹0 with 5 Sparks a day. Starter is ₹499, Pro ₹2,499 and Business ₹4,999, each a one-time 30-day pass with no auto-renew.
+    - q: Do I keep my code?
+      a: Yes. Download a zip or send it to GitHub, and transfer the backend to your own account.
+    - q: How should I compare platforms?
+      a: Pick your three must-have points, find them in the table, and open the full comparison page for sources and dates. Verify prices on each official pricing page.
+  related: [website-builder, web-app-builder, mobile-app-builder, launchpad, export, seo-engine]
+  matrix: [websites, web-apps, android, agents, backend, custom-domain, code-ownership, seo, launchpad, pricing]
+  faq:
+    - q: Is Jiniax the best app building platform?
+      a: That depends on your needs. We wrote this page, so we do not rank ourselves first. Use the checks and the table, then try the Free plan.
+    - q: Where do I start?
+      a: Write one or two sentences about your idea in Jiniax and look at the preview.

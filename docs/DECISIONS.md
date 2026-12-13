@@ -151,3 +151,7 @@ Source: product repo locked decisions. Everything below is implemented on the wo
 - **Spotlight is opt-in for makers:** a product is shown only when its maker fills in the Spotlight form. Added to `/privacy` and the Spotlight feature page.
 - "Draft, to be reviewed by a lawyer" label and `noindex` stay.
 - District = Hooghly (founder, 2026-12-14).
+
+## Five "best of 2027" SEO guides (founder approved 2026-12-14) — branch only
+- Pages: `/guides/best-vibe-coding-platform-2027`, `best-app-builder-for-non-coders-2027`, `best-animated-website-builder-2027`, `best-ai-agent-builder-for-non-coders-2027`, `best-app-building-platform-2027` (in `src/content/guides.yaml`).
+- Rules: criteria checklist + comparison table; competitor cells only from the sourced `compare.yaml` data (checked 2026-12-01), "—" when unverified; Dora AI and Bubble left out of tables (unreachable); the page says it is written by Jiniax and never ranks Jiniax first; no unsourced numbers. Site stays noindex until launch day.
