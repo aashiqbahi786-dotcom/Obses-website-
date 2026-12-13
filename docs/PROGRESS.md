@@ -3,7 +3,7 @@
 _Last updated: 2026-11-20_
 
 ## 2026-12-14 — placeholders, cookies, Spotlight opt-in (branch only, not merged, not deployed)
-- **Pending from founder (do not ask again):** district, grievance officer designation, gateway KYC list, CA (invoice retention, GST), lawyer review, Supabase backup period. Visible placeholders `[DISTRICT]` and `[GRIEVANCE_DESIGNATION]` on contact, grievance, refund and privacy pages (`npm run check:payments` lists them and exits 1 until filled; this is expected).
+- **Pending from founder (do not ask again):** grievance officer designation, gateway KYC list, CA (invoice retention, GST), lawyer review, Supabase backup period. Visible placeholders `[GRIEVANCE_DESIGNATION]` on contact, grievance, refund and privacy pages (`npm run check:payments` lists them and exits 1 until filled; this is expected).
 - Grievance email stays `hello@jiniax.com`. "Draft" label and noindex stay.
 - `/cookies` now lists the exact browser-storage items from the app. The app sets no cookies and has no analytics or ad trackers.
 - Spotlight is opt-in for makers (privacy page + Spotlight feature page).

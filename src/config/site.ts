@@ -47,7 +47,7 @@ export const site = {
     proprietorName: 'Maidul Mallick' as string,
     // Confirmed by founder 2026-12-13. District not given: add it if it is on the KYC address.
     addressLine: 'Village and PO Ghoshpur, PS Khanakul, Khanakul' as string,
-    district: '' as string, // PENDING (founder): district. Shows as [DISTRICT] until filled.
+    district: 'Hooghly' as string,
     addressState: 'West Bengal 712613' as string,
     phone: '8515065571' as string,
     supportEmail: `hello@${domain}`,

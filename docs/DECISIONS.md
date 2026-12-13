@@ -145,8 +145,9 @@ Source: product repo locked decisions. Everything below is implemented on the wo
 - Draft label stays until a real advocate reviews. New lawyer questions 19–22 in `docs/LAWYER_BRIEF.md`.
 
 ## Founder instructions 2026-12-14 (branch only, not deployed, not merged)
-- **Pending, do not ask again until the founder answers:** district, grievance officer's designation, gateway KYC list, CA (invoice retention, GST), lawyer review, Supabase backup period. Unknown values show as visible placeholders (`[DISTRICT]`, `[GRIEVANCE_DESIGNATION]`); nothing is guessed. The backup page says only "expire on their own rotation schedule" (no number).
+- **Pending, do not ask again until the founder answers:** grievance officer's designation, gateway KYC list, CA (invoice retention, GST), lawyer review, Supabase backup period. Unknown values show as visible placeholders (`[GRIEVANCE_DESIGNATION]`); nothing is guessed. The backup page says only "expire on their own rotation schedule" (no number).
 - **Grievance email stays `hello@jiniax.com`.**
 - **`/cookies`:** exact browser-storage list supplied by the founder from the app (sign-in session, settings, hidden cards, AI agent test chat). The app sets no cookies and has no analytics or ad trackers. The website keeps one item, `theme`.
 - **Spotlight is opt-in for makers:** a product is shown only when its maker fills in the Spotlight form. Added to `/privacy` and the Spotlight feature page.
 - "Draft, to be reviewed by a lawyer" label and `noindex` stay.
+- District = Hooghly (founder, 2026-12-14).
