@@ -2,48 +2,61 @@
 import Base from '../layouts/Base.astro';
 import LegalPage from '../components/LegalPage.astro';
 import LegalContact from '../components/LegalContact.astro';
+import Fill from '../components/Fill.astro';
+import Operator from '../components/Operator.astro';
 import { staticPages } from '../lib/pages';
 import { site } from '../config/site';
 
 const meta = staticPages.terms;
 const l = site.legal;
-const seller = l.businessName || site.name;
+const toc = [
+  { id: 'who-we-are', label: 'Who runs Jiniax' },
+  { id: 'your-account', label: 'Your account' },
+  { id: 'acceptable-use', label: 'Acceptable use' },
+  { id: 'ownership', label: 'Ownership' },
+  { id: 'ai-output', label: 'AI output' },
+  { id: 'ai-images', label: 'AI-generated images' },
+  { id: 'sparks', label: 'Sparks' },
+  { id: 'plans', label: 'Plans and billing' },
+  { id: 'ending', label: 'Ending the service' },
+  { id: 'liability', label: 'Liability' },
+  { id: 'law', label: 'Governing law' },
+  { id: 'contact', label: 'Contact us' },
+];
 ---
 <Base title={meta.title} description={meta.description} path={meta.path} crumbs={[{ label: meta.label, path: meta.path }]}>
   <LegalPage
     title="Terms of service"
-    answer={`These terms are the agreement between you and ${seller} for using ${site.name}: creating an account, building and publishing products, buying plans and credits, using Launchpad and promotion, and what is not allowed. By creating an account or paying, you agree to these terms, our privacy policy and our refund policy.`}
+    toc={toc}
+    answer={`These terms are the agreement between you and ${site.name} for using the service: giving true account details, what is not allowed, who owns what you build, how plans and Sparks work, and what happens if either side ends the service. By creating an account or paying, you agree to them.`}
   >
-    <h2>What is Jiniax?</h2>
-    <p>{site.name} is an online AI service for building websites, web apps, animated websites, Android apps and AI agents, and for launching, getting feedback on and promoting them. It is provided by {seller}{l.address && <>, {l.address}</>}.</p>
+    <h2 id="who-we-are">Who runs Jiniax?</h2>
+    <p><Operator /> Contact: <a href={`mailto:${l.supportEmail}`}>{l.supportEmail}</a>.</p>
 
-    <h2>Who can use it?</h2>
-    <p>You must be 18 or older and give accurate account details. You are responsible for activity on your account and for keeping your login safe.</p>
-
-    <h2>How do plans, credits and billing work?</h2>
+    <h2 id="your-account">What do I need to do for my account?</h2>
     <ul>
-      <li>Plans and prices are shown on the <a href="/pricing">pricing page</a>. Pro plans are monthly or yearly subscriptions that renew automatically until you cancel.</li>
-      <li>Credits pay for AI work and are explained on <a href="/credits">How credits work</a>. You see an estimate before each task. Unused monthly plan credits roll over while you are subscribed and stay valid for 2 months; extra credits never expire.</li>
-      <li>Customers in India pay in Indian rupees; customers elsewhere pay in US dollars. Taxes are added where the law requires.</li>
-      <li>The promotion wallet included in Pro plans from $25 is limited to what the plan states; extra promotion is bought separately.</li>
+      <li>Give true account details.</li>
+      <li>Keep your login safe.</li>
+      <li>One person per account.</li>
     </ul>
 
-    <h2>Who processes my payment?</h2>
+    <h2 id="acceptable-use">What is not allowed?</h2>
     <ul>
-      {l.razorpayEnabled && <li><strong>Payments in Indian rupees</strong> are processed by Razorpay; {seller} is the seller.</li>}
-      {l.paddleEnabled && <li><strong>Payments in US dollars</strong>: our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for these orders. Paddle provides customer service for these orders and handles returns.</li>}
+      <li>Illegal content.</li>
+      <li>Scams and malware.</li>
+      <li>Adult content and hate.</li>
+      <li>Copying other people’s brands.</li>
     </ul>
+    <p>We may remove such apps and close accounts.</p>
 
-    <h2>Can I cancel or get a refund?</h2>
-    <p>Yes. Cancel any time; you can ask for a full refund within {l.refundDays} days of any payment. See the <a href="/refund">refund and cancellation policy</a>.</p>
+    <h2 id="ownership">Who owns what?</h2>
+    <p>You own the apps and content you create. {site.name} keeps ownership of the platform and templates.</p>
+    <p>You give {site.name} permission to host and show your app as needed to run the service, and on the Launchpad if you publish it there.</p>
 
-    <h2>Who owns what I build?</h2>
-    <p>You own the content you provide and the code generated for your projects, and you can export it. {seller} owns the {site.name} service, software and brand. You give us permission to host and process your content only to provide the service.</p>
+    <h2 id="ai-output">Can I rely on AI output?</h2>
+    <p>AI can make mistakes. Check your app before you use it for business.</p>
 
-    <h2>What is not allowed?</h2>
-    <p>Phishing pages, scams, malware, illegal content, content that infringes others' rights, attempts to break or overload the service, and misleading Launchpad listings, reviews or promotions. We may remove such content, stop a publish or suspend an account.</p>
-
-        <h2 id="ai-images">What are the rules for AI-generated images?</h2>
+    <h2 id="ai-images">What are the rules for AI-generated images?</h2>
     <ul>
       <li><strong>Your use:</strong> you may use the AI images Jiniax creates for your website on that website and for your business, including commercial use, subject to these Terms and the image providers’ terms. Jiniax does not claim ownership of them.</li>
       <li><strong>No guarantee of uniqueness:</strong> AI images can look similar to images made for other people. Jiniax does not promise that AI images are protected by copyright or are unique. You are responsible for how you use them.</li>
@@ -51,19 +64,26 @@ const seller = l.businessName || site.name;
       <li><strong>Content limits:</strong> Jiniax’s images never show text, logos or real or famous people, and harmful content is blocked. You must not try to get around these limits.</li>
     </ul>
 
-    <h2>Are there any guarantees?</h2>
-    <p>We work hard to keep {site.name} reliable, but the service is provided “as is”. AI output can contain mistakes; review your product before you publish it. Launchpad and promotion increase visibility but do not guarantee users, leads or sales, and no SEO tool can guarantee search rankings.</p>
+    <h2 id="sparks">What are Sparks?</h2>
+    <p>Sparks are a usage allowance for work inside Jiniax. They have no cash value, cannot be transferred or withdrawn, and are used only inside Jiniax. They are not stored value or a wallet. See <a href="/sparks">How Sparks work</a> and the <a href="/pricing-policy">Pricing and Spark policy</a>.</p>
 
-    <h2>How is liability limited?</h2>
-    <p>To the extent the law allows, our total liability for any claim is limited to the amount you paid us in the 12 months before the claim. We are not liable for indirect or consequential losses.</p>
+    <h2 id="plans">How do plans and payments work?</h2>
+    <ul>
+      <li>A paid plan is a one-time payment for a 30-day pass. There is no auto-renew, no subscription and no automatic charge. Buy again to continue.</li>
+      <li>Refunds follow the <a href="/refund">Refund and cancellation policy</a>: a full refund within 7 days of payment if none of that purchase’s Sparks were used.</li>
+      <li>Prices can change with 30 days’ notice. A change applies to purchases made after it takes effect.</li>
+    </ul>
 
-    <h2>Can these terms or my account end?</h2>
-    <p>You can close your account at any time. We may suspend or close accounts that break these terms. We may update these terms and will post changes here with a new effective date.</p>
+    <h2 id="ending">How can the service end?</h2>
+    <p>You can delete your account at any time. We can suspend accounts that break these terms.</p>
 
-    <h2>Which law applies?</h2>
-    <p>These terms are governed by the laws of India. Courts in {l.jurisdiction} have jurisdiction.</p>
+    <h2 id="liability">What about liability?</h2>
+    <p>The service is provided “as is”. Our total liability is limited to what you paid in the last 3 months.</p>
 
-    <h2>How can I contact you?</h2>
+    <h2 id="law">Which law applies?</h2>
+    <p>Indian law applies. The courts of <Fill v={l.city} name="CITY" /> have jurisdiction.</p>
+
+    <h2 id="contact">How can I contact you?</h2>
     <LegalContact />
   </LegalPage>
 </Base>

@@ -22,13 +22,13 @@ export const website = () => ({
   inLanguage: 'en',
 });
 
-/** Prices from /pricing (USD per month). */
+/** Plans from /pricing (INR, one-time 30-day passes). */
 const offers = {
   '@type': 'AggregateOffer',
-  priceCurrency: 'USD',
+  priceCurrency: 'INR',
   lowPrice: '0',
-  highPrice: '705',
-  offerCount: 9,
+  highPrice: '4999',
+  offerCount: 4,
   url: abs('/pricing'),
 };
 

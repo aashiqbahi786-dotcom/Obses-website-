@@ -1,4 +1,4 @@
-/** USPs (8). `roadmap: true` → labelled Coming soon (founder 2026-11-20: none). */
+/** USPs (8). `roadmap: true` marks a roadmap item (none today). */
 export const usps = [
   {
     icon: 'languages',
@@ -31,7 +31,7 @@ export const usps = [
   {
     icon: 'calculator',
     title: 'Clear cost',
-    text: 'A credit estimate before every task. You pay by task size.',
+    text: 'A Spark estimate before every task, and you confirm it. You pay by task size.',
     meaning: 'No surprise bills. Small changes cost less than big builds.',
     roadmap: false,
   },
@@ -45,7 +45,7 @@ export const usps = [
   {
     icon: 'megaphone',
     title: 'Launch, not just build',
-    text: 'Showcase on Launchpad, collect reviews and feedback, find early users for your MVP, and promote it with the promotion wallet.',
+    text: 'Showcase on Launchpad, collect reviews and feedback, find early users for your MVP, and reach other makers with Spotlight.',
     meaning: 'Building is half the job. Jiniax helps with the other half — getting seen and getting users.',
     roadmap: false,
   },
@@ -53,7 +53,7 @@ export const usps = [
     icon: 'waypoints',
     title: 'Smart code graph',
     text: 'A live map of your code, so the AI reads only what a task needs — fewer tokens and lower cost per task.',
-    meaning: 'Your credits go further, and the AI makes fewer mistakes because it checks against your real code.',
+    meaning: 'Your Sparks go further, and the AI makes fewer mistakes because it checks against your real code.',
     roadmap: false,
   },
 ] as const;
@@ -62,5 +62,5 @@ export const steps = [
   { icon: 'message-square-text', title: 'Describe', text: 'Type, speak, or attach a photo or PDF. Hinglish, Hindi, Banglish or English.' },
   { icon: 'shield-check', title: 'AI builds and checks', text: 'The AI plans and writes the app, then runs a typecheck and a build before saving.' },
   { icon: 'cloud-upload', title: 'Publish', text: 'Preview it, then publish in one tap — free address or your own domain.' },
-  { icon: 'trending-up', title: 'Launch and grow', text: 'Showcase on Launchpad, get reviews and early users, promote it with the promotion wallet.' },
+  { icon: 'trending-up', title: 'Launch and grow', text: 'Showcase on Launchpad, get reviews and early users, reach other makers with Spotlight.' },
 ] as const;

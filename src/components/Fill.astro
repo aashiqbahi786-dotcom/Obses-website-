@@ -1,0 +1,5 @@
+---
+/** Shows a founder-supplied value, or a visible [PLACEHOLDER] marker (listed by `npm run check:payments`). */
+const { v, name } = Astro.props as { v?: string; name: string };
+---
+{v ? v : <span data-fill-missing={name} class="rounded-sm bg-warn-soft px-1 font-semibold text-warn-text">[{name}]</span>}

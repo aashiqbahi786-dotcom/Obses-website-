@@ -52,6 +52,9 @@ _Last updated: 2026-11-20_
 ## Payment gateway readiness (2026-12-01)
 - Policy pages done; waiting for founder details (see `npm run check:payments`).
 
+## Launch-audit answers applied (2026-12-13) — branch only, not deployed
+- Model (a) one-time passes, INR plans, Sparks wording, 4 new policy pages, Agent/Launch Pad/Spotlight copy, data deletion, grievance 48 h / 1 month. `npm run check:payments` now scans wording and the 10 policy pages. Open founder items: see DECISIONS.
+
 ## Pending
 - **Founder info for About page (parked by founder):** Maidul Mallick, Kolkata, India — add when the founder says so.
 - Confirm "Launchpad spotlight, 7/14 days" wording for Launch/Scale plans.

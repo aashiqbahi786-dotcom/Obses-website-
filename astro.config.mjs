@@ -33,12 +33,14 @@ export default defineConfig({
     '/features/ai-agents': '/ai-agent-builder',
     '/features/premium-3d-storytelling-websites': '/3d-website-builder',
     '/why-obsess': '/why-jiniax',
+    '/credits': '/sparks',
+    '/features/credit-estimate-before-every-task': '/features/spark-estimate-before-every-task',
     '/features/obsess-ai-for-apps': '/features/jiniax-ai-for-apps',
   },
   integrations: [
     mdx(),
     prelaunchHeaders,
-    sitemap({ lastmod: new Date(site.contentUpdated), filter: (page) => !page.includes('/404') && !/\/features\/(ai-website-builder|ai-web-app-builder|android-app-builder|ai-agents|premium-3d-storytelling-websites|obsess-ai-for-apps)$/.test(page) && !/\/why-obsess$/.test(page) }),
+    sitemap({ lastmod: new Date(site.contentUpdated), filter: (page) => !page.includes('/404') && !/\/features\/(ai-website-builder|ai-web-app-builder|android-app-builder|ai-agents|premium-3d-storytelling-websites|obsess-ai-for-apps|credit-estimate-before-every-task)$/.test(page) && !/\/(why-obsess|credits)$/.test(page) }),
   ],
   // Cast: @tailwindcss/vite is typed against a newer Vite than Astro 5 bundles; works at runtime.
   vite: { plugins: [/** @type {any} */ (tailwindcss())] },

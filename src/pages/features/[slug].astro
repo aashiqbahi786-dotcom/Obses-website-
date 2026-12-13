@@ -32,14 +32,6 @@ const related = await resolveRefs(f.related);
 >
   <PageHeader title={f.title} answer={f.answer} comingSoon={soon} />
 
-  {soon && (
-    <div class="container-x">
-      <p role="note" class="rounded-md bg-warn-soft px-4 py-3 text-sm text-warn-text">
-        <strong>Coming soon.</strong> This feature is planned and not available yet. Everything below describes the plan.
-      </p>
-    </div>
-  )}
-
   <section class="container-x prose-o max-w-3xl py-6">
     {f.sections.map((s) => (
       <>

@@ -141,3 +141,5 @@ table { border-collapse: collapse; }
   .pulse-edge { stroke-dasharray: 4 6; animation: dash 3s linear infinite; }
   @keyframes dash { to { stroke-dashoffset: -40; } }
 }
+
+.prose-o [id] { scroll-margin-top: 5rem; }

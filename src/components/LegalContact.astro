@@ -1,12 +1,15 @@
 ---
-/** Contact block used at the end of every policy page. Empty fields are hidden. */
+/** Business and contact details (Contact page, end of policy pages). Unresolved values show a marker. */
+import Fill from './Fill.astro';
 import { site } from '../config/site';
 const l = site.legal;
 ---
 <ul>
-  {l.businessName && <li><strong>Business:</strong> {l.businessName}{l.businessType && ` (${l.businessType})`}</li>}
-  {l.address && <li><strong>Address:</strong> {l.address}</li>}
+  <li><strong>Brand:</strong> {l.businessName} (a brand name, not a registered company)</li>
+  <li><strong>Operated by:</strong> {l.proprietorName}, {l.businessType}</li>
+  <li><strong>Registered address:</strong> <Fill v={l.registeredAddress} name="REGISTERED_ADDRESS" /></li>
+  <li><strong>Phone:</strong> <a href={`tel:+91${l.phone.replace(/\D/g, '')}`}>+91&nbsp;{l.phone}</a></li>
   <li><strong>Email:</strong> <a href={`mailto:${l.supportEmail}`}>{l.supportEmail}</a></li>
-  {l.phone && <li><strong>Phone:</strong> <a href={`tel:${l.phone.replace(/\s/g, '')}`}>{l.phone}</a></li>}
-  {l.gstin && <li><strong>GSTIN:</strong> {l.gstin}</li>}
+  <li><strong>Support hours:</strong> {l.supportHours}. We reply within {l.replyText}.</li>
+  <li><strong>Grievance officer:</strong> <Fill v={l.grievanceOfficer} name="GRIEVANCE_OFFICER" />, {l.grievanceDesignation} (<a href="/grievance">how to complain</a>)</li>
 </ul>

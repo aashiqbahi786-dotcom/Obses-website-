@@ -1,13 +1,27 @@
 ---
-/** Policy page shell: H1, answer block, "last updated", business identity, body. */
+/** Policy page shell: H1, answer block, its own last-updated date, draft label, table of contents, body. */
 import PageHeader from './PageHeader.astro';
 import { site } from '../config/site';
-interface Props { title: string; answer: string }
-const { title, answer } = Astro.props;
-const l = site.legal;
-const updated = new Date(l.policiesUpdated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+interface Props { title: string; answer: string; toc?: { id: string; label: string }[]; updated?: string }
+const { title, answer, toc = [], updated = site.legal.updated } = Astro.props;
+const date = new Date(updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
-<PageHeader title={title} answer={answer}>
-  <p class="mt-2 text-sm text-muted">Effective {updated}{l.businessName && <> · Operated by {l.businessName}{l.businessType && ` (${l.businessType})`}</>}</p>
+<PageHeader title={title} answer={answer} hideUpdated>
+  <p class="mt-3 text-xs text-muted">Last updated <time datetime={updated}>{date}</time></p>
 </PageHeader>
+<div class="container-x">
+  <p role="note" class="max-w-3xl rounded-md bg-warn-soft px-4 py-3 text-sm text-warn-text">
+    <strong>Draft, to be reviewed by a lawyer.</strong> This text is a draft and is not legal advice.
+  </p>
+</div>
+{toc.length > 0 && (
+  <nav aria-label="On this page" class="container-x pt-6">
+    <div class="max-w-3xl rounded-md border border-line bg-card p-4">
+      <p class="text-sm font-semibold">On this page</p>
+      <ol class="mt-2 grid gap-1 text-sm sm:grid-cols-2">
+        {toc.map((t) => <li><a href={`#${t.id}`} class="inline-flex min-h-8 items-center text-link underline-offset-2 hover:underline">{t.label}</a></li>)}
+      </ol>
+    </div>
+  </nav>
+)}
 <section class="container-x prose-o max-w-3xl py-6"><slot /></section>

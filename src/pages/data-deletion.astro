@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import LegalPage from '../components/LegalPage.astro';
+import LegalContact from '../components/LegalContact.astro';
+import Fill from '../components/Fill.astro';
+import { staticPages } from '../lib/pages';
+import { site } from '../config/site';
+
+const meta = staticPages.dataDeletion;
+const l = site.legal;
+const toc = [
+  { id: 'how', label: 'How to delete your account' },
+  { id: 'first-days', label: 'The first 30 days' },
+  { id: 'day-30', label: 'Day 30: permanent erasure' },
+  { id: 'kept', label: 'What we keep' },
+  { id: 'backups', label: 'Backups' },
+  { id: 'third-parties', label: 'What third parties keep' },
+  { id: 'limit', label: 'One honest limit' },
+  { id: 'project', label: 'Delete one project' },
+  { id: 'export', label: 'Export and disconnect' },
+  { id: 'rights', label: 'Your rights requests' },
+  { id: 'contact', label: 'Contact us' },
+];
+---
+<Base title={meta.title} description={meta.description} path={meta.path} crumbs={[{ label: meta.label, path: meta.path }]}>
+  <LegalPage
+    title="Data deletion policy"
+    toc={toc}
+    answer={`You can delete your ${site.name} account yourself. It is locked for ${l.retentionDays} days, and you can restore it. On day ${l.retentionDays}, your projects, files, chats and other content are erased for good. We keep only records that law, tax and fraud prevention require. This page lists what goes, what stays and what third parties keep.`}
+  >
+    <h2 id="how">How do I delete my account?</h2>
+    <p>In the app, go to Account → Delete account and type DELETE to confirm.</p>
+
+    <h2 id="first-days">What happens in the first {l.retentionDays} days?</h2>
+    <p>This stage is reversible.</p>
+    <ul>
+      <li>Your account is locked.</li>
+      <li>Log in and press Restore to get everything back as it was.</li>
+      <li>Your published sites stay live and your AI agents are paused.</li>
+      <li>We email you the date.</li>
+    </ul>
+
+    <h2 id="day-30">What happens on day {l.retentionDays}?</h2>
+    <p>This is automatic and permanent. These are erased:</p>
+    <ul>
+      <li>all projects and live sites;</li>
+      <li>files, chats and images;</li>
+      <li>AI agents and their knowledge;</li>
+      <li>connections (GitHub, Google, Supabase);</li>
+      <li>Launch Pad and Spotlight items;</li>
+      <li>notifications and settings.</li>
+    </ul>
+    <p>Your email, name and phone are removed from our records. Unused Sparks and a running plan end with the account, so request any eligible refund first.</p>
+
+    <h2 id="kept">What do you keep?</h2>
+    <p>Only for law, tax and fraud reasons:</p>
+    <ul>
+      <li>Payment orders and invoices: <Fill v={l.taxRetentionYears} name="TAX_RETENTION_YEARS" /> years, as GST law requires.</li>
+      <li>The Spark ledger: amounts only, no name or email.</li>
+      <li>The security audit log: ids only.</li>
+      <li>Account activity logs with IP address and device: 1 year, then deleted automatically.</li>
+    </ul>
+
+    <h2 id="backups">What about backups?</h2>
+    <p>Our database provider’s automatic backups expire on their own rotation schedule. We keep no extra long-term backup.</p>
+
+    <h2 id="third-parties">What do third parties keep?</h2>
+    <p>Third parties we use keep data under their own policies. Deleting your {site.name} account does not delete copies they already hold:</p>
+    <ul>
+      <li>Google Cloud (servers and database hosting via Supabase);</li>
+      <li>Cloudflare (sites and files);</li>
+      <li>Daytona (temporary build sandboxes);</li>
+      <li>OpenRouter and the AI model providers it routes to;</li>
+      <li>Brave (web search);</li>
+      <li>Resend (email);</li>
+      <li>Razorpay and Cashfree (payments).</li>
+    </ul>
+
+    <h2 id="limit">Is there anything that is not automatic?</h2>
+    <p>A project with a live {site.name} Cloud database is erased by an admin after a manual check instead of automatically.</p>
+
+    <h2 id="project">Can I delete just one project?</h2>
+    <p>Yes. Use Delete on the project. Its site goes down and its files, chats, images, Launch Pad and Spotlight items are removed.</p>
+
+    <h2 id="export">How do I export my data or disconnect an integration?</h2>
+    <ul>
+      <li>Download any project as a zip (code and files).</li>
+      <li>Export your account data: email <a href={`mailto:${l.supportEmail}`}>{l.supportEmail}</a> and we send it within 30 days.</li>
+      <li>Disconnect GitHub, Google Search Console or Supabase from the project screen where you connected them.</li>
+    </ul>
+
+    <h2 id="rights">How fast do you answer rights requests?</h2>
+    <p>For access, correction and erasure requests, we reply within 30 days. Write to <a href={`mailto:${l.supportEmail}`}>{l.supportEmail}</a>.</p>
+
+    <h2 id="contact">How can I contact you?</h2>
+    <LegalContact />
+  </LegalPage>
+</Base>

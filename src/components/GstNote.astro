@@ -1,0 +1,11 @@
+---
+/** GST wording from the founder (G8). Shows a marker until the GST status is confirmed. */
+import Fill from './Fill.astro';
+import { site } from '../config/site';
+const l = site.legal;
+---
+<span id="gst-note">
+  {l.gstStatus === 'not-registered' && <>Prices are final; no GST is charged. If we register for GST, 18% GST will be added on top at checkout and shown before you pay.</>}
+  {l.gstStatus === 'registered' && <>Prices are before GST. 18% GST is added at checkout and shown before you pay. GSTIN: {l.gstin}.</>}
+  {!l.gstStatus && <Fill v="" name="GST_STATUS" />}
+</span>

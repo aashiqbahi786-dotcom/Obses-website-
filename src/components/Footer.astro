@@ -37,17 +37,26 @@ const year = new Date().getFullYear();
         <li><a class="text-night-muted hover:text-night-text" href="/benchmarks">Benchmarks</a></li>
         <li><a class="text-night-muted hover:text-night-text" href="/pricing">Pricing</a></li>
         <li><a class="text-night-muted hover:text-night-text" href="/about">About</a></li>
-        <li><a class="text-night-muted hover:text-night-text" href="/contact">Contact</a></li>
-        <li><a class="text-night-muted hover:text-night-text" href="/privacy">Privacy</a></li>
-        <li><a class="text-night-muted hover:text-night-text" href="/terms">Terms</a></li>
-        <li><a class="text-night-muted hover:text-night-text" href="/refund">Refunds and cancellation</a></li>
-        <li><a class="text-night-muted hover:text-night-text" href="/delivery">Service delivery</a></li>
         <li><a class="text-night-muted hover:text-night-text" href="/guides">Guides</a></li>
         <li><a class="text-night-muted hover:text-night-text" href="/sitemap">Sitemap</a></li>
       </ul>
     </nav>
   </div>
   <div class="border-t border-night-line">
-    <p class="container-x py-6 text-sm text-night-muted">© {year} {site.legal.businessName || site.name}{site.legal.address && ` · ${site.legal.address}`} · <a href={`mailto:${site.legal.supportEmail}`} class="hover:text-night-text">{site.legal.supportEmail}</a></p>
+    <nav aria-label="Legal and contact" class="container-x pt-6">
+      <ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        <li><a class="inline-flex min-h-8 items-center text-night-text underline-offset-2 hover:underline" href="/privacy">Privacy Policy</a></li>
+        <li><a class="inline-flex min-h-8 items-center text-night-text underline-offset-2 hover:underline" href="/terms">Terms of Service</a></li>
+        <li><a class="inline-flex min-h-8 items-center text-night-text underline-offset-2 hover:underline" href="/refund">Refund and Cancellation</a></li>
+        <li><a class="inline-flex min-h-8 items-center text-night-text underline-offset-2 hover:underline" href="/delivery">Delivery Policy</a></li>
+        <li><a class="inline-flex min-h-8 items-center text-night-text underline-offset-2 hover:underline" href="/pricing-policy">Pricing and Spark Policy</a></li>
+        <li><a class="inline-flex min-h-8 items-center text-night-text underline-offset-2 hover:underline" href="/data-deletion">Data Deletion</a></li>
+        <li><a class="inline-flex min-h-8 items-center text-night-text underline-offset-2 hover:underline" href="/cookies">Cookies</a></li>
+        <li><a class="inline-flex min-h-8 items-center text-night-text underline-offset-2 hover:underline" href="/product-disclosure">Product Disclosure</a></li>
+        <li><a class="inline-flex min-h-8 items-center text-night-text underline-offset-2 hover:underline" href="/grievance">Grievance</a></li>
+        <li><a class="inline-flex min-h-8 items-center text-night-text underline-offset-2 hover:underline" href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+    <p class="container-x py-4 text-sm text-night-muted">© {year} {site.legal.businessName} · {site.legal.location} · <a href={`mailto:${site.legal.supportEmail}`} class="hover:text-night-text">{site.legal.supportEmail}</a></p>
   </div>
 </footer>

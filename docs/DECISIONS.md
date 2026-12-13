@@ -104,3 +104,36 @@
 
 ## Privacy: Spotlight section (founder, 2026-12-12)
 - Approved. `/privacy` has a "Spotlight (small cards from other makers)" section (anchor `#spotlight`) describing topic matching from chat (fixed word lists, no AI model, chat not stored for Spotlight), the Account opt-out, per-card daily counts (max 3 views a day per person), totals-only for makers and automatic checks. The "draft" label stays removed (payment-gateway review needs final pages); no table of contents exists on the page.
+
+## Gateway-review policy pages (founder brief, 2026-12-12) — pending founder approval, not committed
+- Rewrote /privacy, /terms, /refund, /delivery, /contact and /pricing from the founder's fact list; "draft, to be reviewed by a lawyer" label restored on the four policy pages; tables of contents on long pages; AI-images and Spotlight sections kept verbatim.
+- Placeholders live in `site.legal` and render as visible `[NAME]` markers until filled (`npm run check:payments` lists them): BUSINESS_NAME, ADDRESS, PHONE, SUPPORT_HOURS, GRIEVANCE_OFFICER, RETENTION_DAYS, REFUND_USED_MAX, REPLY_HOURS. Pre-filled: refund window 14 days (earlier decision), city Kolkata, effective date 12 Dec 2026.
+- New credit facts applied site-wide (supersede the 2026-12-01 pricing text): top-up credits valid 1 year (not "never expire"); free monthly grant is a "Google Search Console credit" (not "Connector").
+- Pricing: ₹ shown next to $ always, "GST as applicable", "What is a credit?" note (about 8–11 credits for a small website, estimate), Refund/Delivery links by the buttons, "Coming soon" only on the AI Agent Builder row.
+- Terms no longer names a payment processor (facts say "our second payment gateway"); add the merchant-of-record sentence if Paddle is used.
+- Footer of every page links Privacy, Terms, Refund and Cancellation, Delivery, Contact.
+
+## Confirmed business details (founder, 2026-12-12) — pending approval, not committed
+- Jiniax is a **brand name**, not a registered company. Operated by an individual / sole proprietor, Kolkata, West Bengal, India. Phone +91 8515065571, hello@jiniax.com, Mon–Fri 10 AM–6 PM. Used on Contact, Terms, Privacy, Refund, Delivery, Grievance and the footer from one config (`site.legal`).
+- NOT confirmed and left as visible `[PLACEHOLDER]`s (never guessed): proprietor's legal name, full registered address, grievance officer's name, data-erasure days, missing-plan reply hours.
+- Refund policy: digital credits are non-refundable once added or used; exceptions: where the law requires, failed task due to our error (credits returned), charged but not delivered / charged twice. The earlier "refund within N days if less than X% used" window was removed to match this. Paddle's review requires a refund period of at least 14 days — revisit if Paddle is added.
+- New page /grievance (footer-linked) — remove if not wanted.
+
+## /refund rewritten with Sparks (founder, 2026-12-13) — pending approval, not committed
+- /refund now: "How Sparks work" box + table (Daily, Plan, Top-up, Free monthly grants), order of use, India prices (Starter ₹499 / Pro ₹2,499 / Business ₹4,999 + GST; top-ups 20/50/100/200 Sparks), plans are a one-time 30-day pass (no auto-renew, nothing to cancel), full refund within 7 days of payment only if none of that purchase's Sparks were used (failed task: Sparks returned), refund = full amount incl. GST, request in app (Account → Billing history → Request refund) or by email. Draft label and footer links kept.
+- No "Coming soon" anywhere on the site, llms.txt included (checked by `npm run check:payments`).
+- CONFLICT, not yet changed: the rest of the site still says "credits", monthly/yearly Pro ladder in $ and ₹, "subscriptions renew automatically" (Terms) — these disagree with the Sparks / one-time pass model.
+
+## Founder answers to the launch audit (2026-12-13) — applied, NOT deployed
+Source: product repo locked decisions. Everything below is implemented on the working branch only; `main` (live) is untouched.
+- **Billing/refund = model (a):** paid plans are one-time 30-day passes; no auto-renew, no subscription, nothing to cancel. Full refund within 7 days if none of that purchase's Sparks were used (any plan or top-up, repeat too); self-serve in the app (Account → Billing history → Request refund). After 7 days or once any Spark is used: no self-serve refund; statutory and duplicate/failed-payment cases via support. Failed task (our error) returns its Sparks automatically.
+- **India first, rupees only:** Free ₹0; Starter ₹499; Pro ₹2,499; Business ₹4,999 (30 days); top-ups 20/50/100/200 Sparks for ₹499/₹1,249/₹2,499/₹4,999. Sparks last 2 months (plan), 12 months (top-up), free daily Sparks that day. No USD, no Paddle, no $ ladder.
+- **Word is "Sparks"** everywhere (never "credits"); `/credits` → `/sparks` (301), `/features/credit-estimate-…` → `/features/spark-estimate-…`.
+- **New pages:** /pricing-policy, /data-deletion, /cookies, /product-disclosure (footer-linked, with /grievance, /contact).
+- **Launch Pad:** free listing for every user; boost + collaborations only on Pro (7 days + 1/month) and Business (14 days + 2/month). No "promotion wallet": Spotlight views (Starter 1,000 / Pro 3,000 / Business 6,000 a month).
+- **Agent Builder** described as available: create from one line, business knowledge, test chat, go live on paid plans as a chat widget, lead capture + owner email alerts, customer auto-reply only after approval; templates Lead capture and Customer support; no integrations promised.
+- **Data deletion (30 days restorable, then erased)** published from the built product; backups: no number of days published.
+- **Grievance:** acknowledged within 48 hours, resolved within one month; reference number in the reply; hello@jiniax.com (subject "Grievance"); designation "Proprietor and Grievance Officer".
+- **Support reply:** 24 working hours (Mon–Fri, 10:00–18:00 IST). RETENTION_DAYS = 30.
+- Each policy page shows only its own "Last updated" date (2026-12-13). Draft label kept until the lawyer review.
+- **Still open ([FOUNDER] markers in `src/config/site.ts`, shown on the pages as [PLACEHOLDER], blocks deploy):** REGISTERED_ADDRESS, GRIEVANCE_OFFICER (name), GST_STATUS (+GSTIN), TAX_RETENTION_YEARS (GST law), COOKIE_NAMES_VERIFY.

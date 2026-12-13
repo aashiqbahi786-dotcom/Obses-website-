@@ -7,14 +7,16 @@ interface Props {
   answer: string;
   eyebrow?: string;
   comingSoon?: boolean;
+  /** Policy pages show their own last-updated date instead. */
+  hideUpdated?: boolean;
 }
-const { title, answer, eyebrow, comingSoon = false } = Astro.props;
+const { title, answer, eyebrow, comingSoon = false, hideUpdated = false } = Astro.props;
 ---
 <section class="container-x pt-8 pb-10 md:pt-12">
   {eyebrow && <p class="text-sm font-semibold text-link">{eyebrow}</p>}
   {comingSoon && <Badge />}
   <h1 class="mt-2 max-w-3xl text-3xl font-extrabold md:text-5xl">{title}</h1>
   <p data-answer class="mt-5 max-w-3xl text-lg text-muted md:text-xl">{answer}</p>
-  <p class="mt-3 text-xs text-muted">Updated <time datetime={site.contentUpdated}>{new Date(site.contentUpdated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time></p>
+  {!hideUpdated && <p class="mt-3 text-xs text-muted">Updated <time datetime={site.contentUpdated}>{new Date(site.contentUpdated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time></p>}
   <slot />
 </section>

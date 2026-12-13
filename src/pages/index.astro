@@ -10,7 +10,7 @@ import Faq from '../components/Faq.astro';
 import Icon from '../components/Icon.astro';
 import { staticPages } from '../lib/pages';
 import { faqPage, softwareApplication } from '../lib/schema';
-import { freePlan, proTiers, freeGrants, usd } from '../lib/pricing';
+import { plans } from '../lib/pricing';
 
 const meta = staticPages.home;
 const faq = (await getEntry('faq', 'home'))!.data.items;
@@ -22,8 +22,8 @@ const categories = [
   { icon: 'app-window', title: 'Web applications', text: 'Booking, trackers, dashboards and tools that do real work.', href: '/web-app-builder' },
   { icon: 'box', title: 'Animated websites', text: 'Cinematic scroll stories with 3D scenes and motion.', href: '/3d-website-builder' },
   { icon: 'smartphone', title: 'Android applications', text: 'Native-feel apps, APK and Google Play publishing.', href: '/mobile-app-builder' },
-  { icon: 'bot', title: 'AI agents', text: 'Support, automation, data and assistant agents.', href: '/ai-agent-builder' },
-  { icon: 'layout-template', title: 'AI agent templates', text: 'Start from a ready agent, customise and reuse it.', href: '/ai-agent-builder' },
+  { icon: 'bot', title: 'AI agents', text: 'Lead capture and customer support agents from one line.', href: '/ai-agent-builder' },
+  { icon: 'layout-template', title: 'AI agent templates', text: 'Start from the Lead capture or Customer support template.', href: '/ai-agent-builder' },
 ];
 
 const graphBenefits = [
@@ -67,7 +67,7 @@ const journey = [
   { icon: 'rocket', title: 'Launch', text: 'Publish and list it on Launchpad.' },
   { icon: 'message-circle', title: 'Collect feedback', text: 'Real people try it and tell you.' },
   { icon: 'refresh-cw', title: 'Improve', text: 'Ask for changes in the same chat.' },
-  { icon: 'megaphone', title: 'Promote', text: 'Reach more people with your promotion wallet.' },
+  { icon: 'megaphone', title: 'Promote', text: 'Reach other makers with Spotlight views.' },
 ];
 
 const ecosystem = [
@@ -185,10 +185,10 @@ const lede = 'mt-4 max-w-2xl text-lg text-muted';
         </article>
         <article class="flex flex-col rounded-lg border border-line bg-card p-6">
           <h3 class="font-display text-2xl font-extrabold">AI Agent Builder</h3>
-          <p class="mt-2 text-muted">Start from a template, teach it your business, test it in a chat panel and connect it to your apps — with permissions you control and approval before sensitive actions.</p>
+          <p class="mt-2 text-muted">Create an agent from one line, add your business knowledge, test it in chat and put it on your Jiniax site as a chat widget. It captures leads and emails you alerts; customer auto-replies need your approval.</p>
           <div class="mt-6 rounded-md bg-surface p-4 text-sm" aria-hidden="true">
             <div class="flex flex-wrap gap-2">
-              {['Customer support', 'Business automation', 'Data analysis', 'Personal assistant'].map((t, i) => (
+              {['Lead capture', 'Customer support'].map((t, i) => (
                 <span class:list={['rounded-full px-3 py-1 font-medium', i === 0 ? 'bg-night text-night-text' : 'border border-line bg-card']}>{t}</span>
               ))}
             </div>
@@ -313,10 +313,10 @@ const lede = 'mt-4 max-w-2xl text-lg text-muted';
   <section class="container-x py-16" aria-labelledby="launchpad">
     <div class="flex flex-wrap items-center gap-3">
       <p class={eyebrow}><Icon name="rocket" size={14} /> Jiniax Launchpad</p>
-      <span class="rounded-full bg-warn-soft px-3 py-1 text-xs font-bold uppercase tracking-wide text-warn-text">Pro</span>
+      <span class="rounded-full bg-ok-soft px-3 py-1 text-xs font-bold uppercase tracking-wide text-ok-text">Free listing</span>
     </div>
     <h2 id="launchpad" class={h2}>Where do you launch what you built?</h2>
-    <p class={lede}>Launchpad is Jiniax's launch platform. Introduce your product to the world, get opinions on ideas, collect early feedback and meet other creators. It is included with Pro: your listing stays up 7 days on the $5 plan and 30 days from $25.</p>
+    <p class={lede}>Launchpad is Jiniax's launch platform. Introduce your product to the world, get opinions on ideas, collect early feedback and meet other creators. Every user gets a free listing, including the Free plan; Pro and Business add a boost.</p>
     <ul class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-5">
       {launchpad.map((l) => (
         <li class="rounded-md border border-line bg-card p-5">
@@ -347,7 +347,7 @@ const lede = 'mt-4 max-w-2xl text-lg text-muted';
         <div class="rounded-md border border-line bg-card p-4 shadow-raised">
           <span class="rounded-full bg-warn-soft px-2.5 py-0.5 text-xs font-semibold text-warn-text">Idea</span>
           <p class="mt-3 font-semibold">Tiffin delivery for office workers</p>
-          <p class="mt-1 text-xs text-muted">Would you use a daily lunch subscription you can pause any day?</p>
+          <p class="mt-1 text-xs text-muted">Would you use a daily lunch plan you can pause any day?</p>
           <div class="mt-3 flex gap-2 text-xs"><span class="rounded-sm border border-line px-3 py-1.5">I would use it</span><span class="rounded-sm border border-line px-3 py-1.5">Suggest a change</span></div>
         </div>
       </div>
@@ -372,31 +372,31 @@ const lede = 'mt-4 max-w-2xl text-lg text-muted';
     </div>
   </section>
 
-  <!-- 11. Advertising & Promotion -->
+  <!-- 11. Spotlight -->
   <section class="bg-surface py-16" aria-labelledby="promote">
     <div class="container-x">
       <p class={eyebrow}><Icon name="megaphone" size={14} /> Build-to-Promote</p>
       <h2 id="promote" class={h2}>How do you promote your finished product?</h2>
-      <p class={lede}>Promote websites, apps and AI agents to relevant audiences and increase their visibility — right where people discover new products.</p>
+      <p class={lede}>Spotlight shows a small card with your product to other Jiniax users inside the builder. Starter, Pro and Business include views every month.</p>
       <div class="mt-10 grid gap-4 md:grid-cols-3">
         <div class="rounded-md border border-line bg-card p-5">
           <span class="icon-tile inline-flex h-11 w-11 items-center justify-center rounded-sm"><Icon name="ticket-percent" size={20} /></span>
-          <h3 class="mt-4 font-display text-lg font-bold">Promotion wallet</h3>
-          <p class="mt-1 text-sm text-muted">Pro plans from $25 include a promotion wallet ($5, or $10 from $100). It is a fixed plan benefit, not unlimited advertising.</p>
+          <h3 class="mt-4 font-display text-lg font-bold">Views on your plan</h3>
+          <p class="mt-1 text-sm text-muted">Starter 1,000 views a month, Pro 3,000 and Business 6,000. One person sees the same card at most 3 times a day.</p>
         </div>
         <div class="rounded-md border border-line bg-card p-5">
           <span class="icon-tile inline-flex h-11 w-11 items-center justify-center rounded-sm"><Icon name="chart-line" size={20} /></span>
-          <h3 class="mt-4 font-display text-lg font-bold">Paid campaigns</h3>
-          <p class="mt-1 text-sm text-muted">Need more reach? Buy additional promotion separately and target relevant audiences.</p>
+          <h3 class="mt-4 font-display text-lg font-bold">Totals, never people</h3>
+          <p class="mt-1 text-sm text-muted">You see views, clicks and visits per day and per place. You never see who saw or clicked your card.</p>
         </div>
         <div class="rounded-md border border-line bg-card p-5" aria-hidden="true">
-          <span class="rounded-full border border-line px-2.5 py-0.5 text-xs font-semibold text-muted">Promoted</span>
+          <span class="rounded-full border border-line px-2.5 py-0.5 text-xs font-semibold text-muted">Spotlight</span>
           <p class="mt-3 font-semibold">Sunrise Yoga — book your first class</p>
           <p class="mt-1 text-sm text-muted">Small-group yoga, every morning and evening.</p>
           <span class="mt-3 inline-block rounded-sm bg-accent px-3 py-1.5 text-sm font-semibold text-accent-contrast">Visit</span>
         </div>
       </div>
-      <p class="mt-4 text-xs text-muted">Promotion increases visibility; it does not guarantee clicks, leads or sales. Every campaign is reviewed.</p>
+      <p class="mt-4 text-xs text-muted">Spotlight increases visibility; it does not guarantee clicks, leads or sales. Every card is checked automatically before it is shown.</p>
     </div>
   </section>
 
@@ -430,24 +430,18 @@ const lede = 'mt-4 max-w-2xl text-lg text-muted';
     <div class="container-x">
       <p class={eyebrow}><Icon name="badge-percent" size={14} /> Pricing</p>
       <h2 id="pricing" class={h2}>How much does Jiniax cost?</h2>
-      <p class={lede}>Start free with daily build credits. Upgrade to Pro for more credits — monthly or yearly, in US dollars or rupees.</p>
-      <div class="mt-10 grid gap-4 md:grid-cols-2">
-        <div class="flex flex-col rounded-md border border-line bg-card p-6">
-          <h3 class="font-display text-2xl font-bold">Free</h3>
-          <p class="mt-1 text-sm text-muted">{freePlan.tagline}</p>
-          <p class="mt-3"><span class="font-display text-4xl font-extrabold">$0</span><span class="text-sm text-muted"> / month</span></p>
-          <ul class="mt-4 space-y-1.5 text-sm">{freeGrants.slice(0, 1).concat(freePlan.ticks.slice(0, 3)).map((t) => <li class="flex items-start gap-2"><span class="mt-0.5 text-ok"><Icon name="check" size={14} /></span>{t}</li>)}</ul>
-        </div>
-        <div class="flex flex-col rounded-md border-2 border-fg bg-card p-6">
-          <h3 class="font-display text-2xl font-bold">Pro</h3>
-          <p class="mt-1 text-sm text-muted">For people building and launching real products.</p>
-          <p class="mt-3"><span class="text-sm text-muted">from </span><span class="font-display text-4xl font-extrabold">{usd(proTiers[0].usd.monthly)}</span><span class="text-sm text-muted"> / month</span></p>
-          <ul class="mt-4 space-y-1.5 text-sm">
-            {[`${proTiers[0].credits} to ${proTiers.at(-1)!.credits.toLocaleString('en-US')} monthly credits`, 'Daily build credits on top', 'Unused monthly credits roll over (valid 2 months)', 'Yearly billing: 2 months free', 'Pay in US dollars or rupees'].map((t) => <li class="flex items-start gap-2"><span class="mt-0.5 text-ok"><Icon name="check" size={14} /></span>{t}</li>)}
-          </ul>
-        </div>
-      </div>
-      <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2"><a href="/pricing" class="inline-flex items-center gap-1 font-semibold text-link">See plans &amp; credits <Icon name="arrow-right" size={16} /></a><a href="/credits" class="inline-flex items-center gap-1 font-semibold text-link">How credits work <Icon name="arrow-right" size={16} /></a></p>
+      <p class={lede}>Start free. Paid plans are one-time 30-day passes with no auto-renew. You see a Spark estimate before every task.</p>
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {plans.map((p) => (
+          <li class:list={['flex flex-col rounded-md bg-card p-5', p.highlight ? 'border-2 border-fg' : 'border border-line']}>
+            <h3 class="font-display text-xl font-bold">{p.name}</h3>
+            <p class="mt-2"><span class="font-display text-3xl font-extrabold">{p.price}</span> <span class="text-sm text-muted">{p.period}</span></p>
+            <p class="mt-1 text-sm font-semibold">{p.sparks}</p>
+            <p class="mt-3 text-sm text-muted">{p.tagline}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2"><a href="/pricing" class="inline-flex items-center gap-1 font-semibold text-link">See plans &amp; Sparks <Icon name="arrow-right" size={16} /></a><a href="/sparks" class="inline-flex items-center gap-1 font-semibold text-link">How Sparks work <Icon name="arrow-right" size={16} /></a></p>
     </div>
   </section>
 

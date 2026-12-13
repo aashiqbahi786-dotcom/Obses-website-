@@ -1,0 +1,76 @@
+---
+/** SEO/AEO page: how Sparks work. Facts only from src/lib/pricing.ts. */
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Faq from '../components/Faq.astro';
+import Icon from '../components/Icon.astro';
+import { staticPages, ogSlug } from '../lib/pages';
+import { article, faqPage } from '../lib/schema';
+import { sparkTypes, sparkCosts, sparkRules, sparksFaq, topUps, validity } from '../lib/pricing';
+import { site } from '../config/site';
+
+const meta = staticPages.sparks;
+const image = new URL(`/og/${ogSlug(meta.path)}.png`, site.url).toString();
+const order = [
+  { icon: 'sun', title: 'Daily free Sparks', text: 'Used first. 5 a day, reset at 00:00 UTC.' },
+  { icon: 'calendar', title: 'Plan Sparks', text: 'Used next. From your plan, valid 2 months.' },
+  { icon: 'wallet', title: 'Top-up Sparks', text: 'Used last (the soonest-expiring first). Valid 12 months.' },
+];
+---
+<Base
+  title={meta.title}
+  description={meta.description}
+  path={meta.path}
+  crumbs={[{ label: staticPages.pricing.label, path: '/pricing' }, { label: meta.label, path: meta.path }]}
+  schema={[article({ path: meta.path, title: 'How Jiniax Sparks work', description: meta.description, image }), faqPage(sparksFaq)]}
+>
+  <PageHeader
+    title="How Jiniax Sparks work"
+    eyebrow="Plans & Sparks"
+    answer="Sparks are what Jiniax uses to measure work. A small edit is about 1 Spark and a new site is about 2–3, and the app shows an estimate before you start. You get 5 daily Sparks, plan Sparks from a 30-day pass and top-up Sparks you buy. They are used in that order."
+    hideUpdated
+  >
+    <p class="mt-3 text-xs text-muted">Last updated <time datetime={site.legal.updated}>{new Date(site.legal.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time></p>
+  </PageHeader>
+
+  <section class="container-x py-6" aria-labelledby="types">
+    <h2 id="types" class="text-2xl md:text-3xl">What kinds of Sparks are there?</h2>
+    <div class="mt-5 overflow-x-auto rounded-md border border-line bg-card">
+      <table class="w-full text-left text-sm">
+        <caption class="sr-only">Spark types, who gets them and how long they are valid</caption>
+        <thead class="bg-surface"><tr><th scope="col" class="px-3 py-3">Spark type</th><th scope="col" class="px-3 py-3">Who gets it</th><th scope="col" class="px-3 py-3">Valid for</th></tr></thead>
+        <tbody>{sparkTypes.map((t) => <tr class="border-t border-line align-top"><th scope="row" class="px-3 py-3 font-semibold">{t.name}</th><td class="px-3 py-3">{t.who}</td><td class="px-3 py-3">{t.valid}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="container-x py-6" aria-labelledby="order">
+    <h2 id="order" class="text-2xl md:text-3xl">In which order are Sparks used?</h2>
+    <ol class="mt-6 grid gap-3 md:grid-cols-3">
+      {order.map((o, i) => (
+        <li class="rounded-md border border-line bg-card p-5">
+          <span class="font-display text-sm font-extrabold text-link">0{i + 1}</span>
+          <span class="mt-1 flex items-center gap-2 font-display text-lg font-bold"><Icon name={o.icon} size={20} /> {o.title}</span>
+          <p class="mt-1 text-sm text-muted">{o.text}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-4 text-sm text-muted">AI, Cloud and Search Console use their own monthly Sparks first, then the same order. When all Sparks are used, AI inside your apps pauses and published sites stay live.</p>
+  </section>
+
+  <section class="container-x prose-o max-w-3xl py-6">
+    <h2>How much does work cost in Sparks?</h2>
+    <ul>{sparkCosts.map((c) => <li>{c}</li>)}</ul>
+
+    <h2>How long do Sparks last?</h2>
+    <ul>{validity.map((v) => <li>{v}</li>)}</ul>
+
+    <h2>What are Sparks, and what are they not?</h2>
+    <ul>{sparkRules.map((r) => <li>{r}</li>)}</ul>
+
+    <h2>How do I buy more?</h2>
+    <p>Buy a top-up on any plan: {topUps.map((t) => `${t.sparks} Sparks for ${t.price}`).join(', ')}. See <a href="/pricing">Plans &amp; Sparks</a> and the <a href="/refund">refund policy</a>.</p>
+  </section>
+
+  <Faq items={sparksFaq} />
+</Base>

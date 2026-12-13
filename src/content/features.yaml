@@ -16,12 +16,12 @@ brainstorm-and-build-modes:
     Both reply in your language and script, so you can think out loud in Hinglish, Hindi or Banglish.
   sections:
     - q: Why plan before building?
-      a: A clear plan means fewer changes later. In Brainstorm mode you can ask questions, compare ideas and agree on what to build before any credits go into building.
+      a: A clear plan means fewer changes later. In Brainstorm mode you can ask questions, compare ideas and agree on what to build before any Sparks go into building.
     - q: When should I switch to Build mode?
       a: When you know what the first version should do. Switch to Build and the AI starts writing the app.
     - q: Which languages does the AI reply in?
       a: The language and script you write in, including Hinglish, Hindi in Devanagari, Banglish and English.
-  related: [website-builder, mobile-app-builder, credit-estimate-before-every-task]
+  related: [website-builder, mobile-app-builder, spark-estimate-before-every-task]
   faq:
     - q: Does Brainstorm mode change my app?
       a: No. Brainstorm is for discussion and planning. Changes to the app happen in Build mode.
@@ -124,8 +124,8 @@ fix-with-ai:
     - Not every error can be fixed automatically; describing the problem in the chat helps.
   related: [live-preview-version-history-undo, web-app-builder]
   faq:
-    - q: Does Fix with AI use credits?
-      a: Fixes are tasks like any other, and you see a credit estimate before a task runs.
+    - q: Does Fix with AI use Sparks?
+      a: Fixes are tasks like any other, and you see a Spark estimate before a task runs.
 
 publish-and-hosting:
   order: 9
@@ -146,7 +146,7 @@ publish-and-hosting:
     - q: Can I take my app down?
       a: Yes. Unpublish at any time, or roll back to an earlier published version.
     - q: Can I use my own domain?
-      a: Yes. On Pro plans from $25 a month, connect your own domain with one DNS record; SSL is automatic.
+      a: Yes, on Pro and Business. Connect your own domain with one DNS record; SSL is automatic.
   related: [pre-publish-security-scan, custom-domains, website-builder]
   faq:
     - q: Did publishing work in testing?
@@ -175,30 +175,30 @@ pre-publish-security-scan:
     - q: Does the scan make my app fully secure?
       a: No scan can promise that. It catches common, serious mistakes before they go live.
 
-credit-estimate-before-every-task:
+spark-estimate-before-every-task:
   order: 11
   status: available
-  title: Credit estimate before every task
-  shortTitle: Credit estimate
-  metaTitle: Credit Estimate Before Every Task — Clear AI Cost
-  description: See how many credits a task will cost before it runs. You pay by task size, so small changes cost less than big builds.
+  title: Spark estimate before every task
+  shortTitle: Spark estimate
+  metaTitle: Spark Estimate Before Every Task — Clear AI Cost
+  description: See how many Sparks a task will cost before it runs. You confirm first, and small edits cost far less than a new site.
   icon: calculator
-  summary: See the cost before a task runs; pay by task size.
+  summary: See the cost in Sparks before a task runs, and confirm it.
   answer: >-
-    Jiniax shows a credit estimate before every task, so you know the cost before the AI starts.
-    You pay by task size: a small text change costs less than building a new app. This keeps
-    spending predictable, which matters when you are testing an idea or running a small business on a tight budget.
+    Jiniax shows an estimate in Sparks before every task, and you confirm before it starts. Sparks
+    follow the real work: a small edit is about 1 Spark and a new site is about 2–3. Sparks are
+    deducted when the work runs and settled when the task ends, so you always know the cost first.
   sections:
-    - q: How are credits counted?
-      a: 1 credit is worth $0.25 of work, and bigger changes use more credits. Daily credits are used first, then monthly, then extra. See How credits work.
+    - q: How are Sparks counted?
+      a: Sparks follow the real work. A small edit is about 1 Spark and a new site is about 2–3. Daily Sparks are used first, then plan Sparks, then top-up Sparks. See How Sparks work.
+    - q: What if a task fails?
+      a: A task that fails because of our error returns its Sparks.
     - q: Can I decide not to run a task?
-      a: Yes. The estimate appears before the task runs.
+      a: Yes. The estimate appears before the task runs, and you confirm it.
   related: [brainstorm-and-build-modes, fix-with-ai]
   faq:
     - q: Is the estimate exact?
-      a: It is an estimate shown before the task. The exact rules are on the Pricing page.
-
-# ---------- Launch, grow and own (founder 2026-11-20: shown as available) ----------
+      a: It is an estimate shown before the task. Sparks are settled when the task ends.
 
 launchpad:
   order: 12
@@ -206,25 +206,25 @@ launchpad:
   title: Jiniax Launchpad — launch, showcase and get early feedback
   shortTitle: Launchpad
   metaTitle: Jiniax Launchpad — Product Launch and Showcase
-  description: Launch and showcase your product, review ideas, collect early feedback and meet other creators on Jiniax Launchpad, included with Pro from $5 a month.
+  description: List your product on Jiniax Launchpad for free, collect early feedback, review ideas and meet other creators. Pro and Business add a boost.
   icon: rocket
-  summary: Launch platform on Pro — showcase, idea review, early feedback and community.
+  summary: Free listing for every user — showcase, feedback, idea review and community.
   answer: >-
-    Jiniax Launchpad is the launch platform for products built with Jiniax. Publish a product page
-    with screenshots, video and a live demo, launch it worldwide, share early ideas
-    for review, collect feedback to test your MVP, and connect with other creators. Launchpad is
-    included with Pro: 7 days on the $5 plan and 30 days from $25.
+    Jiniax Launchpad is the launch platform for products built with Jiniax. Every user, including
+    Free, gets a free listing: a product page with screenshots, video and a live demo. Visitors can
+    try it and leave feedback, and you can meet other creators. Pro and Business add a boost and
+    collaborations.
   sections:
+    - q: Who gets a Launchpad listing?
+      a: Every user, including the Free plan. The listing is free.
     - q: How do I showcase my product?
       a: Publish your app, open Launchpad and add a name, description, screenshots, video, a live demo link and a category. Your product gets a public profile that websites, apps and AI agents can all use.
     - q: Can I get opinions on an idea before I build it?
       a: Yes. Idea Review lets you share an early idea and get opinions from other creators, so you can validate it before investing more time and money.
     - q: How do I test my MVP with early users?
       a: Visitors open your live demo, try it and leave feedback and suggestions. You see what people like and dislike in your creator dashboard.
-    - q: Can I meet other creators?
-      a: Yes. Discover other creators and startups, connect with founders and builders, collaborate on projects and share knowledge and opportunities.
-    - q: Which plans include Launchpad?
-      a: Pro plans. Listings stay up 7 days on the $5 Pro plan and 30 days on Pro plans from $25. The Free plan does not include Launchpad.
+    - q: What do Pro and Business add?
+      a: A boost and collaborations. Pro gives a 7-day boost and 1 collaboration a month. Business gives a 14-day boost and 2 collaborations a month.
     - q: Are reviews real?
       a: Only signed-in users with real activity can review, one review per person per listing, and unusual bursts are checked.
   limits:
@@ -237,31 +237,32 @@ launchpad:
 ads-promotion:
   order: 13
   status: available
-  title: Ads and promotion for your product
-  shortTitle: Ads & promotion
-  metaTitle: Promote Your App — Promotion Wallet and Campaigns
-  description: Pro plans from $25 include a promotion wallet to promote your product inside Jiniax. Buy more promotion separately to reach more relevant people.
+  title: Spotlight — put your product in front of other makers
+  shortTitle: Spotlight
+  metaTitle: Spotlight — Promote Your Product Inside Jiniax
+  description: Spotlight shows a small card for your product to other Jiniax users inside the builder. Starter, Pro and Business include monthly views.
   icon: megaphone
-  summary: A promotion wallet on Pro plans from $25, plus paid campaigns when you need more reach.
+  summary: Small cards for your product inside the builder, with monthly views on paid plans.
   answer: >-
-    Jiniax helps you promote what you build. Pro plans include a promotion wallet — $5 on the $25 and
-    $50 plans, $10 from $100 — to promote your website, app or AI agent inside Jiniax. It is a fixed
-    plan benefit, not unlimited advertising; buy more promotion separately. Every campaign is reviewed.
+    Spotlight shows a small card, labelled “Spotlight”, with your product to other Jiniax users
+    inside the builder. Plans include views each month: Starter 1,000, Pro 3,000 and Business
+    6,000. You see totals only. Every card is checked automatically before it is shown, and one
+    person sees the same card at most 3 times a day.
   sections:
-    - q: How do I promote my product?
-      a: Select a published product, choose its goal, category and audience, pay from your promotion wallet and submit. After review, the campaign goes live.
-    - q: Where is my promotion shown?
-      a: As a clearly labelled promoted card inside Jiniax and on Launchpad — never covering anyone's code, preview or errors. Clicks lead to your Launchpad page or your product.
-    - q: What if I need more than the included credits?
-      a: Buy additional promotion separately. The promotion wallet is limited to what your plan includes.
+    - q: Where is Spotlight shown?
+      a: Inside the builder, under some AI replies in chat. On the Free plan it also appears while a build runs and while a preview loads.
+    - q: How many views does my plan include?
+      a: Starter includes 1,000 views a month, Pro 3,000 and Business 6,000. The Free plan does not include Spotlight views for your product.
+    - q: What do I see about my card?
+      a: Totals only — views, clicks and visits per day and per place. You never see who saw or clicked your card.
+    - q: How are cards checked?
+      a: The link must be your own Jiniax product, the images must come from that product, and a word list blocks other brands and offensive words. The Jiniax team removes cards that break the rules.
   limits:
-    - Promotion increases visibility; it does not guarantee clicks, leads or sales.
+    - Spotlight increases visibility; it does not guarantee clicks, leads or sales.
   related: [launchpad, publish-and-hosting]
   faq:
-    - q: Who sees promoted cards?
-      a: People using Jiniax and Launchpad visitors.
-    - q: Can anything be promoted?
-      a: No. Every campaign is reviewed, and unsafe or misleading products are rejected.
+    - q: How does Spotlight pick a card to show?
+      a: It turns the latest chat message and AI reply into a few general topic words using fixed word lists, with no AI model. You can turn this off in Account. See the Privacy policy.
 
 smart-code-graph:
   order: 14
@@ -286,7 +287,7 @@ smart-code-graph:
       a: Impact Analysis shows which files, functions and tests a change affects before it is made.
     - q: Does Jiniax remember my project?
       a: Yes. Project Memory keeps key decisions about your app, and saves long-term notes only when you confirm them.
-  related: [smart-editing, credit-estimate-before-every-task, web-app-builder]
+  related: [smart-editing, spark-estimate-before-every-task, web-app-builder]
   faq:
     - q: When will you publish measured savings?
       a: We measure with the graph on and off on real tasks and will publish results on the Benchmarks page with their date and method.
@@ -373,7 +374,7 @@ jiniax-ai-for-apps:
   answer: >-
     Jiniax AI for apps lets the apps you build use AI — a chat assistant, text summaries, smart
     search — without signing up for an AI provider or handling an API key. Just ask for the AI
-    feature in the chat, and Jiniax wires it in securely. Usage is counted in your Jiniax credits.
+    feature in the chat, and Jiniax wires it in securely. Usage is counted in your AI Sparks.
   sections:
     - q: Why is this useful?
       a: Getting and protecting an API key is hard for non-coders, and a leaked key can cost money. Jiniax handles the key for you, on the server.
@@ -391,14 +392,14 @@ custom-domains:
   icon: link
   summary: Your own domain on your published app, with automatic SSL.
   answer: >-
-    Every published Jiniax app gets a free jiniax.app address, and on Pro plans from $25 you can connect
+    Every published Jiniax app gets a free jiniax.app address, and on Pro and Business you can connect
     your own domain, such as yourbusiness.com. Add the DNS record Jiniax shows you, and the domain is
     verified and secured with SSL automatically. Your visitors see your brand, not ours.
   sections:
     - q: How do I connect my domain?
       a: Open your published app, choose Custom domain, enter your domain and add the DNS record shown at your registrar. Jiniax verifies it and turns on SSL.
     - q: Which plans include custom domains?
-      a: Pro plans from $25 a month (100 credits) and up.
+      a: Pro and Business.
   related: [publish-and-hosting, export]
 
 export:
@@ -460,6 +461,8 @@ android-apk-play-store-publishing:
       a: Tap Build, download the APK and open it on an Android phone, or share the download link.
     - q: How do I publish to the Play Store?
       a: Connect your Google Play developer account. Jiniax builds the AAB, signs it securely and submits it.
+    - q: Which plans include Android app builds?
+      a: Pro and Business.
     - q: Do I need a new build for every change?
       a: No. Most changes ship as over-the-air updates without a new build.
   related: [mobile-app-builder]

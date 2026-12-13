@@ -27,7 +27,7 @@ export const staticPages = {
     label: 'How it works',
     title: 'Product — How the Jiniax AI App Builder Works',
     description:
-      'The Jiniax builder in detail: Brainstorm and Build modes, text, photo, voice and PDF input, live preview, checks, publishing and credits.',
+      'The Jiniax builder in detail: Brainstorm and Build modes, text, photo, voice and PDF input, live preview, checks, publishing and Sparks.',
   },
   features: {
     path: '/features',
@@ -80,9 +80,9 @@ export const staticPages = {
   pricing: {
     path: '/pricing',
     label: 'Pricing',
-    title: 'Plans & Credits — Jiniax Pricing',
+    title: 'Plans & Sparks — Jiniax Pricing',
     description:
-      'Jiniax pricing: Free plan with daily build credits, Pro from $5 a month with 20 to 3,000 credits, yearly 2 months free, extra credits, in USD or rupees.',
+      'Jiniax plans in rupees: Free, Starter ₹499, Pro ₹2,499 and Business ₹4,999, one-time 30-day passes with no auto-renew. Spark top-ups and refund rules.',
   },
   about: {
     path: '/about',
@@ -103,17 +103,47 @@ export const staticPages = {
     title: 'Privacy Policy — Jiniax',
     description: 'How Jiniax collects, uses, shares and protects personal data on the website, in the builder and in payments, and how to reach us.',
   },
+  grievance: {
+    path: '/grievance',
+    label: 'Grievance redressal',
+    title: 'Grievance Redressal — Jiniax',
+    description: 'How to send a complaint to the Jiniax grievance officer about your account, data or a payment, what to include and how to reach us.',
+  },
   refund: {
     path: '/refund',
     label: 'Refund and cancellation',
     title: 'Refund and Cancellation Policy — Jiniax',
-    description: 'Cancel any time. Ask for a full refund within 14 days of any payment. How to request a refund and how long it takes to reach you.',
+    description: 'A plan is a one-time 30-day pass with no auto-renew. Full refund within 7 days if none of its Sparks were used. How Sparks work and how to ask.',
   },
-  credits: {
-    path: '/credits',
-    label: 'How credits work',
-    title: 'How Jiniax Credits Work — Daily, Monthly and Extra',
-    description: 'How Jiniax credits work: daily build credits, monthly plan credits, extra credits, AI, Cloud and Connector credits, spend order, rollover and resets.',
+  sparks: {
+    path: '/sparks',
+    label: 'How Sparks work',
+    title: 'How Jiniax Sparks Work — Daily, Plan and Top-up',
+    description: 'How Jiniax Sparks work: what they measure, daily, plan and top-up Sparks, how long they last, the order they are used in and what AI photos cost.',
+  },
+  pricingPolicy: {
+    path: '/pricing-policy',
+    label: 'Pricing and Spark policy',
+    title: 'Pricing and Spark Policy — Jiniax',
+    description: 'Jiniax prices in rupees, what each plan includes, how Sparks are used, GST, what you see before you pay and how refunds work.',
+  },
+  dataDeletion: {
+    path: '/data-deletion',
+    label: 'Data deletion',
+    title: 'Data Deletion Policy — Jiniax',
+    description: 'How to delete your Jiniax account: 30 days to restore, then permanent erasure. What is deleted, what is kept for law and tax, and what third parties keep.',
+  },
+  cookies: {
+    path: '/cookies',
+    label: 'Cookies',
+    title: 'Cookie Policy — Jiniax',
+    description: 'What Jiniax stores in your browser: no cookies on this website, a sign-in session and your settings in the app, and no advertising or tracking cookies.',
+  },
+  productDisclosure: {
+    path: '/product-disclosure',
+    label: 'Product disclosure',
+    title: 'Product Disclosure — Jiniax',
+    description: 'Before you build with Jiniax: AI can be wrong, you own and answer for your content, third-party services are used and there is no uptime guarantee.',
   },
   delivery: {
     path: '/delivery',
@@ -125,7 +155,7 @@ export const staticPages = {
     path: '/terms',
     label: 'Terms',
     title: 'Terms of Service — Jiniax',
-    description: 'The terms for using Jiniax: accounts, plans and billing, payments through Razorpay and Paddle, acceptable use, ownership and liability.',
+    description: 'The terms for using Jiniax: accounts, one-time plan passes, Sparks, acceptable use, ownership and liability.',
   },
 } satisfies Record<string, PageMeta>;
 

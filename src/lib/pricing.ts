@@ -1,118 +1,96 @@
 /**
- * Jiniax pricing (LOCKED 2026-12-01). Must match the app's Plans & credits page and
- * packages/shared/src/catalog.ts in the platform repo. Do not invent prices or features.
- * INR = USD × ₹92.05 (rate of 2026-12-01), whole rupees; taxes as applicable.
+ * Jiniax plans, top-ups and Spark rules (founder-locked 2026-12-13; must match the app exactly).
+ * India first, rupees only. No USD, no subscriptions: a plan is a one-time 30-day pass.
  */
-import { site } from '../config/site';
-
-export const inrRate = { value: 92.05, date: '2026-12-01' };
-
-export const freeGrants = [
-  '5 build credits a day, up to 30 per calendar month (reset 00:00 UTC; used the same day)',
-  '4 AI credits a month (AI inside your apps)',
-  '20 Cloud credits a month (Jiniax Cloud)',
-  '1 Connector credit a month (integrations)',
-];
-export const grantsNote = 'Used up your AI, Cloud or Connector credits? The rest comes from your main credits (daily, then monthly, then extra).';
-
-export const freePlan = {
-  name: 'Free',
-  tagline: 'Try Jiniax and build your first apps.',
-  cta: { label: 'Get started', href: site.appUrl },
-  ticks: [
-    'No credit card needed',
-    'Build websites, web apps, Android apps, Cinematic websites and pitch decks',
-    'Visual Editor and Theme Library (48+ themes)',
-    '5 jiniax.app sites',
-    'Jiniax Cloud (hosting and database)',
-    'Basic SEO and security on every site',
-    'Download your code or push it to GitHub',
-  ],
-};
-
-export type Level = '5' | '25' | '50' | '100';
-export interface Tier {
-  credits: number;
-  level: Level;
-  usd: { monthly: number; yearly: number };
-  inr: { monthly: number; yearly: number };
-  save?: string;
+export interface Plan {
+  id: 'free' | 'starter' | 'pro' | 'business';
+  name: string;
+  price: string;
+  period: string;
+  sparks: string;
+  tagline: string;
+  /** Lines shown under "Everything in <previous>, plus" (or the full list for Free). */
+  items: string[];
+  highlight?: boolean;
 }
 
-/** Pro credit ladder. Yearly = price per month; billed yearly = yearly × 12. */
-export const proTiers: Tier[] = [
-  { credits: 20, level: '5', usd: { monthly: 5, yearly: 4 }, inr: { monthly: 460, yearly: 368 } },
-  { credits: 100, level: '25', usd: { monthly: 25, yearly: 21 }, inr: { monthly: 2301, yearly: 1933 } },
-  { credits: 200, level: '50', usd: { monthly: 50, yearly: 42 }, inr: { monthly: 4602, yearly: 3866 } },
-  { credits: 400, level: '100', usd: { monthly: 100, yearly: 84 }, inr: { monthly: 9205, yearly: 7732 } },
-  { credits: 800, level: '100', usd: { monthly: 200, yearly: 167 }, inr: { monthly: 18410, yearly: 15372 } },
-  { credits: 1200, level: '100', usd: { monthly: 294, yearly: 245 }, inr: { monthly: 27063, yearly: 22552 }, save: 'save 2%' },
-  { credits: 2000, level: '100', usd: { monthly: 480, yearly: 400 }, inr: { monthly: 44184, yearly: 36820 }, save: 'save 4%' },
-  { credits: 3000, level: '100', usd: { monthly: 705, yearly: 588 }, inr: { monthly: 64895, yearly: 54125 }, save: 'save 6%' },
-];
-export const defaultTierIndex = 1; // 100 credits ($25)
-
-export const proPlan = {
-  name: 'Pro',
-  tagline: 'For people building and launching real products.',
-  cta: { label: 'Upgrade', href: `${site.appUrl}/#/plans` },
-  ticks: [
-    'Unused monthly credits roll over (valid 2 months)',
-    'On-demand credit top-ups (never expire)',
-    'Unlimited jiniax.app sites',
-    'Remove the Jiniax badge',
-    'Your brand theme on every app (colours and fonts)',
-    'Email support',
-  ],
-  dailyLine: { '5': '+ 5 build credits every day (up to 30 a month)', other: '+ 5 build credits every day, all month, on top of your monthly credits' },
-  dailyNote: "That's 150 more in a 30-day month, on top of your monthly credits.",
-  modelNote: 'Free and the $5 plan run on our faster, lighter AI model.',
-};
-
-/** Features by price level. null = not included (row hidden for that level). */
-export const levelFeatures: { name: string; values: Record<Level, string | null> }[] = [
-  { name: 'AI App Builder', values: { '5': '✓', '25': '✓', '50': '✓', '100': '✓' } },
-  { name: 'AI Agent Builder', values: { '5': 'basic', '25': '✓', '50': '✓', '100': '✓' } },
-  { name: 'Graph Memory', values: { '5': 'basic', '25': '✓', '50': 'advanced', '100': 'advanced' } },
-  { name: 'Graph Search', values: { '5': 'basic', '25': '✓', '50': '✓', '100': '✓' } },
-  { name: 'Launchpad', values: { '5': '7 days', '25': '30 days', '50': '30 days', '100': '30 days' } },
-  { name: 'Product Showcase', values: { '5': '✓', '25': '✓', '50': '✓', '100': '✓' } },
-  { name: 'Feedback & Collaboration', values: { '5': 'basic', '25': '✓', '50': 'advanced', '100': 'advanced' } },
-  { name: 'Promotion wallet', values: { '5': null, '25': '$5', '50': '$5', '100': '$10' } },
-  { name: 'APK/AAB export', values: { '5': null, '25': '✓', '50': '✓', '100': '✓' } },
-  { name: 'Custom domain', values: { '5': null, '25': '✓', '50': '✓', '100': '✓' } },
-  { name: 'SEO/AEO', values: { '5': 'basic', '25': '✓', '50': 'advanced', '100': 'advanced' } },
-  { name: 'Google Search Console', values: { '5': null, '25': '✓', '50': '✓', '100': '✓' } },
-  { name: 'Advanced animations', values: { '5': null, '25': 'basic', '50': '✓', '100': '✓' } },
-  { name: 'Team permissions', values: { '5': null, '25': null, '50': 'basic', '100': 'advanced' } },
+export const plans: Plan[] = [
+  {
+    id: 'free', name: 'Free', price: '₹0', period: 'free to use', sparks: '5 Sparks a day, up to 30 a month',
+    tagline: 'Try Jiniax and build your first sites.',
+    items: ['Up to 5 sites', 'Publish on <name>.jiniax.app with a small “Built with Jiniax” badge', 'Static preview', 'Launch Pad free listing', 'AI photos: up to 2 per build'],
+  },
+  {
+    id: 'starter', name: 'Starter', price: '₹499', period: 'for 30 days', sparks: '20 Sparks',
+    tagline: 'More Sparks, live preview and no badge.',
+    items: ['Live preview', 'No “Built with Jiniax” badge', 'Spotlight: 1,000 views a month'],
+  },
+  {
+    id: 'pro', name: 'Pro', price: '₹2,499', period: 'for 30 days', sparks: '100 Sparks', highlight: true,
+    tagline: 'For people launching real products.',
+    items: ['Custom domain', 'Android app builds', 'Launch Pad boost: 7 days + 1 collaboration a month', 'Spotlight: 3,000 views a month'],
+  },
+  {
+    id: 'business', name: 'Business', price: '₹4,999', period: 'for 30 days', sparks: '200 Sparks',
+    tagline: 'More reach and more collaborations.',
+    items: ['Custom domain', 'Android app builds', 'Launch Pad boost: 14 days + 2 collaborations a month', 'Spotlight: 6,000 views a month'],
+  },
 ];
 
 export const topUps = [
-  { credits: 20, usd: '$5', inr: '₹460' },
-  { credits: 50, usd: '$12.50', inr: '₹1,151' },
-  { credits: 100, usd: '$25', inr: '₹2,301' },
-  { credits: 200, usd: '$50', inr: '₹4,602' },
-  { credits: 400, usd: '$100', inr: '₹9,205' },
+  { sparks: 20, price: '₹499' },
+  { sparks: 50, price: '₹1,249' },
+  { sparks: 100, price: '₹2,499' },
+  { sparks: 200, price: '₹4,999' },
 ];
 
-export const creditTypes = [
-  { name: 'Build credits', pays: 'The builder: AI builds, edits, chat, images, voice, Android builds', given: 'Daily + monthly + extra' },
-  { name: 'AI credits', pays: 'AI inside your apps and agents', given: '4 a month on every plan' },
-  { name: 'Cloud credits', pays: 'Jiniax Cloud hosting and database', given: '20 a month on every plan' },
-  { name: 'Connector credits', pays: 'Integrations', given: '1 a month on every plan' },
+export const dailyLine = 'Every plan also gets 5 Sparks a day (Free plan: up to 30 a month).';
+
+export const validity = [
+  'Sparks from a plan last 2 months.',
+  'Sparks from a top-up last 12 months.',
+  'Free daily Sparks are for that day only.',
+];
+
+/** Spark types (same table as the Refund page). */
+export const sparkTypes = [
+  { name: 'Daily Sparks', who: 'Every plan: 5 a day. Free plan: at most 30 a month.', valid: 'That day only. Reset at 00:00 UTC (5:30 AM India).' },
+  { name: 'Plan Sparks', who: 'Each plan purchase (a one-time 30-day pass).', valid: '2 months from payment.' },
+  { name: 'Top-up Sparks', who: 'Bought separately.', valid: '1 year from purchase.' },
+  { name: 'Free monthly grants', who: 'Every plan: 20 Cloud Sparks, 4 AI Sparks, 1 Google Search Console Spark.', valid: 'That month.' },
+];
+
+export const sparkCosts = [
+  'Sparks follow the real work. A small edit is about 1 Spark; a new site is about 2–3.',
+  'The app shows an estimate before you start, and you confirm.',
+  'An AI photo costs 0.5 Spark (normal size) or 1 Spark (large full-width HD, paid plans).',
+  'Free: up to 2 AI photos per build. The AI asks before making photos. Your own uploaded photos are free.',
+  'Sparks are deducted when the work runs and settled when the task ends. A task that fails because of our error refunds its Sparks.',
+];
+
+export const sparkRules = [
+  'Sparks have no cash value. They cannot be transferred or withdrawn, and are used only inside Jiniax.',
+  'They are a usage allowance, not stored value or a wallet.',
+  'Order of use: daily free Sparks first, then plan Sparks, then top-up Sparks (the soonest-expiring first).',
+];
+
+export const sparksFaq = [
+  { q: 'What is a Spark?', a: 'Sparks are what Jiniax uses to measure work. A small edit is about 1 Spark and a new site is about 2–3. You see an estimate before you start.' },
+  { q: 'When do daily Sparks reset?', a: 'Every day at 00:00 UTC (5:30 AM India). Daily Sparks are for that day only.' },
+  { q: 'How many daily Sparks do I get?', a: '5 a day on every plan. On the Free plan, up to 30 a month.' },
+  { q: 'How long do Sparks last?', a: 'Sparks from a plan last 2 months, Sparks from a top-up last 12 months, and free daily Sparks are for that day.' },
+  { q: 'In which order are Sparks used?', a: 'Daily free Sparks first, then plan Sparks, then top-up Sparks (the soonest-expiring first).' },
+  { q: 'What if a task fails?', a: 'A task that fails because of our error returns its Sparks automatically.' },
+  { q: 'Can I sell or transfer Sparks, or take them out as cash?', a: 'No. Sparks have no cash value, cannot be transferred or withdrawn, and are used only inside Jiniax.' },
+  { q: 'What happens when all my Sparks are used?', a: 'AI inside your apps pauses. Your published sites stay live.' },
 ];
 
 export const pricingFaq = [
-  { q: 'What is a credit?', a: '1 credit = $0.25 of work. Bigger changes use more credits.' },
-  { q: 'When do daily credits reset?', a: 'Every day at 00:00 UTC (5:30 AM India). Use them the same day.' },
-  { q: 'How many daily credits on Free?', a: '5 a day, up to 30 per calendar month.' },
-  { q: 'Do monthly credits expire?', a: 'Unused plan credits roll over while you are subscribed, valid 2 months.' },
-  { q: 'Do extra credits expire?', a: 'No, never.' },
-  { q: 'What happens when AI or Cloud credits run out?', a: 'The rest comes from your main credits. If you have none left, AI inside your app pauses, your site stays live, and we alert you to top up.' },
-  { q: 'Can I pay in rupees?', a: 'Yes, switch to "₹ India". Taxes as applicable.' },
-  { q: 'Monthly or yearly?', a: 'Yearly gives 2 months free.' },
-  { q: 'Refunds?', a: 'See the Refund policy at jiniax.com/refund.' },
+  { q: 'What is a Spark?', a: 'Sparks are what Jiniax uses to measure work. A small edit is about 1 Spark and a new site is about 2–3. You see an estimate before every task.' },
+  { q: 'Is there auto-renew?', a: 'No. A plan is a one-time payment for a 30-day pass. There is no auto-renew and nothing to cancel. Buy again to continue.' },
+  { q: 'Can I get a refund?', a: 'Yes. You get a full refund within 7 days of payment if none of that purchase’s Sparks were used. This applies to any plan or top-up, including repeat purchases. See the Refund policy.' },
+  { q: 'How do I ask for a refund?', a: 'In the app: Account → Billing history → Request refund.' },
+  { q: 'Is there a free plan?', a: 'Yes. Free is ₹0 with 5 Sparks a day, up to 30 a month, up to 5 sites and a free Launch Pad listing.' },
+  { q: 'What does GST mean for my price?', a: 'See the GST note on this page. Any GST is shown before you pay.' },
+  { q: 'What are top-ups?', a: 'Extra Sparks you can buy on any plan: 20 for ₹499, 50 for ₹1,249, 100 for ₹2,499 or 200 for ₹4,999. They last 12 months.' },
 ];
-
-export const usd = (n: number) => '$' + n.toLocaleString('en-US');
-export const inr = (n: number) => '₹' + n.toLocaleString('en-IN');

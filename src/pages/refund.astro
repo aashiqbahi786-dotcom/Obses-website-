@@ -1,41 +1,92 @@
 ---
 import Base from '../layouts/Base.astro';
 import LegalPage from '../components/LegalPage.astro';
-import LegalContact from '../components/LegalContact.astro';
+import Fill from '../components/Fill.astro';
+import GstNote from '../components/GstNote.astro';
 import { staticPages } from '../lib/pages';
 import { site } from '../config/site';
+import { plans, topUps, sparkTypes } from '../lib/pricing';
 
 const meta = staticPages.refund;
-const d = site.legal.refundDays;
+const l = site.legal;
+const toc = [
+  { id: 'how-sparks-work', label: 'How Sparks work' },
+  { id: 'plans', label: 'Plans and cancellation' },
+  { id: 'refunds', label: 'Refunds' },
+  { id: 'get-a-refund', label: 'How to get a refund' },
+  { id: 'contact', label: 'Contact' },
+];
+const table = 'w-full text-left text-sm';
 ---
 <Base title={meta.title} description={meta.description} path={meta.path} crumbs={[{ label: meta.label, path: meta.path }]}>
   <LegalPage
     title="Refund and cancellation policy"
-    answer={`You can cancel your ${site.name} subscription at any time, and you can ask for a full refund within ${d} days of any payment — no questions asked. After cancelling, your plan stays active until the end of the period you paid for. This page explains how to cancel, how to request a refund and how the money is returned.`}
+    toc={toc}
+    answer={`A ${site.name} plan is a one-time payment for a 30-day pass, with no auto-renew and nothing to cancel. You get a full refund within 7 days of payment if none of that purchase's Sparks were used. This page explains Sparks, prices, refunds and how to ask.`}
   >
-    <h2>Can I cancel at any time?</h2>
-    <p>Yes. Cancel from your account's Billing page or by emailing us. There is no cancellation fee. Your paid plan stays active until the end of the current billing period, and you will not be charged again.</p>
+    <div id="how-sparks-work" class="rounded-md border border-line bg-card p-4">
+      <h2 class="!mt-0">How Sparks work</h2>
+      <p>Sparks are what {site.name} uses to measure work. An estimate is shown before every task, and Sparks are deducted when the task finishes.</p>
+    </div>
 
-    <h2>Can I get my money back?</h2>
-    <p>Yes. You can request a <strong>full refund within {d} days of any payment</strong>, including the first payment and renewals. You do not need to give a reason.</p>
+    <div class="not-prose mt-4 overflow-x-auto rounded-md border border-line bg-card">
+      <table class={table}>
+        <caption class="sr-only">Spark types, who gets them and how long they are valid</caption>
+        <thead class="bg-surface"><tr><th scope="col" class="px-3 py-3">Spark type</th><th scope="col" class="px-3 py-3">Who gets it</th><th scope="col" class="px-3 py-3">Valid for</th></tr></thead>
+        <tbody>{sparkTypes.map((r) => <tr class="border-t border-line align-top"><th scope="row" class="px-3 py-3 font-semibold">{r.name}</th><td class="px-3 py-3">{r.who}</td><td class="px-3 py-3">{r.valid}</td></tr>)}</tbody>
+      </table>
+    </div>
 
-    <h2>How do I request a refund?</h2>
+    <h3>In which order are Sparks used?</h3>
     <ul>
-      <li>Email <a href={`mailto:${site.legal.supportEmail}`}>{site.legal.supportEmail}</a> from the email address on your account, with the date of the payment.</li>
-      {site.legal.paddleEnabled && <li>If you paid in US dollars through Paddle, you can also request the refund directly from Paddle using the link in your Paddle receipt.</li>}
+      <li>Building uses daily Sparks first, then plan Sparks, then top-up Sparks (the soonest-expiring first).</li>
+      <li>AI, Cloud and Search Console use their own Sparks first, then the same order.</li>
+      <li>When all Sparks are used, AI inside your apps pauses. Published sites stay live.</li>
     </ul>
 
-    <h2>How is the refund paid?</h2>
-    <p>Refunds go back to the original payment method. We start the refund as soon as we receive your request; your bank or card provider may take a few working days to show it.</p>
+    <h2 id="plans">What do plans cost, and how do I cancel?</h2>
+    <p>Prices in India:</p>
+    <div class="not-prose overflow-x-auto rounded-md border border-line bg-card">
+      <table class={table}>
+        <caption class="sr-only">Plans and prices in India</caption>
+        <thead class="bg-surface"><tr><th scope="col" class="px-3 py-3">Plan</th><th scope="col" class="px-3 py-3">Price</th><th scope="col" class="px-3 py-3">Plan Sparks</th></tr></thead>
+        <tbody>
+          <tr class="border-t border-line"><th scope="row" class="px-3 py-3 font-semibold">{plans[0].name}</th><td class="px-3 py-3">{plans[0].price}</td><td class="px-3 py-3">5 Sparks a day, up to 30 a month</td></tr>
+          {plans.slice(1).map((r) => <tr class="border-t border-line"><th scope="row" class="px-3 py-3 font-semibold">{r.name}</th><td class="px-3 py-3">{r.price} for 30 days</td><td class="px-3 py-3">{r.sparks}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p>Top-ups:</p>
+    <div class="not-prose overflow-x-auto rounded-md border border-line bg-card">
+      <table class={table}>
+        <caption class="sr-only">Top-up Sparks and prices in India</caption>
+        <thead class="bg-surface"><tr><th scope="col" class="px-3 py-3">Top-up</th><th scope="col" class="px-3 py-3">Price</th></tr></thead>
+        <tbody>{topUps.map((r) => <tr class="border-t border-line"><th scope="row" class="px-3 py-3 font-semibold">{r.sparks} Sparks</th><td class="px-3 py-3">{r.price}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p><GstNote /></p>
+    <p>A plan is a one-time payment for a 30-day pass. There is no auto-renew, no subscription and no automatic charge, so there is nothing to cancel. The pass simply ends after 30 days. Buy again to continue.</p>
+
+    <h2 id="refunds">When can I get a refund?</h2>
     <ul>
-      {site.legal.razorpayEnabled && <li><strong>Payments in Indian rupees (India):</strong> processed by Razorpay and refunded through Razorpay.</li>}
-      {site.legal.paddleEnabled && <li><strong>Payments in US dollars (outside India):</strong> processed by Paddle.com, our Merchant of Record, and refunded by Paddle.</li>}
+      <li>Any plan or top-up purchase gets a full refund within 7 days of payment, only if none of its Sparks were used. This applies to first and repeat purchases.</li>
+      <li>After 7 days, or once even one Spark from that purchase is used, there is no self-serve refund. Your statutory rights, and duplicate or failed-payment cases, are handled through support.</li>
+      <li>A task that fails because of an error on our side returns its Sparks automatically.</li>
+      <li>The refund is the full amount paid, including any GST charged.</li>
     </ul>
 
-    <h2>What happens to my account after a refund?</h2>
-    <p>The refunded plan ends and your account moves to the Free plan. Your projects stay in your account, and you can still export your code.</p>
+    <h2 id="get-a-refund">How do I get a refund?</h2>
+    <ul>
+      <li><strong>In the app:</strong> Account → Billing history → “Request refund”.</li>
+      <li><strong>Anything else:</strong> email <a href={`mailto:${l.supportEmail}`}>{l.supportEmail}</a> with your account email and the invoice number.</li>
+    </ul>
+    <p>The payment gateway refunds to the original payment method at once. Your bank can take up to 5–7 working days to show it; that time is set by the bank and the gateway.</p>
 
-    <h2>How can I contact you about refunds?</h2>
-    <LegalContact />
+    <h2 id="contact">Who runs this service?</h2>
+    <ul>
+      <li><strong>Operated by:</strong> {l.proprietorName}, {l.businessType} (brand: {l.businessName})</li>
+      <li><strong>Registered address:</strong> <Fill v={l.registeredAddress} name="REGISTERED_ADDRESS" /></li>
+      <li><strong>Email:</strong> <a href={`mailto:${l.supportEmail}`}>{l.supportEmail}</a></li>
+    </ul>
   </LegalPage>
 </Base>

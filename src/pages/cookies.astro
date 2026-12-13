@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import LegalPage from '../components/LegalPage.astro';
+import { staticPages } from '../lib/pages';
+import { site } from '../config/site';
+
+const meta = staticPages.cookies;
+const l = site.legal;
+---
+<Base title={meta.title} description={meta.description} path={meta.path} crumbs={[{ label: meta.label, path: meta.path }]}>
+  <LegalPage
+    title="Cookie policy"
+    answer={`This website sets no cookies. It keeps your theme and language in your browser's local storage. The ${site.name} app keeps your sign-in session and your settings there too. We use no advertising or tracking cookies. Our hosting provider may set one strictly necessary security cookie.`}
+  >
+    <h2>Does this website use cookies?</h2>
+    <p>No. This website sets no cookies. Your theme and language are kept in your browser’s local storage.</p>
+
+    <h2>What does the app store in my browser?</h2>
+    <ul>
+      <li>Your sign-in session (through Supabase Auth).</li>
+      <li>Your settings, such as theme and language, in local storage.</li>
+    </ul>
+    <p>There are no advertising or tracking cookies.</p>
+
+    <h2>Does anyone else set cookies?</h2>
+    <p>Our hosting and CDN provider, Cloudflare, may set a strictly necessary security cookie.</p>
+
+    {!l.cookiesVerified && <p data-fill-missing="COOKIE_NAMES_VERIFY" class="rounded-sm bg-warn-soft px-1 font-semibold text-warn-text">[COOKIE_NAMES_VERIFY: check the exact cookie and storage names in the live app before publishing]</p>}
+  </LegalPage>
+</Base>

@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import LegalPage from '../components/LegalPage.astro';
+import Fill from '../components/Fill.astro';
+import Operator from '../components/Operator.astro';
+import { staticPages } from '../lib/pages';
+import { site } from '../config/site';
+
+const meta = staticPages.grievance;
+const l = site.legal;
+---
+<Base title={meta.title} description={meta.description} path={meta.path} crumbs={[{ label: meta.label, path: meta.path }]}>
+  <LegalPage
+    title="Grievance redressal"
+    answer={`If you have a complaint about ${site.name}, your data or a payment, write to our grievance officer. We acknowledge every complaint within 48 hours and resolve it within one month of receipt. Include your account email and, for a payment, your invoice number. Each complaint gets a reference number.`}
+  >
+    <h2>Who handles complaints?</h2>
+    <ul>
+      <li><strong>Grievance officer:</strong> <Fill v={l.grievanceOfficer} name="GRIEVANCE_OFFICER" />, {l.grievanceDesignation}</li>
+      <li><strong>Email:</strong> <a href={`mailto:${l.supportEmail}?subject=Grievance`}>{l.supportEmail}</a> (subject “Grievance”)</li>
+      <li><strong>Phone:</strong> <a href={`tel:+91${l.phone}`}>+91&nbsp;{l.phone}</a></li>
+      <li><strong>Hours:</strong> {l.supportHours}</li>
+      <li><strong>Registered address:</strong> <Fill v={l.registeredAddress} name="REGISTERED_ADDRESS" /></li>
+    </ul>
+
+    <h2>How fast do you respond?</h2>
+    <ul>
+      <li>We acknowledge every complaint within 48 hours.</li>
+      <li>We resolve it within one month of receipt, as the Consumer Protection (E-Commerce) Rules, 2020 require.</li>
+      <li>Each complaint gets a reference number in our reply email. Quote it in follow-ups.</li>
+    </ul>
+
+    <h2>What should I include?</h2>
+    <ul>
+      <li>Your account email.</li>
+      <li>What happened, and when.</li>
+      <li>For a payment: the invoice number.</li>
+    </ul>
+
+    <h2>Who operates Jiniax?</h2>
+    <p><Operator /></p>
+    <p>Related pages: <a href="/privacy">Privacy policy</a> · <a href="/refund">Refund and cancellation</a> · <a href="/contact">Contact</a></p>
+  </LegalPage>
+</Base>

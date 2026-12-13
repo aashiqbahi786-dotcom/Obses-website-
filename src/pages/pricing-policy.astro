@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import LegalPage from '../components/LegalPage.astro';
+import GstNote from '../components/GstNote.astro';
+import { staticPages } from '../lib/pages';
+import { site } from '../config/site';
+import { plans, topUps, dailyLine, validity, sparkCosts, sparkRules } from '../lib/pricing';
+
+const meta = staticPages.pricingPolicy;
+const toc = [
+  { id: 'plans', label: 'Plans and prices' },
+  { id: 'topups', label: 'Top-ups' },
+  { id: 'validity', label: 'How long Sparks last' },
+  { id: 'costs', label: 'What work costs' },
+  { id: 'rules', label: 'What Sparks are' },
+  { id: 'gst', label: 'GST' },
+  { id: 'checkout', label: 'What you see before you pay' },
+  { id: 'refunds', label: 'Refunds' },
+];
+---
+<Base title={meta.title} description={meta.description} path={meta.path} crumbs={[{ label: meta.label, path: meta.path }]}>
+  <LegalPage
+    title="Pricing and Spark policy"
+    toc={toc}
+    answer={`This policy sets out ${site.name} prices in rupees, what each plan includes, how Sparks are used and valued, how GST is handled, and what you see before you pay. Plans are one-time 30-day passes with no auto-renew, and refunds follow the Refund policy.`}
+  >
+    <h2 id="plans">What do the plans cost?</h2>
+    <p>Each paid plan is a one-time payment for a 30-day pass. There is no auto-renew, no subscription and no automatic charge. Buy again to continue.</p>
+    <div class="not-prose overflow-x-auto rounded-md border border-line bg-card">
+      <table class="w-full text-left text-sm">
+        <caption class="sr-only">Plans, prices and what they include</caption>
+        <thead class="bg-surface"><tr><th scope="col" class="px-3 py-3">Plan</th><th scope="col" class="px-3 py-3">Price</th><th scope="col" class="px-3 py-3">Sparks</th><th scope="col" class="px-3 py-3">Includes</th></tr></thead>
+        <tbody>{plans.map((p) => <tr class="border-t border-line align-top"><th scope="row" class="px-3 py-3 font-semibold">{p.name}</th><td class="px-3 py-3">{p.price} {p.period}</td><td class="px-3 py-3">{p.sparks}</td><td class="px-3 py-3">{p.items.join('; ')}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p>{dailyLine}</p>
+
+    <h2 id="topups">What do top-ups cost?</h2>
+    <p>Top-up Sparks can be bought on any plan:</p>
+    <ul>{topUps.map((t) => <li>{t.sparks} Sparks: {t.price}</li>)}</ul>
+
+    <h2 id="validity">How long do Sparks last?</h2>
+    <ul>{validity.map((v) => <li>{v}</li>)}</ul>
+
+    <h2 id="costs">What does work cost in Sparks?</h2>
+    <ul>{sparkCosts.map((c) => <li>{c}</li>)}</ul>
+
+    <h2 id="rules">What are Sparks, and what are they not?</h2>
+    <ul>{sparkRules.map((r) => <li>{r}</li>)}</ul>
+    <p>More detail: <a href="/sparks">How Sparks work</a>.</p>
+
+    <h2 id="gst">How is GST handled?</h2>
+    <p><GstNote /></p>
+
+    <h2 id="checkout">What do I see before I pay?</h2>
+    <p>Before you press Pay, the app shows:</p>
+    <ul>
+      <li>the product and its Sparks;</li>
+      <li>how long they last;</li>
+      <li>the GST line and the total;</li>
+      <li>a required box: “I agree to the Terms and Privacy Policy”.</li>
+    </ul>
+
+    <h2 id="refunds">Can I get a refund?</h2>
+    <p>Yes, within 7 days of payment if none of that purchase’s Sparks were used. See the <a href="/refund">Refund and cancellation policy</a> for how to ask.</p>
+  </LegalPage>
+</Base>

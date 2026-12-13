@@ -3,6 +3,7 @@ import { site } from '../config/site';
 import { staticPages } from './pages';
 import { usps } from './usp';
 import { latestRun } from './benchmarks';
+import { plans, topUps, pricingFaq } from './pricing';
 
 const abs = (p: string) => new URL(p, site.url).toString();
 
@@ -13,8 +14,7 @@ export async function buildLlmsTxt(full: boolean): Promise<string> {
   const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
   const compare = (await getCollection('compare')).sort((a, b) => a.data.order - b.data.order);
   const homeFaq = (await getEntry('faq', 'home'))!.data.items;
-  const pricingFaq = (await getEntry('faq', 'pricing'))!.data.items;
-
+  
   const out: string[] = [];
   out.push(`# ${site.name}`, '');
   out.push(
@@ -31,19 +31,16 @@ export async function buildLlmsTxt(full: boolean): Promise<string> {
 
   out.push('## Products', '');
   for (const p of products)
-    out.push(`- [${p.data.name}](${abs(`/${p.id}`)})${p.data.status === 'coming-soon' ? ' (coming soon)' : ''}: ${full ? p.data.answer : p.data.tagline}`);
+    out.push(`- [${p.data.name}](${abs(`/${p.id}`)}): ${full ? p.data.answer : p.data.tagline}`);
   out.push('');
 
   out.push('## Features', '');
   for (const f of features.filter((x) => x.data.status === 'available'))
     out.push(`- [${f.data.shortTitle}](${abs(`/features/${f.id}`)}): ${full ? f.data.answer : f.data.summary}`);
-  out.push('', '## Coming soon (not available yet)', '');
-  for (const f of features.filter((x) => x.data.status === 'coming-soon'))
-    out.push(`- [${f.data.shortTitle}](${abs(`/features/${f.id}`)}): Coming soon. ${f.data.summary}`);
   out.push('');
 
   out.push('## Why Jiniax is different', '');
-  usps.forEach((u, i) => out.push(`${i + 1}. ${u.title}${u.roadmap ? ' (roadmap, coming soon)' : ''}: ${u.text}`));
+  usps.forEach((u, i) => out.push(`${i + 1}. ${u.title}${u.roadmap ? ' (roadmap)' : ''}: ${u.text}`));
   out.push('');
 
   out.push(`## Benchmarks (${latestRun.label}, ${latestRun.date}, model ${latestRun.model})`, '');
@@ -64,9 +61,14 @@ export async function buildLlmsTxt(full: boolean): Promise<string> {
   out.push('');
 
   if (full) {
-    out.push('## Plans & credits', '');
+    out.push('## Plans & Sparks (India, rupees)', '');
     out.push(
-      'Free $0: 5 build credits a day (up to 30 a month), plus 4 AI, 20 Cloud and 1 Connector credit a month; 5 jiniax.app sites; Jiniax badge. Pro: 20 credits $5, 100 $25, 200 $50, 400 $100, 800 $200, 1,200 $294, 2,000 $480, 3,000 $705 per month; yearly = 2 months free. From $25: 5 daily build credits every day with no cap, custom domain, APK/AAB export, Google Search Console, promotion wallet ($5; $10 from $100). Unused monthly credits roll over (valid 2 months). Extra credits from $5 for 20, never expire. 1 credit = $0.25 of work. Spend order: daily, monthly, extra. Rupee prices at ₹92.05 per $1 (2026-12-01), taxes as applicable. Details: https://jiniax.com/credits',
+      'Plans are one-time 30-day passes. There is no auto-renew, no subscription and nothing to cancel. ' +
+        plans.map((p) => `${p.name} ${p.price}${p.id === 'free' ? '' : ' for 30 days'} (${p.sparks}): ${p.items.join('; ')}`).join('. ') +
+        '. Top-up Sparks: ' + topUps.map((t) => `${t.sparks} for ${t.price}`).join(', ') + '. ' +
+        'Sparks from a plan last 2 months, from a top-up 12 months, free daily Sparks that day only. Order of use: daily, plan, top-up. ' +
+        'Full refund within 7 days of payment if none of that purchase\'s Sparks were used (App → Account → Billing history → Request refund). ' +
+        'GST: see https://jiniax.com/pricing#gst. Details: https://jiniax.com/sparks and https://jiniax.com/pricing-policy',
       '',
     );
     out.push('## FAQ', '');

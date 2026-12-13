@@ -9,13 +9,13 @@ home:
     - q: Can I build in Hindi or Hinglish?
       a: Yes. The AI replies in the language and script you write in, including Hinglish, Hindi in Devanagari, Banglish and English.
     - q: Can I build an AI agent for my business?
-      a: Yes. The AI agent builder starts from templates — customer support, business automation, data analysis or personal assistant — that you customize by form, chat or an advanced editor.
+      a: Yes. Describe an agent in one line, add your business knowledge, and test it in chat before it goes live. On paid plans it goes live as a chat widget on your Jiniax site. It captures leads and emails you alerts, and customer auto-replies go out only after you approve. Lead capture and Customer support templates are available.
     - q: What is a 3D scroll website?
       a: A website where scrolling drives a 3D story — camera moves, turning products and scene changes. Jiniax builds them with ready kits and a timeline editor.
     - q: Which plans include Jiniax Launchpad?
-      a: Launchpad is included with Pro — listings stay up 7 days on the $5 plan and 30 days from $25. Pro plans from $25 also include a promotion wallet. The Free plan does not include Launchpad.
+      a: Every plan, including Free, has a free Launchpad listing. Pro adds a 7-day boost and 1 collaboration a month. Business adds a 14-day boost and 2 collaborations a month.
     - q: How do I get my first users?
-      a: Launch and showcase your product on Launchpad, collect early feedback, connect with other creators, and promote it with the promotion wallet included in Pro plans from $25.
+      a: List your product on Launchpad for free, collect early feedback, connect with other creators, and reach more makers with the Spotlight views included in Starter, Pro and Business.
     - q: What is the Jiniax Graph Engine?
       a: A live map of your project's files, functions and dependencies. It lets the AI read only the context a task needs, for smarter edits and less unnecessary token use.
     - q: Can I build an Android app without coding?
@@ -23,7 +23,7 @@ home:
     - q: Do I own what I build?
       a: Yes. Export your code as a zip or to GitHub, connect your own domain, and transfer your backend to your own account.
     - q: Is Jiniax free?
-      a: Yes. The Free plan gives 5 build credits a day, up to 30 a month, plus monthly AI, Cloud and Connector credits. Pro starts at $5 a month. See Plans & credits.
+      a: Yes. Free is ₹0, with 5 Sparks a day (up to 30 a month), up to 5 sites and a free Launchpad listing. Paid plans are one-time 30-day passes from ₹499. See Plans & Sparks.
     - q: How do I start?
       a: Open app.jiniax.com, sign up and start building on the Free plan. No credit card needed.
 
@@ -33,8 +33,8 @@ product:
       a: Websites, web apps (React), Android apps (React Native with Expo), AI agents and 3D scroll animation websites, from a description in your own language.
     - q: How does the AI check its work?
       a: Every change is checked with a typecheck and a build before it is saved. Runtime errors in the preview get a Fix with AI button.
-    - q: How are credits used?
-      a: You see a credit estimate before every task and pay by task size.
+    - q: How are Sparks used?
+      a: You see an estimate in Sparks before every task and confirm it. A small edit is about 1 Spark; a new site is about 2–3.
 
 why-jiniax:
   items:
@@ -43,12 +43,6 @@ why-jiniax:
     - q: Is everything on this page available today?
       a: Yes. Every point on this page describes Jiniax as it works today.
 
-pricing:
-  items:
-    - q: What is a credit?
-      a: 1 credit = $0.25 of work. Bigger changes use more credits.
-    - q: Do extra credits expire?
-      a: No, never.
 
 benchmarks:
   items:
@@ -62,19 +56,19 @@ compare:
     - q: What is Jiniax?
       a: Jiniax is an AI-powered build-to-launch-to-growth platform. It builds websites, web apps, animated websites, Android apps and AI agents from a description, then helps you launch them on Jiniax Launchpad, collect early feedback, collaborate with creators and promote them.
     - q: How is Jiniax different from Lovable?
-      a: Lovable is strong at full-stack web apps and documents SEO tools and a Google Search Console integration. Jiniax also builds Android apps, AI agents and animated websites, adds Launchpad (on Pro) for showcase, idea review and feedback, and includes a promotion wallet on Pro plans from $25.
+      a: Lovable is strong at full-stack web apps and documents SEO tools and a Google Search Console integration. Jiniax also builds Android apps, AI agents and animated websites, adds a free Launchpad listing for showcase, idea review and feedback, and includes Spotlight views on Starter, Pro and Business.
     - q: "Jiniax vs Bolt.new: which platform should I choose?"
       a: Choose Bolt.new if you mainly want web apps with its Bolt Cloud backend and templates marketplace. Choose Jiniax if you also want Android apps, AI agents, animated websites, and a built-in path to launch, get feedback and promote your product.
     - q: Which AI builder supports websites and Android apps?
       a: Jiniax builds both websites and Android apps from the same chat, with APK and Google Play publishing. Bolt.new and Emergent also mention mobile apps on their official pages; see each comparison for sources.
     - q: Which platform helps launch and promote products?
-      a: Jiniax includes Launchpad on Pro plans (from $5 a month) for showcasing, launching, idea review and early feedback, and Pro plans from $25 include a promotion wallet. Lovable documents ad campaigns through Google, YouTube and Facebook integrations.
+      a: Jiniax includes a free Launchpad listing for every user, and Starter, Pro and Business include Spotlight views that show your product to other makers inside the app. Lovable documents ad campaigns through Google, YouTube and Facebook integrations.
     - q: What is a graph-based AI coding engine?
       a: It keeps a map of a project's files, functions and dependencies, so the AI can retrieve only the code related to a request and understand what a change will affect, instead of reading the whole project every time.
     - q: How does Jiniax reduce AI token consumption?
       a: The Jiniax Graph Engine retrieves only relevant context and caching avoids paying twice for the same work. Internal targets are up to 25% in early development and up to 50% in large-project workflows — targets, not measured results.
     - q: Can I showcase and test my product on Jiniax?
-      a: Yes, with Launchpad on Pro plans. The $5 plan lists your product for 7 days and plans from $25 for 30 days, with idea review and early feedback. The Free plan does not include Launchpad.
+      a: Yes. Every user, including Free, gets a free Launchpad listing with idea review and early feedback.
     - q: Is Jiniax suitable for startups and non-technical founders?
       a: Yes. You describe what you want in plain words — including Hindi, Hinglish or Banglish — see the cost before each task, and get help launching and testing your MVP with early users.
 
@@ -87,12 +81,12 @@ compare-confidence:
     - q: Will I be locked into one platform?
       a: No. You can export your code, connect your own domain and transfer your app's backend to your own account.
     - q: Can I grow from a small project to a larger product?
-      a: Yes. Add a real database, login and storage with App backends, and the Graph Engine is designed to keep edits accurate as projects grow. Upgrade your plan any time.
+      a: Yes. Add a real database, login and storage with App backends, and the Graph Engine is designed to keep edits accurate as projects grow. Buy a bigger plan any time.
     - q: Will AI changes break unrelated functionality?
       a: Jiniax limits that risk. Scope Lock keeps edits inside affected files, Impact Analysis shows what a change touches, every change must pass a typecheck and build before it is saved, and Undo is one tap away. No tool can promise zero bugs.
     - q: Are there hidden costs?
-      a: Plan prices are public, in US dollars and rupees. You see a credit estimate before every task, credits are used in a fixed order (daily, monthly, extra), extra credits never expire, and the promotion wallet is limited to your plan. Usage is not unlimited.
+      a: Prices are public, in rupees. Plans are one-time 30-day passes with no auto-renew. You see a Spark estimate before every task, Sparks are used in a fixed order (daily, plan, top-up), and top-up Sparks last 12 months. Usage is not unlimited.
     - q: Can I launch without spending money on advertising?
-      a: Yes. Launchpad is included with Pro from $5 a month, so you can showcase and launch without buying ads.
+      a: Yes. The Launchpad listing is free for every user, so you can showcase and launch without buying ads.
     - q: Can I get feedback before investing more?
-      a: Yes. Idea review and early feedback on Launchpad (Pro, from $5 a month) let you validate an idea before you build more.
+      a: Yes. Idea review and early feedback on Launchpad are free, so you can validate an idea before you build more.

@@ -1,0 +1,7 @@
+---
+/** "Jiniax is a brand operated by …" — never claims a registered company. */
+import Fill from './Fill.astro';
+import { site } from '../config/site';
+const l = site.legal;
+---
+{l.businessName} is a brand name, not a registered company. It is operated by <Fill v={l.proprietorName} name="PROPRIETOR_NAME" />, an individual sole proprietor based in {l.location}.

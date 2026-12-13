@@ -108,39 +108,40 @@ ai-agent-builder:
   status: available
   name: AI Agent Builder
   shortName: AI agent builder
-  title: AI agent builder — agents for your business, without code
-  metaTitle: AI Agent Builder — Business AI Agents Without Code
-  description: Build AI agents for customer support, business automation, data analysis or personal assistance from templates. Customize by form, chat or editor.
+  title: AI agent builder — an agent for your business, without code
+  metaTitle: AI Agent Builder — Lead and Support Agents, No Code
+  description: Create an AI agent from one line, teach it your business, test it in chat and put it on your Jiniax site to capture leads and answer customers.
   icon: bot
-  tagline: Support, automation, data and assistant agents from templates.
+  tagline: Lead capture and customer support agents from one line.
   answer: >-
-    The Jiniax AI agent builder lets you create AI agents without code. Start from a template —
-    customer support, business automation, data analysis or personal assistant — then customize it
-    with a simple form, by chatting, or in an advanced editor. Test it in a chat panel and connect
-    it to the apps you build, with permissions you control.
+    The Jiniax AI agent builder lets you create an agent from one line. Add your business knowledge
+    from documents or pages, test it in a chat before it goes live, and on paid plans put it on your
+    Jiniax site as a chat widget. It captures leads and emails you alerts; customer auto-replies go
+    out only after you approve.
   gets:
-    - Templates for customer support, business automation, data analysis and personal assistant
-    - Three ways to customize — a simple form, chat, or an advanced visual editor
-    - A chat test panel to try the agent before it goes live
-    - Connections to your Jiniax apps through permission-controlled access
-    - Safety rules such as approval before sensitive actions
+    - Create an agent from one line
+    - Add your business knowledge (documents and pages)
+    - Test chat before going live
+    - Go live on paid plans as a chat widget on your Jiniax site
+    - Lead capture and owner email alerts
+    - Customer auto-reply only after you approve
   sections:
     - q: How do I build an AI agent without coding?
-      a: Pick a template, then set the name, tone, language, welcome message and the documents it should know. Test it in the chat panel and adjust until it answers the way you want.
-    - q: How can I customize the agent?
-      a: Three levels. A basic form for name, avatar, tone, language, welcome message and documents. Chat, where you say "do X when Y" and the AI updates the agent. And an advanced editor for instructions, tools, workflow steps, model and permissions.
-    - q: Can the agent use my app's data?
-      a: Agents connect to apps built with Jiniax through permission-controlled access, never through direct database passwords. You choose what it may read or change, and sensitive actions can require your approval.
-    - q: Can I reuse an agent I made?
-      a: Yes. Save a customized agent as your own template.
+      a: Describe the agent in one line. Add your business knowledge, such as documents or pages, then test it in chat until it answers the way you want.
+    - q: What can an agent do on my site?
+      a: On paid plans it goes live as a chat widget on your Jiniax site. It captures leads and emails you alerts.
+    - q: Will it email my customers by itself?
+      a: Not without you. Customer auto-reply works only after you approve it.
+    - q: Do I need an email service or an API key?
+      a: No. Email to customers comes only from Jiniax's own sender, so you do not need an API key.
   promptHinglish: Mere restaurant ke liye ek customer support agent banao jo menu, timings aur delivery ke sawaalon ka jawab de.
   promptEnglish: Build a customer support agent for my restaurant that answers questions about the menu, timings and delivery.
-  features: [brainstorm-and-build-modes, credit-estimate-before-every-task, jiniax-ai-for-apps]
+  features: [brainstorm-and-build-modes, spark-estimate-before-every-task, jiniax-ai-for-apps]
   faq:
-    - q: Can I remove the safety rules of a template?
-      a: You can make a template's safety rules stricter, but not remove them. This protects you and your customers.
-    - q: Which kinds of agents are there?
-      a: Customer support, business automation, data analysis and personal assistant templates.
+    - q: Which agent templates are available?
+      a: Lead capture and Customer support. Other templates appear in the agent list in the app.
+    - q: Can an agent act outside the permissions I set?
+      a: No. Agents act only within the permissions you set.
 
 3d-website-builder:
   order: 5
