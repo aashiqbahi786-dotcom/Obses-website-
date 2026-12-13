@@ -143,3 +143,10 @@ Source: product repo locked decisions. Everything below is implemented on the wo
 - Source: an AI-generated "review" the founder pasted (NOT a lawyer). Applied only the low-risk points: **18+ only** (parental-consent option removed), **consumer's right to complain where they live** next to the Kolkata courts clause, **open-source note** in Terms ownership, **invoice retention 1 → 6 years** (CA to confirm).
 - Grievance timeline stays **48 hours / one month** (verified: E-Commerce Rules 2020, rule 4(5)). The stricter 24 hours / 15 days (IT Rules 2021) is sent to the lawyer as a question (brief Q19) because we should only promise what we can do.
 - Draft label stays until a real advocate reviews. New lawyer questions 19–22 in `docs/LAWYER_BRIEF.md`.
+
+## Founder instructions 2026-12-14 (branch only, not deployed, not merged)
+- **Pending, do not ask again until the founder answers:** district, grievance officer's designation, gateway KYC list, CA (invoice retention, GST), lawyer review, Supabase backup period. Unknown values show as visible placeholders (`[DISTRICT]`, `[GRIEVANCE_DESIGNATION]`); nothing is guessed. The backup page says only "expire on their own rotation schedule" (no number).
+- **Grievance email stays `hello@jiniax.com`.**
+- **`/cookies`:** exact browser-storage list supplied by the founder from the app (sign-in session, settings, hidden cards, AI agent test chat). The app sets no cookies and has no analytics or ad trackers. The website keeps one item, `theme`.
+- **Spotlight is opt-in for makers:** a product is shown only when its maker fills in the Spotlight form. Added to `/privacy` and the Spotlight feature page.
+- "Draft, to be reviewed by a lawyer" label and `noindex` stay.

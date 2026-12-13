@@ -1,7 +1,7 @@
 ---
+import Address from '../components/Address.astro';
 import Base from '../layouts/Base.astro';
 import LegalPage from '../components/LegalPage.astro';
-import Fill from '../components/Fill.astro';
 import GstNote from '../components/GstNote.astro';
 import { staticPages } from '../lib/pages';
 import { site } from '../config/site';
@@ -85,7 +85,7 @@ const table = 'w-full text-left text-sm';
     <h2 id="contact">Who runs this service?</h2>
     <ul>
       <li><strong>Operated by:</strong> {l.proprietorName}, {l.businessType} (brand: {l.businessName})</li>
-      <li><strong>Registered address:</strong> <Fill v={l.registeredAddress} name="REGISTERED_ADDRESS" /></li>
+      <li><strong>Registered address:</strong> <Address /></li>
       <li><strong>Email:</strong> <a href={`mailto:${l.supportEmail}`}>{l.supportEmail}</a></li>
     </ul>
   </LegalPage>

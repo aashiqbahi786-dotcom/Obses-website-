@@ -1,0 +1,6 @@
+---
+import Fill from './Fill.astro';
+import { site } from '../config/site';
+const l = site.legal;
+---
+{l.addressLine}, <Fill v={l.district} name="DISTRICT" />, {l.addressState}

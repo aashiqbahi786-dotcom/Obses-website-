@@ -253,6 +253,8 @@ ads-promotion:
       a: Inside the builder, under some AI replies in chat. On the Free plan it also appears while a build runs and while a preview loads.
     - q: How many views does my plan include?
       a: Starter includes 1,000 views a month, Pro 3,000 and Business 6,000. The Free plan does not include Spotlight views for your product.
+    - q: Is my product shown in Spotlight automatically?
+      a: No. Your product appears only after you fill in the Spotlight form yourself. Nothing is shown by default.
     - q: What do I see about my card?
       a: Totals only — views, clicks and visits per day and per place. You never see who saw or clicked your card.
     - q: How are cards checked?

@@ -46,13 +46,15 @@ export const site = {
     location: 'Kolkata, West Bengal, India' as string,
     proprietorName: 'Maidul Mallick' as string,
     // Confirmed by founder 2026-12-13. District not given: add it if it is on the KYC address.
-    registeredAddress: 'Village and PO Ghoshpur, PS Khanakul, Khanakul, West Bengal 712613' as string,
+    addressLine: 'Village and PO Ghoshpur, PS Khanakul, Khanakul' as string,
+    district: '' as string, // PENDING (founder): district. Shows as [DISTRICT] until filled.
+    addressState: 'West Bengal 712613' as string,
     phone: '8515065571' as string,
     supportEmail: `hello@${domain}`,
     supportHours: 'Monday–Friday, 10 AM–6 PM' as string,
     // Founder 2026-12-13: Vinay Goswami. His designation is not confirmed, so it says only "Grievance Officer".
     grievanceOfficer: 'Vinay Goswami' as string,
-    grievanceDesignation: 'Grievance Officer' as string,
+    grievanceDesignation: '' as string, // PENDING (founder): the officer's real designation. Shows as [GRIEVANCE_DESIGNATION] until filled.
     /** Days until a deleted account is erased (product: 30). */
     retentionDays: '30' as string,
     /** Support reply time (founder 2026-12-13). */

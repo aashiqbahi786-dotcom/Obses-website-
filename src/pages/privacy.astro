@@ -1,4 +1,5 @@
 ---
+import Address from '../components/Address.astro';
 import Base from '../layouts/Base.astro';
 import LegalPage from '../components/LegalPage.astro';
 import LegalContact from '../components/LegalContact.astro';
@@ -43,9 +44,9 @@ const toc = [
     <p><Operator /></p>
     <ul>
       <li>Location: {l.location}</li>
-      <li>Registered address: <Fill v={l.registeredAddress} name="REGISTERED_ADDRESS" /></li>
+      <li>Registered address: <Address /></li>
       <li>Contact: <a href={`mailto:${l.supportEmail}`}>{l.supportEmail}</a>, <a href={`tel:+91${l.phone}`}>+91&nbsp;{l.phone}</a> ({l.supportHours})</li>
-      <li>Grievance officer: <Fill v={l.grievanceOfficer} name="GRIEVANCE_OFFICER" />, {l.grievanceDesignation} — see <a href="/grievance">Grievance redressal</a></li>
+      <li>Grievance officer: <Fill v={l.grievanceOfficer} name="GRIEVANCE_OFFICER" />, <Fill v={l.grievanceDesignation} name="GRIEVANCE_DESIGNATION" /> — see <a href="/grievance">Grievance redressal</a></li>
     </ul>
 
     <h2 id="what-we-collect">What do we collect?</h2>
@@ -127,6 +128,8 @@ const toc = [
       <li>under some AI replies in chat;</li>
       <li>on the Free plan, also while a build runs and while a preview loads.</li>
     </ul>
+    <h3>Is my product shown in Spotlight automatically?</h3>
+    <p>No. A product appears in Spotlight only when its maker fills in the Spotlight form themselves. Nothing is shown by default.</p>
     <h3>How is a card chosen?</h3>
     <ul>
       <li>To pick a card that fits, {site.name} reads the latest chat message and the AI’s latest reply on its own server and turns them into a few general topic words (for example “food” or “fitness”) using fixed word lists. No AI model is used for this.</li>

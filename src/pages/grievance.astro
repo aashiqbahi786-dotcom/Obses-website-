@@ -1,4 +1,5 @@
 ---
+import Address from '../components/Address.astro';
 import Base from '../layouts/Base.astro';
 import LegalPage from '../components/LegalPage.astro';
 import Fill from '../components/Fill.astro';
@@ -16,11 +17,11 @@ const l = site.legal;
   >
     <h2>Who handles complaints?</h2>
     <ul>
-      <li><strong>Grievance officer:</strong> <Fill v={l.grievanceOfficer} name="GRIEVANCE_OFFICER" />, {l.grievanceDesignation}</li>
+      <li><strong>Grievance officer:</strong> <Fill v={l.grievanceOfficer} name="GRIEVANCE_OFFICER" />, <Fill v={l.grievanceDesignation} name="GRIEVANCE_DESIGNATION" /></li>
       <li><strong>Email:</strong> <a href={`mailto:${l.supportEmail}?subject=Grievance`}>{l.supportEmail}</a> (subject “Grievance”)</li>
       <li><strong>Phone:</strong> <a href={`tel:+91${l.phone}`}>+91&nbsp;{l.phone}</a></li>
       <li><strong>Hours:</strong> {l.supportHours}</li>
-      <li><strong>Registered address:</strong> <Fill v={l.registeredAddress} name="REGISTERED_ADDRESS" /></li>
+      <li><strong>Registered address:</strong> <Address /></li>
     </ul>
 
     <h2>How fast do you respond?</h2>

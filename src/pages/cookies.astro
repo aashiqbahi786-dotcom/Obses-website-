@@ -5,26 +5,49 @@ import { staticPages } from '../lib/pages';
 import { site } from '../config/site';
 
 const meta = staticPages.cookies;
-const l = site.legal;
+const p = '<project-id>';
 ---
 <Base title={meta.title} description={meta.description} path={meta.path} crumbs={[{ label: meta.label, path: meta.path }]}>
   <LegalPage
     title="Cookie policy"
-    answer={`This website sets no cookies. It keeps your theme and language in your browser's local storage. The ${site.name} app keeps your sign-in session and your settings there too. We use no advertising or tracking cookies. Our hosting provider may set one strictly necessary security cookie.`}
+    answer={`This website sets no cookies. It keeps only your light or dark theme choice in your browser's local storage. The ${site.name} app also sets no cookies and has no analytics or ad trackers. It keeps your sign-in session and your settings in browser storage, listed below.`}
   >
     <h2>Does this website use cookies?</h2>
-    <p>No. This website sets no cookies. Your theme and language are kept in your browser’s local storage.</p>
+    <p>No. This website sets no cookies. It keeps one item in your browser’s local storage, <code>theme</code>, which remembers whether you chose light or dark.</p>
 
-    <h2>What does the app store in my browser?</h2>
+    <h2>Does the app use cookies?</h2>
+    <p>No. The {site.name} app sets no cookies. It has no analytics and no advertising or tracking tools. It uses your browser’s storage for the items below, and nothing else.</p>
+
+    <h2>What exactly does the app keep in my browser?</h2>
+    <h3>Sign-in session (Supabase Auth)</h3>
     <ul>
-      <li>Your sign-in session (through Supabase Auth).</li>
-      <li>Your settings, such as theme and language, in local storage.</li>
+      <li><code>sb-{p}-auth-token</code>: keeps you signed in. <code>{p}</code> is the id of our sign-in project.</li>
+      <li><code>sb-{p}-auth-token-code-verifier</code>: used only while you sign in.</li>
     </ul>
-    <p>There are no advertising or tracking cookies.</p>
+    <h3>Your settings</h3>
+    <ul>
+      <li><code>jiniax.theme</code></li>
+      <li><code>obsess.lang</code></li>
+      <li><code>obsess.voiceScript</code></li>
+      <li><code>jx.billing</code></li>
+      <li><code>jx.currency</code></li>
+      <li><code>jiniax.lp.country</code></li>
+    </ul>
+    <h3>Cards you hid</h3>
+    <ul>
+      <li><code>jiniax.lp.hiddenFeedback</code></li>
+      <li><code>jiniax.lp.hiddenPartner</code></li>
+      <li><code>jiniax-spotlight-hidden:&lt;place&gt;</code>: kept for this browser tab only.</li>
+    </ul>
+    <h3>AI agent test chat</h3>
+    <ul>
+      <li><code>obsess.agentChatReset.&lt;agent&gt;.&lt;mode&gt;</code>: used by the test chat of an AI agent. The name changes with the agent and the mode.</li>
+    </ul>
+
+    <h2>Can I clear them?</h2>
+    <p>Yes. Clear the site data for {site.domain} in your browser settings. You will be signed out and your settings will reset.</p>
 
     <h2>Does anyone else set cookies?</h2>
     <p>Our hosting and CDN provider, Cloudflare, may set a strictly necessary security cookie.</p>
-
-    {!l.cookiesVerified && <p data-fill-missing="COOKIE_NAMES_VERIFY" class="rounded-sm bg-warn-soft px-1 font-semibold text-warn-text">[COOKIE_NAMES_VERIFY: check the exact cookie and storage names in the live app before publishing]</p>}
   </LegalPage>
 </Base>

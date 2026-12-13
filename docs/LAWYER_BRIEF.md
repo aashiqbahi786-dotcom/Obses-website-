@@ -5,9 +5,9 @@
 ## 1. The business
 - **Brand:** Jiniax (a brand name, not a registered company).
 - **Operated by:** Maidul Mallick, individual / sole proprietor, India.
-- **Registered address:** Village and PO Ghoshpur, PS Khanakul, Khanakul, West Bengal 712613.
+- **Registered address:** Village and PO Ghoshpur, PS Khanakul, Khanakul, [district pending], West Bengal 712613.
 - **Contact:** hello@jiniax.com, +91 8515065571, Monday–Friday 10 AM–6 PM.
-- **Grievance officer:** Vinay Goswami.
+- **Grievance officer:** Vinay Goswami (designation pending).
 - **GST:** not registered (registration pending).
 - **Product:** an AI app builder (websites, web apps, Android apps, AI agents). Users describe what they want; the AI builds it. The app is at app.jiniax.com; the marketing site is jiniax.com.
 - **Customers:** individuals and small businesses, India first, paying in rupees through Razorpay (and Cashfree).
@@ -41,7 +41,7 @@ Privacy `/privacy` · Terms `/terms` · Refund and cancellation `/refund` · Del
 8. Is the Privacy Policy adequate for the data we collect (prompts, chats, uploads, voice, account, billing)? Is naming the processors enough, and is sending user prompts to AI providers outside India acceptable with the safeguards described?
 9. Are the data-deletion statements correct: 30-day restore, then erasure; retention of invoices, ledger, audit log and IP logs for 1 year; backups expiring on the provider's schedule; third parties keeping their own copies?
 10. Spotlight: chat text is turned into topic words with fixed word lists on our server, not stored for Spotlight, never shown to card makers. Is the notice and the opt-out (Account setting) enough?
-11. Is the cookie/local-storage description acceptable, given the website sets no cookies and the app stores a sign-in session and settings?
+11. Is the cookie/local-storage description acceptable? The website sets no cookies and keeps one item (`theme`). The app sets no cookies, has no analytics or ad trackers, and keeps only the exact browser-storage items listed on `/cookies` (sign-in session, settings, hidden cards, agent test chat).
 12. Users under 18: we now say 18+ only. Is that enough under the DPDP rules on children, and what must we do if we learn a minor signed up?
 
 **D. Terms**
@@ -54,7 +54,7 @@ Privacy `/privacy` · Terms `/terms` · Refund and cancellation `/refund` · Del
 19. Does the IT (Intermediary Guidelines) Rules, 2021 apply to us because we host users' sites and Launch Pad pages? If so, must the grievance officer acknowledge within 24 hours and dispose within 15 days (instead of the 48 hours / one month we state)?
 20. Rule 3(1)(h) is said to require keeping registration data for 180 days after an account is cancelled. We erase name, email and phone on day 30. Is that a conflict, and what should we change?
 21. CERT-In directions are said to require ICT logs to be kept for 180 days within India. We keep activity logs with IP for 1 year; where they must be stored?
-22. Should the Spotlight showcase of a maker's product be opt-in for the maker?
+22. Spotlight is opt-in for makers: a product is shown only when its maker fills in the Spotlight form. Is the notice on `/privacy` enough for the maker's consent, and is anything else needed for the users who see the cards?
 
 **E. Next steps**
 17. What should change before launch, in order of priority? Please mark must-fix versus nice-to-have.
