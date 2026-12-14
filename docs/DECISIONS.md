@@ -155,3 +155,6 @@ Source: product repo locked decisions. Everything below is implemented on the wo
 ## Five "best of 2027" SEO guides (founder approved 2026-12-14) — branch only
 - Pages: `/guides/best-vibe-coding-platform-2027`, `best-app-builder-for-non-coders-2027`, `best-animated-website-builder-2027`, `best-ai-agent-builder-for-non-coders-2027`, `best-app-building-platform-2027` (in `src/content/guides.yaml`).
 - Rules: criteria checklist + comparison table; competitor cells only from the sourced `compare.yaml` data (checked 2026-12-01), "—" when unverified; Dora AI and Bubble left out of tables (unreachable); the page says it is written by Jiniax and never ranks Jiniax first; no unsourced numbers. Site stays noindex until launch day.
+
+## Email changed (founder, 2026-12-14)
+- All contact, support and grievance email is now `support@jiniax.com` (was hello@). Founder wrote "support@jinix.com"; used the owned domain jiniax.com. Single source: `src/config/site.ts`.

@@ -6,7 +6,7 @@
 - **Brand:** Jiniax (a brand name, not a registered company).
 - **Operated by:** Maidul Mallick, individual / sole proprietor, India.
 - **Registered address:** Village and PO Ghoshpur, PS Khanakul, Khanakul, Hooghly, West Bengal 712613.
-- **Contact:** hello@jiniax.com, +91 8515065571, Monday–Friday 10 AM–6 PM.
+- **Contact:** support@jiniax.com, +91 8515065571, Monday–Friday 10 AM–6 PM.
 - **Grievance officer:** Vinay Goswami (designation pending).
 - **GST:** not registered (registration pending).
 - **Product:** an AI app builder (websites, web apps, Android apps, AI agents). Users describe what they want; the AI builds it. The app is at app.jiniax.com; the marketing site is jiniax.com.

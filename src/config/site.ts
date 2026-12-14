@@ -13,7 +13,7 @@ export const site = {
   domain,
   url: `https://${domain}`,
   appUrl: `https://app.${domain}`,
-  contactEmail: `hello@${domain}`,
+  contactEmail: `support@${domain}`,
   tagline: "Say it. It's built.",
   /** Shown in the footer and in JSON-LD; leave empty until accounts exist. */
   social: [] as { name: string; url: string }[],
@@ -50,7 +50,7 @@ export const site = {
     district: 'Hooghly' as string,
     addressState: 'West Bengal 712613' as string,
     phone: '8515065571' as string,
-    supportEmail: `hello@${domain}`,
+    supportEmail: `support@${domain}`,
     supportHours: 'Monday–Friday, 10 AM–6 PM' as string,
     // Founder 2026-12-13: Vinay Goswami. His designation is not confirmed, so it says only "Grievance Officer".
     grievanceOfficer: 'Vinay Goswami' as string,

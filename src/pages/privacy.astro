@@ -154,7 +154,7 @@ const toc = [
     </ul>
     <p>The {site.name} team removes cards that break the rules.</p>
     <h3>Who can I ask about Spotlight?</h3>
-    <p>Email <a href="mailto:hello@jiniax.com">hello@jiniax.com</a>.</p>
+    <p>Email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
 
     <h2 id="retention">How long do you keep data?</h2>
     <p>We keep your data while your account is open. When you delete your account, it is locked for {l.retentionDays} days and you can restore it. On day {l.retentionDays}, your projects and content are erased for good. We keep only records that law, tax and fraud prevention require. Details: <a href="/data-deletion">Data deletion policy</a>.</p>
