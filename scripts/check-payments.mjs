@@ -87,7 +87,7 @@ if (existsSync(join(dist, 'contact.html'))) {
   const c = read('contact.html');
   for (const must of ['Kolkata, West Bengal, India', '8515065571', 'support@jiniax.com', 'Monday–Friday, 10 AM–6 PM', 'Individual / sole proprietor']) if (!c.includes(must)) problems.push(`Contact is missing "${must}"`);
 }
-for (const n of ['privacy', 'terms', 'refund', 'delivery', 'grievance', 'pricing-policy', 'data-deletion', 'cookies', 'product-disclosure']) if (existsSync(join(dist, `${n}.html`)) && !/hello@jiniax\.com/.test(read(`${n}.html`))) problems.push(`/${n}: support email missing`);
+for (const n of ['privacy', 'terms', 'refund', 'delivery', 'grievance', 'pricing-policy', 'data-deletion', 'cookies', 'product-disclosure']) if (existsSync(join(dist, `${n}.html`)) && !/support@jiniax\.com/.test(read(`${n}.html`))) problems.push(`/${n}: support email missing`);
 if (existsSync(join(dist, 'refund.html')) && !/within 7 days of payment/.test(read('refund.html'))) problems.push('/refund: 7-day refund rule missing');
 
 if (missing.size) { console.log('Founder details still missing (shown as [PLACEHOLDER] on the site):'); for (const m of missing) console.log('  - ' + m); }
