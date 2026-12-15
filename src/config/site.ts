@@ -50,6 +50,8 @@ export const site = {
     district: 'Hooghly' as string,
     addressState: 'West Bengal 712613' as string,
     phone: '8515065571' as string,
+    // Proprietor's own mobile (same as the payment-gateway KYC). Shown only on /contact, which is noindex.
+    proprietorPhone: '8513912234' as string,
     supportEmail: `support@${domain}`,
     supportHours: 'Monday–Friday, 10 AM–6 PM' as string,
     // Founder 2026-12-13: Vinay Goswami. His designation is not confirmed, so it says only "Grievance Officer".

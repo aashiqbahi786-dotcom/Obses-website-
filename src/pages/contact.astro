@@ -8,7 +8,7 @@ import { site } from '../config/site';
 
 const meta = staticPages.contact;
 ---
-<Base title={meta.title} description={meta.description} path={meta.path} crumbs={[{ label: meta.label, path: meta.path }]}>
+<Base title={meta.title} description={meta.description} path={meta.path} noindex crumbs={[{ label: meta.label, path: meta.path }]}>
   <PageHeader
     title={`Contact ${site.name}`}
     answer={`The fastest way to reach the ${site.name} team is email. Write to us about the builder, partnerships, press or anything else, in English, Hinglish or Hindi. If you want to try ${site.name}, open app.jiniax.com and start building on the Free plan right away — no credit card needed.`}
@@ -29,6 +29,9 @@ const meta = staticPages.contact;
   <section class="container-x prose-o max-w-3xl py-6">
     <h2>Business details</h2>
     <LegalContact />
+    <ul>
+      <li data-nosnippet><strong>Proprietor’s mobile ({site.legal.proprietorName}):</strong> <a href={`tel:+91${site.legal.proprietorPhone}`}>+91&nbsp;{site.legal.proprietorPhone}</a></li>
+    </ul>
     <p>Policies: <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refund">Refund and cancellation</a> · <a href="/delivery">Delivery</a> · <a href="/pricing-policy">Pricing and Spark policy</a> · <a href="/data-deletion">Data deletion</a> · <a href="/cookies">Cookies</a> · <a href="/product-disclosure">Product disclosure</a> · <a href="/grievance">Grievance</a></p>
   </section>
 </Base>
