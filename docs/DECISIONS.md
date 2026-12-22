@@ -160,5 +160,5 @@ Source: product repo locked decisions. Everything below is implemented on the wo
 - All contact, support and grievance email is now `support@jiniax.com` (was hello@). Founder wrote "support@jinix.com"; used the owned domain jiniax.com. Single source: `src/config/site.ts`.
 
 ## KYC phone on /contact only (founder, 2026-12-14/15)
-- Payment gateway asked for the legal name, email or phone from KYC to appear on the site. Name already on Contact, Terms, Privacy, Refund. Added the proprietor mobile (KYC number) **only on /contact**, which is now `noindex` and left out of the sitemap; the line has `data-nosnippet`. Personal gmail NOT added. Not in schema, llms.txt or other pages.
+- Payment gateway asked for the legal name, email or phone from KYC to appear on the site. Name already on Contact, Terms, Privacy, Refund. Added the proprietor mobile (KYC number) **only on /contact**, which is now `noindex` and left out of the sitemap; the line has `data-nosnippet`. Personal gmail NOT added. Not in schema, llms.txt or other pagegggs.
 - Note: noindex keeps Google from listing the page; it is not security. Anyone with the link can still read it is.
